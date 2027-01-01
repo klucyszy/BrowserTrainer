@@ -58,7 +58,6 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   // Jeden zestaw elementów na wszystkie etapy; klasy ekranu (ruch, odpoczynek, zaraz, zmiana, pauza) decydują, co widać.
   kontener.innerHTML = `
     <section class="ekran" aria-label="${esc(trening.nazwa)}"><div class="kolumna"><div class="uklad">
-      <div class="serie" aria-hidden="true"></div>
       ${pasek(plan)}
       <div class="naglowek"><span class="faza"></span><span class="strona"></span></div>
       <div class="cyfry" role="timer"></div>
@@ -112,13 +111,6 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     return `Następne${o.ciezar ? `, ${opisCiezaru(o.cwiczenie, o.ciezar, dane)}` : ''}`;
   }
 
-  /** Pasek pracy: serie ćwiczenia, stacje obwodu albo kolejne pozycje rozgrzewki. */
-  function ustawSerie(o) {
-    const blok = o.faza !== 'praca' ? plan.filter((x) => x.faza === o.faza) : null;
-    const [ile, tu] = blok ? [blok.length, blok.indexOf(o)] : trening.uklad === 'serie' ? [trening.ile, o.nr - 1] : [trening.stacje.length, o.stacja - 1];
-    $('.serie').innerHTML = Array.from({ length: ile }, (_, n) => `<i${n === tu ? ' class="teraz"' : ''} style="--p:${n < tu ? 1 : 0}"></i>`).join('');
-  }
-
   function pokazFigure(o, lustro) {
     figura.pokaz(o.cwiczenie, o.ciezar, lustro);
   }
@@ -143,7 +135,6 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     $('h1').textContent = c.nazwa;
     $('.partia').textContent = ruch ? duza(poPolsku((c.miesnie ?? []).slice(0, 1))) : coDalej(o);
     $('.partia').classList.toggle('kropka', ruch);
-    if (ruch) ustawSerie(o);
     $('.figura').setAttribute('preserveAspectRatio', ruch ? 'xMidYMid meet' : 'xMidYMax meet');
     pokazFigure(o, false);
 
@@ -166,7 +157,6 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     const o = plan[i];
     const s = Math.ceil(zostalo / 1000);
     if (czyRuch(o)) {
-      $('.serie .teraz')?.style.setProperty('--p', 1 - zostalo / (o.czas * 1000));
       const poZmianie = o.czas * 500 - zostalo;
       ekran.classList.toggle('zmiana', zmienionaStrona && poZmianie < ZMIANA);
     }
