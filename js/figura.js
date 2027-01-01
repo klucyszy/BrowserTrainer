@@ -56,8 +56,9 @@ export const ANIMACJE = {
     [0.8, { ...stanie, b: [190, 95], n: [[194, 6, 0], [186, 6, 0]] }], [1, wykrokTyl], [0.15, null],
     [0.8, { ...stanie, b: [190, 95], n: [[194, 6, 0], [186, 6, 0]] }], [1, zamien(wykrokTyl)], [0.15, null]] },
   'pompka': { klatki: [[0.8, deska], [0.15, null], [1.1, { ...deska, b: [164, 19], t: 87, g: -8 }], [0.1, null]] },
-  'skakanka': { widok: 'przod', lina: true, lokiec: -1, plynnie: true, klatki: [
-    [0.22, przod([180, 103], P(38, 46), [8, 15])], [0.22, przod([180, 94], P(42, 45), [8, 6])]] },
+  'skoki': { widok: 'przod', plynnie: true, lokiec: -1, klatki: [
+    [0.2, przod([180, 104], P(14, 50), [8, 16])], [0.18, przod([180, 94], P(20, 48), [8, 6])],
+    [0.1, przod([180, 88], P(24, 46), [9, 6])], [0.1, przod([180, 94], P(20, 48), [8, 6])]] },
   'swing': { chwyt: 'oburacz', wzdluzRamion: true, klatki: [
     [0.75, { b: [148, 76], t: 64, g: -10, r: oba(P(-46, 58.8)), n: STOI }],
     [0.65, { b: [181, 95], t: -3, r: oba(P(88, 58.8)), n: STOI }], [0.12, null]] },
@@ -113,6 +114,20 @@ export const ANIMACJE = {
   'dziecko': { klatki: [
     [2.2, { b: [102, 30], t: 101, g: 8, k: 7, r: oba([216, 4]), n: oba([96, 6, 180]) }],
     [2.2, { b: [99, 28], t: 101, g: 8, k: 10, r: oba([213, 4]), n: oba([96, 6, 180]) }]] },
+  'uginanie': { chwyt: 'obie', klatki: [
+    [1.2, { ...stanie, r: oba(P(4, 58)) }], [0.15, null], [0.9, { ...stanie, r: oba(P(64, 22)) }], [0.25, null]] },
+  'triceps': { chwyt: 'obie', klatki: [
+    [0.9, { ...stanie, r: oba(P(177, 58)) }], [0.2, null], [1.2, { ...stanie, r: oba(P(212, 30)) }], [0.1, null]] },
+  'wznosy': { widok: 'przod', chwyt: 'obie', lokiec: -1, klatki: [
+    [1.3, przod([180, 95], P(12, 58), [14, 6])], [0.15, null], [0.9, przod([180, 95], P(86, 58), [14, 6])], [0.25, null]] },
+  'wspiecia': { klatki: [
+    [1, { ...stanie, r: oba(P(4, 58)) }], [0.15, null],
+    [0.7, { ...stanie, b: [183, 104], r: oba(P(4, 58)), n: [[185, 15, -48], [177, 15, -48]] }], [0.4, null]] },
+  'wioslo-oburacz': { chwyt: 'obie', klatki: [
+    [1, { b: [150, 76], t: 62, g: -10, r: oba(P(2, 58)), n: STOI }], [0.15, null],
+    [0.8, { b: [150, 76], t: 60, g: -10, r: oba(P(-52, 32)), n: STOI }], [0.3, null]] },
+  'rozpietki': { widok: 'przod', chwyt: 'obie', lokiec: -1, tul: 36, szy: 8, klatki: [
+    [1.3, przod([180, 93], P(6, 54), [16, 6])], [0.15, null], [0.9, przod([180, 93], P(84, 58), [16, 6])], [0.3, null]] },
 };
 export const NAZWY_ANIMACJI = Object.keys(ANIMACJE);
 
@@ -164,109 +179,181 @@ function ik(a, cel, l1, l2, znak) {
 }
 
 // ---- rysowanie ----
+// Każda część to ścieżka z klasą; kolory nadaje CSS. Mięśnie leżą na ciele i poruszają się razem z nim.
 const PODLOGA = 240;
 const f = (n) => n.toFixed(1);
 const Y = (y) => PODLOGA - y;
-const kolo = ([x, y], r) => `<circle cx="${f(x)}" cy="${f(Y(y))}" r="${f(r)}"/>`;
+let punkty = null; // kadr() zbiera tu zasięg postaci
 
-function stozek(a, b, r1, r2) {
+const sciezkaKola = ([x, y], r) => `M${f(x - r)} ${f(Y(y))}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+function kolo(p, r) { punkty?.push([...p, r]); return sciezkaKola(p, r); }
+
+/** Człon ciała: zwężana kapsuła. */
+function czlon(a, b, r1, r2) {
+  punkty?.push([...a, r1], [...b, r2]);
   const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   const nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
-  const pt = (p, r) => `${f(p[0] + nx * r)},${f(Y(p[1] + ny * r))}`;
-  return `<polygon points="${pt(a, r1)} ${pt(b, r2)} ${pt(b, -r2)} ${pt(a, -r1)}"/>${kolo(a, r1)}${kolo(b, r2)}`;
+  const pt = (p, r) => `${f(p[0] + nx * r)} ${f(Y(p[1] + ny * r))}`;
+  return `M${pt(a, r1)}L${pt(b, r2)}A${r2} ${r2} 0 0 1 ${pt(b, -r2)}L${pt(a, -r1)}A${r1} ${r1} 0 0 1 ${pt(a, r1)}Z`;
 }
-const reka = (s, l, d, e = 0) => stozek(s, l, 7 + e, 5.6 + e) + stozek(l, d, 5.6 + e, 4.2 + e) + kolo(d, 5.2 + e);
-function noga(b, k, s, kat, e = 0) {
-  const palce = [s[0] + 15 * Math.cos(rad(kat)), s[1] + 15 * Math.sin(rad(kat)) - (Math.abs(kat) < 30 ? 2 : 0)];
-  return stozek(b, k, 11 + e, 8 + e) + stozek(k, s, 7.8 + e, 4.8 + e) + stozek(s, palce, 5 + e, 3.6 + e);
-}
-function tulow(b, s, k) {
-  const d = Math.hypot(s[0] - b[0], s[1] - b[1]);
-  const n = [-(s[1] - b[1]) / d, (s[0] - b[0]) / d];
-  let o = '';
-  let prev;
-  for (let i = 0; i <= 8; i++) {
-    const u = i / 8, w = 4 * u * (1 - u) * k;
-    const p = [mix(b[0], s[0], u) + n[0] * w, mix(b[1], s[1], u) + n[1] * w];
-    const r = 11.5 + 3 * u - 3 * Math.sin(u * Math.PI) * (1 - u);
-    if (prev) o += stozek(prev.p, p, prev.r, r);
-    prev = { p, r };
+/** Mięsień: soczewka wzdłuż członu od u0 do u1. z = 1 lewa krawędź, -1 prawa, 0 środek. */
+function brzusiec(a, b, r1, r2, z, u0, u1, wypukly = 1.6, gleb = 0.6) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const n = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d];
+  const gora = [], dol = [];
+  for (let i = 0; i <= 14; i++) {
+    const s = i / 14, u = mix(u0, u1, s), r = mix(r1, r2, u), w = Math.sin(Math.PI * Math.min(s, 1 - s)) ** 0.6;
+    const c = z ? 0.45 * r : 0;
+    const poza = z ? c + (r + wypukly - c) * w : r * 0.72 * w, wew = z ? c - gleb * r * w : -r * 0.72 * w;
+    const p = mix2(a, b, u), zz = z || 1;
+    gora.push(`${f(p[0] + n[0] * zz * poza)} ${f(Y(p[1] + n[1] * zz * poza))}`);
+    dol.unshift(`${f(p[0] + n[0] * zz * wew)} ${f(Y(p[1] + n[1] * zz * wew))}`);
   }
-  return o;
+  return `M${gora.join('L')}L${dol.join('L')}Z`;
 }
 
-function ciezarSvg(typ, p, kat) {
-  const t = `translate(${f(p[0])} ${f(Y(p[1]))}) rotate(${f(kat)})`;
-  if (typ === 'kettle') {
-    return `<g class="ciezar" transform="${t}"><path d="M-7.5 13C-12-4 12-4 7.5 13" fill="none" stroke-width="4.6"/><circle cy="22" r="12.5"/></g>`;
-  }
-  return `<g class="ciezar" transform="${t}"><rect x="-13" y="-2" width="26" height="4"/><rect x="-16" y="-8" width="8" height="16" rx="2"/><rect x="8" y="-8" width="8" height="16" rx="2"/></g>`;
+const GRUPY = { Shoulders: ['Front Delts'], Back: ['Lats', 'Mid Back', 'Traps', 'Lower Back'] };
+const rozwin = (l = []) => l.flatMap((m) => GRUPY[m] ?? [m]);
+
+function plotno(anim, { typ, glowne, pomocnicze }) {
+  const gl = rozwin(glowne), po = rozwin(pomocnicze);
+  let svg = '';
+  const daj = (d, klasa) => { svg += `<path class="${klasa}" d="${d}"/>`; };
+  return {
+    daj,
+    cardio: gl.includes('Cardio'),
+    /** rysuj dostaje gotowy kształt dopiero, gdy któryś z mięśni pracuje */
+    miesien(nazwy, ksztalt) {
+      const klasa = nazwy.some((n) => gl.includes(n)) ? 'm-glowny' : nazwy.some((n) => po.includes(n)) ? 'm-pomocniczy' : null;
+      if (klasa) { const p = punkty; punkty = null; daj(ksztalt(), klasa); punkty = p; }
+    },
+    ciezar(q, kat = 0) {
+      punkty?.push([...q, anim.kettleDoGory ? 36 : 18]);
+      const a = rad(kat);
+      const tr = (x, y) => `${f(q[0] + x * Math.cos(a) - y * Math.sin(a))} ${f(Y(q[1]) + x * Math.sin(a) + y * Math.cos(a))}`;
+      if (typ === 'kettle') {
+        daj(`M${tr(-7.5, 13)}C${tr(-12, -4)} ${tr(12, -4)} ${tr(7.5, 13)}`, 'uchwyt');
+        daj(`M${tr(-12.5, 22)}A12.5 12.5 0 1 0 ${tr(12.5, 22)}A12.5 12.5 0 1 0 ${tr(-12.5, 22)}Z`, 'ciezar');
+      } else {
+        daj(`M${tr(-13, 0)}L${tr(13, 0)}`, 'uchwyt');
+        for (const x of [-12, 12]) daj(`M${tr(x, -6)}L${tr(x, 6)}`, 'talerz');
+      }
+    },
+    svg: () => svg,
+  };
 }
 
-function rysujBok(anim, p, typ) {
+function rysujBok(anim, p, typ, pl) {
+  const { daj, miesien, ciezar } = pl;
   const s = bark(p);
   const rece = p.r.map((r) => ik(s, Array.isArray(r) ? r : zPolarnych(s, r), DL.ramie, DL.przedramie, -1));
   const nogi = p.n.map((n) => ik(p.b, n, DL.udo, DL.lydka, 1));
-  const kg = rad(p.t + p.g);
-  const glowa = [s[0] + DL.szyja * Math.sin(kg), s[1] + DL.szyja * Math.cos(kg)];
+  const kg = rad(p.t + p.g), glowa = [s[0] + DL.szyja * Math.sin(kg), s[1] + DL.szyja * Math.cos(kg)];
   const [rb, rd] = rece;
-  let zDalekiej = '', zBliskiej = '';
+
+  const noga = (i) => {
+    const bliska = i === 0, b = p.b, [k, st] = nogi[i], kat = p.n[i][2] ?? 0;
+    const palce = [st[0] + 15 * Math.cos(rad(kat)), st[1] + 15 * Math.sin(rad(kat)) - (Math.abs(kat) < 30 ? 2 : 0)];
+    const q = [czlon(b, k, 11.5, 8), czlon(k, st, 8, 4.8), czlon(st, palce, 5, 3.6)];
+    if (bliska) q.slice(0, 2).forEach((d) => daj(d, 'obrys'));
+    q.forEach((d) => daj(d, bliska ? 'cialo' : 'dalej'));
+    if (!bliska) return;
+    miesien(['Quads'], () => brzusiec(b, k, 11.5, 8, 1, 0.12, 0.96));
+    miesien(['Hamstrings'], () => brzusiec(b, k, 11.5, 8, -1, 0.22, 0.96));
+    miesien(['Adductors'], () => brzusiec(b, k, 11.5, 8, 0, 0.1, 0.75));
+    miesien(['Hip Flexors'], () => brzusiec(b, k, 11.5, 8, 1, -0.16, 0.34));
+    miesien(['Calves'], () => brzusiec(k, st, 8, 4.8, -1, 0.04, 0.68, 2.4));
+  };
+  const reka = ([l, d], bliska) => {
+    const q = [czlon(s, l, 7.6, 5.8), czlon(l, d, 5.8, 4.2), kolo(d, 5.2)];
+    if (bliska) q.slice(0, 2).forEach((x) => daj(x, 'obrys'));
+    q.forEach((x) => daj(x, bliska ? 'cialo' : 'dalej'));
+    if (!bliska) return;
+    miesien(['Biceps'], () => brzusiec(s, l, 7.6, 5.8, 1, 0.3, 1));
+    miesien(['Triceps'], () => brzusiec(s, l, 7.6, 5.8, -1, 0.25, 1));
+    miesien(['Forearms'], () => brzusiec(l, d, 5.8, 4.2, 0, 0.02, 0.8));
+    miesien(['Front Delts', 'Side Delts', 'Rear Delts'], () => czlon(mix2(s, l, 0.02), mix2(s, l, 0.34), 8.6, 5));
+  };
+
+  if (typ === 'hantle' && anim.chwyt !== 'bliska') ciezar(rd[1]);
+  reka(rd, false);
+  noga(1);
+
+  // tułów: łuk z ośmiu członów, mięśnie wzdłuż tej samej osi
+  const dl = Math.hypot(s[0] - p.b[0], s[1] - p.b[1]), n = [-(s[1] - p.b[1]) / dl, (s[0] - p.b[0]) / dl];
+  const os = (u) => { const w = 4 * u * (1 - u) * p.k, q = mix2(p.b, s, u); return [q[0] + n[0] * w, q[1] + n[1] * w]; };
+  const grubosc = (u) => 11.5 + 3 * u - 3 * Math.sin(u * Math.PI) * (1 - u);
+  for (let i = 0; i < 8; i++) daj(czlon(os(i / 8), os((i + 1) / 8), +grubosc(i / 8).toFixed(1), +grubosc((i + 1) / 8).toFixed(1)), 'cialo');
+  daj(czlon(s, glowa, 6.5, 6), 'cialo');
+  daj(kolo(glowa, 13.5), 'cialo');
+  const pas = (z, u0, u1, gleb) => () => brzusiec(os(u0), os(u1), grubosc(u0), grubosc(u1), z, 0, 1, 1.6, gleb);
+  miesien(['Lower Back'], pas(1, 0.12, 0.52));
+  miesien(['Lats'], pas(1, 0.3, 0.85));
+  miesien(['Mid Back'], pas(1, 0.45, 1.02));
+  miesien(['Traps'], pas(1, 0.75, 1.1));
+  miesien(['Abs'], pas(-1, 0.06, 0.62));
+  miesien(['Chest', 'Serratus'], pas(-1, 0.42, 1.08, 1.1));
+  miesien(['Obliques'], pas(0, 0.14, 0.55));
+  if (pl.cardio) daj(sciezkaKola(os(0.72), 6.5), 'm-glowny');
+
+  noga(0);
+  // pośladek: od tyłu biodra w stronę uda
+  const k = nogi[0][0], udo = [(k[0] - p.b[0]) / DL.udo, (k[1] - p.b[1]) / DL.udo];
+  const tyl = [n[0] + udo[1], n[1] - udo[0]], td = Math.hypot(...tyl) || 1;
+  const pos = [p.b[0] + (tyl[0] / td) * 3.6, p.b[1] + (tyl[1] / td) * 3.6];
+  miesien(['Glutes', 'Abductors'], () => czlon([pos[0] + n[1] * 3, pos[1] - n[0] * 3], [p.b[0] + udo[0] * 13 + udo[1] * 3.5, p.b[1] + udo[1] * 13 - udo[0] * 3.5], 9.6, 7));
   if (typ) {
-    const kat = anim.wzdluzRamion ? -Math.atan2(rb[1][0] - s[0], s[1] - rb[1][1]) * (180 / Math.PI) : anim.kettleDoGory ? 180 : 0;
-    if (typ === 'hantle' && anim.chwyt !== 'bliska') {
-      zDalekiej = ciezarSvg(typ, rd[1], 0);
-      zBliskiej = ciezarSvg(typ, rb[1], 0);
-    } else if (anim.chwyt === 'bliska') zBliskiej = ciezarSvg(typ, rb[1], 0);
-    else zBliskiej = ciezarSvg(typ, mix2(rb[1], rd[1], 0.5), kat);
+    const kat = anim.wzdluzRamion ? -Math.atan2(rb[1][0] - s[0], s[1] - rb[1][1]) * (180 / Math.PI) : anim.kettleDoGory && typ === 'kettle' ? 180 : 0;
+    ciezar(anim.chwyt === 'bliska' || typ === 'hantle' ? rb[1] : mix2(rb[1], rd[1], 0.5), kat);
   }
-  const nogaI = (i, e) => noga(p.b, nogi[i][0], nogi[i][1], p.n[i][2] ?? 0, e);
-  return `<g class="dalej">${zDalekiej}${reka(s, ...rd)}${nogaI(1)}</g>
-    <g class="cialo">${tulow(p.b, s, p.k)}${stozek(s, glowa, 6, 6)}${kolo(glowa, 13.5)}</g>
-    <g class="obrys">${nogaI(0, 2)}</g><g class="cialo">${nogaI(0)}${kolo(p.b, 11.5)}</g>
-    ${zBliskiej}<g class="obrys">${reka(s, ...rb, 2)}</g><g class="cialo">${reka(s, ...rb)}</g>`;
+  reka(rb, true);
 }
 
-function rysujPrzod(anim, p, typ, t) {
-  const s0 = [p.b[0], p.b[1] + DL.tulow];
+function rysujPrzod(anim, p, typ, pl) {
+  const { daj, miesien, ciezar } = pl;
+  const tl = anim.tul ?? DL.tulow, B = p.b; // tul i szy: skrót pochylonego tułowia
+  const s0 = [B[0], B[1] + tl], glowa = [s0[0], s0[1] + (anim.szy ?? DL.szyja + 1)];
   const strony = [1, -1].map((z) => {
-    const s = [s0[0] + 17 * z, s0[1] - 2];
-    const h = [p.b[0] + 8 * z, p.b[1]];
-    return {
-      z, s, h,
-      r: ik(s, zPolarnych(s, p.r, z), DL.ramie, DL.przedramie, z * (anim.lokiec ?? 1)),
-      n: ik(h, [p.b[0] + p.n[0] * z, p.n[1]], DL.udo, DL.lydka, z),
-    };
+    const s = [s0[0] + 18 * z, s0[1] - 3], h = [B[0] + 8 * z, B[1]];
+    return { z, s, h, r: ik(s, zPolarnych(s, p.r, z), DL.ramie, DL.przedramie, z * (anim.lokiec ?? 1)), n: ik(h, [B[0] + p.n[0] * z, p.n[1]], DL.udo, DL.lydka, z) };
   });
-  const glowa = [s0[0], s0[1] + DL.szyja];
-  let o = '';
   for (const { h, n, z } of strony) {
-    o += stozek(h, n[0], 10.5, 8) + stozek(n[0], n[1], 7.8, 4.8) + stozek(n[1], [n[1][0] + 5 * z, n[1][1] - 2], 5, 4.4);
+    daj(czlon(h, n[0], 10.5, 8), 'cialo');
+    daj(czlon(n[0], n[1], 8, 4.8), 'cialo');
+    daj(czlon(n[1], [n[1][0] + 5 * z, n[1][1] - 2], 5, 4.4), 'cialo');
+    miesien(['Quads'], () => brzusiec(h, n[0], 10.5, 8, 0, 0.1, 0.98));
+    miesien(['Adductors'], () => brzusiec(h, n[0], 10.5, 8, z, 0.05, 0.7));
+    miesien(['Calves'], () => brzusiec(n[0], n[1], 8, 4.8, z, 0.05, 0.65, 1.5));
   }
   const [a, b] = strony;
-  o += `<polygon points="${[[a.s[0] + 3, a.s[1] + 5], [b.s[0] - 3, b.s[1] + 5], [b.h[0] - 9, b.h[1]], [a.h[0] + 9, a.h[1]]].map((q) => `${f(q[0])},${f(Y(q[1]))}`).join(' ')}"/>`;
-  o += stozek(s0, glowa, 6.5, 6) + kolo(glowa, 13.5);
-  for (const q of strony) o += reka(q.s, ...q.r);
-  let lina = '';
-  if (anim.lina) {
-    // najniżej dokładnie wtedy, gdy stopy są w górze
-    const faza = ((t - 0.22) / anim.dlugosc) * 2 * Math.PI;
-    const [d1, d2] = strony.map((q) => q.r[1]);
-    const srodek = 100 - 98 * Math.cos(faza);
-    const c = (srodek - 0.25 * d1[1]) / 0.75;
-    lina = `<path class="lina" d="M${f(d1[0])} ${f(Y(d1[1]))}C${f(d1[0] + 26)} ${f(Y(c))} ${f(d2[0] - 26)} ${f(Y(c))} ${f(d2[0])} ${f(Y(d2[1]))}"/>`;
+  daj(`M${f(a.s[0])} ${f(Y(a.s[1] + 7))}L${f(b.s[0])} ${f(Y(b.s[1] + 7))}Q${f(B[0] - 20)} ${f(Y(B[1] + 0.59 * tl))} ${f(B[0] - 13)} ${f(Y(B[1] + 0.31 * tl))}L${f(B[0] - 18.5)} ${f(Y(B[1]))}Q${f(B[0])} ${f(Y(B[1] - 16))} ${f(B[0] + 18.5)} ${f(Y(B[1]))}L${f(B[0] + 13)} ${f(Y(B[1] + 0.31 * tl))}Q${f(B[0] + 20)} ${f(Y(B[1] + 0.59 * tl))} ${f(a.s[0])} ${f(Y(a.s[1] + 7))}Z`, 'cialo');
+  daj(czlon(s0, glowa, 6.5, 6), 'cialo');
+  if (anim.tul) daj(sciezkaKola(glowa, 13.5), 'obrys');
+  daj(kolo(glowa, 13.5), 'cialo');
+  if (!anim.tul) miesien(['Traps'], () => `M${f(s0[0] - 15)} ${f(Y(s0[1] + 3))}Q${f(s0[0] - 6)} ${f(Y(s0[1] + 6))} ${f(s0[0] - 6)} ${f(Y(s0[1] + 13))}H${f(s0[0] + 6)}Q${f(s0[0] + 6)} ${f(Y(s0[1] + 6))} ${f(s0[0] + 15)} ${f(Y(s0[1] + 3))}Z`);
+  miesien(['Chest'], () => sciezkaKola([s0[0] - 8, s0[1] - 11], 7.5) + sciezkaKola([s0[0] + 8, s0[1] - 11], 7.5));
+  miesien(['Abs'], () => brzusiec([B[0], B[1] + 2], [B[0], B[1] + 38], 10, 10, 0, 0, 1));
+  if (pl.cardio) daj(sciezkaKola([s0[0] + 3, s0[1] - 13], 6), 'm-glowny');
+  for (const q of strony) {
+    daj(czlon(q.s, q.r[0], 7.6, 5.8), 'cialo');
+    daj(czlon(q.r[0], q.r[1], 5.8, 4.2), 'cialo');
+    daj(kolo(q.r[1], 5.2), 'cialo');
+    miesien(['Triceps'], () => brzusiec(q.s, q.r[0], 7.6, 5.8, q.z, 0.3, 1));
+    miesien(['Front Delts', 'Side Delts', 'Rear Delts'], () => czlon(q.s, mix2(q.s, q.r[0], 0.36), 9, 5.4));
   }
-  const c = typ ? strony.map((q) => ciezarSvg(typ, q.r[1], 0)).join('') : '';
-  return `${lina}<g class="cialo">${o}</g>${typ === 'kettle' ? ciezarSvg(typ, mix2(a.r[1], b.r[1], 0.5), 0) : c}`;
+  if (typ === 'kettle') ciezar(mix2(a.r[1], b.r[1], 0.5));
+  else if (typ) strony.forEach((q) => ciezar(q.r[1]));
 }
 
 const KRZESLO = '<path class="krzeslo" d="M202 201h50M207 201v39M247 240v-84"/>';
 
-export function rysuj(nazwa, t, { typ = null, lustro = false, skokowo = false } = {}) {
+export function rysuj(nazwa, t, { typ = null, lustro = false, skokowo = false, glowne = [], pomocnicze = [] } = {}) {
   const anim = ANIMACJE[nazwa];
-  const p = pozaW(anim, t, skokowo);
-  const cialo = anim.widok === 'przod' ? rysujPrzod(anim, p, anim.chwyt ? typ : null, t) : rysujBok(anim, p, anim.chwyt ? typ : null);
+  const ciezar = anim.chwyt ? typ : null;
+  const pl = plotno(anim, { typ: ciezar, glowne, pomocnicze });
+  (anim.widok === 'przod' ? rysujPrzod : rysujBok)(anim, pozaW(anim, t, skokowo), ciezar, pl);
   const przesuw = anim.sunie ? ` stroke-dasharray="44 18" stroke-dashoffset="${f(t * anim.sunie)}"` : '';
-  return `<g${lustro ? ' transform="matrix(-1 0 0 1 360 0)"' : ''}><path class="podloga" d="M-80 242H440"${przesuw}/>${anim.krzeslo ? KRZESLO : ''}${cialo}</g>`;
+  return `<g${lustro ? ' transform="matrix(-1 0 0 1 360 0)"' : ''}><path class="podloga" d="M-80 242.5H440"${przesuw}/>${anim.krzeslo ? KRZESLO : ''}${pl.svg()}</g>`;
 }
 
 /** Kadr dopasowany do ruchu: leżące ćwiczenia nie giną w pustym polu. Symetryczny, bo postać bywa odbita. */
@@ -274,15 +361,11 @@ const kadry = {};
 export function kadr(nazwa) {
   if (kadry[nazwa]) return kadry[nazwa];
   const anim = ANIMACJE[nazwa];
-  let pol = 75, gora = 130;
-  const punkt = (x, y, r) => { pol = Math.max(pol, Math.abs(x - 180) + r); gora = Math.min(gora, y - r); };
-  for (let i = 0; i < 16; i++) {
-    const svg = rysuj(nazwa, (anim.dlugosc * i) / 16, { typ: anim.chwyt ? 'kettle' : null });
-    for (const [, x, y, r] of svg.matchAll(/cx="([-\d.]+)" cy="([-\d.]+)" r="([-\d.]+)"/g)) punkt(+x, +y, +r);
-    for (const [, x, y] of svg.matchAll(/translate\(([-\d.]+) ([-\d.]+)\)/g)) punkt(+x, +y, anim.kettleDoGory ? 36 : 18);
-    for (const [, y] of svg.matchAll(/C[-\d.]+ ([-\d.]+)/g)) if (anim.lina) gora = Math.min(gora, 24);
-  }
-  if (anim.krzeslo) pol = Math.max(pol, 76);
+  let pol = anim.krzeslo ? 76 : 75, gora = 130;
+  punkty = [];
+  for (let i = 0; i < 16; i++) rysuj(nazwa, (anim.dlugosc * i) / 16, { typ: anim.chwyt ? 'kettle' : null });
+  for (const [x, y, r] of punkty) { pol = Math.max(pol, Math.abs(x - 180) + r); gora = Math.min(gora, Y(y) - r); }
+  punkty = null;
   pol += 8; gora -= 8;
   return (kadry[nazwa] = `${f(180 - pol)} ${f(gora)} ${f(2 * pol)} ${f(246 - gora)}`);
 }
@@ -299,14 +382,18 @@ function moment(nazwa) {
   }
   return naj[1];
 }
-export const nieruchoma = (nazwa, typ) => `<svg class="figura" viewBox="${kadr(nazwa)}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${rysuj(nazwa, moment(nazwa), { typ })}</svg>`;
+const miesnieZ = (c) => ({ glowne: c.miesnie ?? [], pomocnicze: c.pomocnicze ?? [] });
+export const nieruchoma = (c, typ) => `<svg class="figura" viewBox="${kadr(c.animacja)}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${rysuj(c.animacja, moment(c.animacja), { typ, ...miesnieZ(c) })}</svg>`;
 
 /** Podpina ciągłą animację do elementu <svg>. Ćwiczenie bez sylwetki pokazuje mapę mięśni. */
 export function ozyw(svg) {
   const skokowo = matchMedia('(prefers-reduced-motion: reduce)');
-  let co = null, start = 0, stop = null, id;
+  let co = null, start = 0, stop = null, id, ostatnia = 0;
   const klatka = (teraz) => {
-    if (co?.animacja && stop === null) svg.innerHTML = rysuj(co.animacja, (teraz - start) / 1000, { ...co, skokowo: skokowo.matches });
+    if (co?.animacja && stop === null && teraz - ostatnia > 30) { // ok. 30 klatek na sekundę wystarcza i oszczędza baterię
+      ostatnia = teraz;
+      svg.innerHTML = rysuj(co.animacja, Math.max(0, teraz - start) / 1000, { ...co, skokowo: skokowo.matches });
+    }
     id = requestAnimationFrame(klatka);
   };
   id = requestAnimationFrame(klatka);
@@ -314,11 +401,11 @@ export function ozyw(svg) {
     pokaz(cwiczenie, ciezar, lustro = false) {
       const nowe = { animacja: ANIMACJE[cwiczenie.animacja] ? cwiczenie.animacja : null, typ: ciezar?.typ ?? null, lustro, id: cwiczenie.id };
       if (co && Object.keys(nowe).every((k) => co[k] === nowe[k])) return;
-      co = nowe;
+      co = { ...nowe, ...miesnieZ(cwiczenie) };
       start = performance.now();
       if (stop !== null) stop = start;
       svg.setAttribute('viewBox', co.animacja ? kadr(co.animacja) : RAMKA_MIESNI);
-      svg.innerHTML = co.animacja ? rysuj(co.animacja, 0, co) : mapaMiesni(cwiczenie.miesnie ?? [], cwiczenie.pomocnicze ?? []);
+      svg.innerHTML = co.animacja ? rysuj(co.animacja, 0, co) : mapaMiesni(co.glowne, co.pomocnicze);
     },
     pauza(tak) {
       if (tak && stop === null) stop = performance.now();

@@ -3,6 +3,7 @@ import { NAZWY_ANIMACJI, ozyw } from './figura.js';
 import { budujPlan, czasPlanu, opisSprzetu, ciezarStacji } from './plan.js';
 import { esc } from './ekran.js';
 import { wybierzCwiczenie, zBiblioteki, pokazCwiczenie } from './okno.js';
+import { ekranSprzetu } from './sprzet.js';
 import { opcje, ustawOpcje, odblokuj, sygnal, mow, polskiGlos } from './dzwiek.js';
 
 const ZAKLADKI = [['treningi', 'Treningi'], ['cwiczenia', 'Ćwiczenia'], ['sprzet', 'Sprzęt'], ['dzwiek', 'Dźwięk']];
@@ -17,23 +18,24 @@ const poNazwie = (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl');
 const liczba = (pole, etykieta, v, min, max, krok = 1) => `<label class="pole">${etykieta}<input type="number" inputmode="decimal" data-pole="${pole}" value="${v}" min="${min}" max="${max}" step="${krok}" required></label>`;
 const ciezary = () => [['', 'Bez ciężaru'], ...Object.values(D.dane.sprzet).filter((s) => s.kg).map((s) => [s.id, opisSprzetu(s)])];
 const rodzajDla = (zakladka, id) => (zakladka === 'treningi' && id in D.dane.bloki ? 'bloki' : zakladka);
-const nazwaPozycji = (r, x) => (r === 'sprzet' ? opisSprzetu(x) : x.nazwa);
 const lacze = (z, id) => `#ustawienia/${z}${id ? `/${encodeURIComponent(id)}` : ''}`;
 const WSTECZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
 /* ---- lista ---- */
 function lista(zakladka, pytaj) {
-  const wiersze = (r, xs) => xs.map((x) => `<li><a href="${lacze(zakladka, x.id)}"><span>${esc(nazwaPozycji(r, x))}</span>${D.zmieniony(r, x.id) ? `<em>${D.wlasny(r, x.id) ? 'dodane' : 'zmienione'}</em>` : ''}</a></li>`).join('');
+  const wiersze = (r, xs) => xs.map((x) => `<li><a href="${lacze(zakladka, x.id)}"><span>${esc(x.nazwa)}</span>${D.zmieniony(r, x.id) ? `<em>${D.wlasny(r, x.id) ? 'dodane' : 'zmienione'}</em>` : ''}</a></li>`).join('');
   const tresc = {
     treningi: () => `<ul class="spis">${wiersze('treningi', Object.values(D.dane.treningi))}${wiersze('bloki', Object.values(D.dane.bloki))}</ul>`,
-    cwiczenia: () => `<button class="przycisk lekki" data-akcja="z-biblioteki">Dodaj ćwiczenie</button><ul class="spis">${wiersze('cwiczenia', Object.values(D.dane.cwiczenia).sort(poNazwie))}</ul>`,
-    sprzet: () => `<button class="przycisk lekki" data-akcja="nowy-ciezar">Dodaj ciężar</button><ul class="spis">${wiersze('sprzet', Object.values(D.dane.sprzet))}</ul>`,
+    cwiczenia: () => `<ul class="spis">${wiersze('cwiczenia', Object.values(D.dane.cwiczenia).sort(poNazwie))}</ul>`,
+    sprzet: () => '<div class="sprzety"></div>',
     dzwiek: () => `<label class="zaznacz"><input type="checkbox" data-dzwiek="glos"${opcje.glos ? ' checked' : ''}>Głos</label>
       <label class="zaznacz"><input type="checkbox" data-dzwiek="sygnaly"${opcje.sygnaly ? ' checked' : ''}>Sygnały</label>
       <button class="przycisk lekki" data-akcja="test">Sprawdź dźwięk</button>
       ${polskiGlos() ? '' : '<p class="uwaga">To urządzenie nie ma polskiego głosu. Dodasz go w ustawieniach systemu, w sekcji Dostępność.</p>'}`,
   }[zakladka]();
-  return `<h1>Ustawienia</h1>
+  const plus = { cwiczenia: ['z-biblioteki', 'Dodaj ćwiczenie'], sprzet: ['nowy-ciezar', 'Dodaj ciężar'] }[zakladka];
+  return `<header class="gorny"><a class="wstecz" href="#" aria-label="Wróć">${WSTECZ}</a>${plus ? `<button class="ikona" data-akcja="${plus[0]}" aria-label="${plus[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ''}</header>
+    <h1>Ustawienia</h1>
     <nav class="zakladki" aria-label="Sekcje ustawień">${ZAKLADKI.map(([z, n]) => `<a href="${lacze(z)}"${z === zakladka ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
     <div class="formularz">${tresc}${D.saZmiany() && zakladka !== 'dzwiek' ? `<button class="lacze" data-akcja="wszystko">${pytaj ? 'Na pewno przywrócić wszystko?' : 'Przywróć wszystko'}</button>` : ''}</div>`;
 }
@@ -59,7 +61,7 @@ function edycjaTreningu(r, x) {
   return `${pola}<ol class="edycja-stacji">${stacje}</ol><button class="przycisk lekki" data-akcja="dodaj-stacje">Dodaj ćwiczenie</button>`;
 }
 
-const edycjaCwiczenia = (r, x) => `<button class="podglad na-zoltym" data-akcja="opis" aria-label="Pokaż opis ćwiczenia"><svg class="figura" aria-hidden="true"></svg></button>
+const edycjaCwiczenia = (r, x) => `<button class="podglad" data-akcja="opis" aria-label="Pokaż opis ćwiczenia"><svg class="figura" aria-hidden="true"></svg></button>
     <label class="pole">Nazwa<input data-pole="nazwa" value="${esc(x.nazwa)}" maxlength="60" required></label>
     <label class="pole">Wskazówka<input data-pole="wskazowka" value="${esc(x.wskazowka)}" maxlength="60"></label>
     <label class="pole">Wymowa lektora<input data-pole="wymowa" value="${esc(x.wymowa ?? '')}" placeholder="${esc(x.nazwa)}" maxlength="60"></label>
@@ -67,24 +69,21 @@ const edycjaCwiczenia = (r, x) => `<button class="podglad na-zoltym" data-akcja=
     <label class="pole">Obraz<select data-pole="animacja">${opcjeSelect([['', 'Mapa mięśni'], ...NAZWY_ANIMACJI.map((n) => [n, `Sylwetka: ${n.replace(/-/g, ' ')}`])], x.animacja ?? '')}</select></label>
     <label class="zaznacz"><input type="checkbox" data-pole="jednostronne"${x.jednostronne ? ' checked' : ''}>Zmiana strony w połowie</label>`;
 
-const edycjaSprzetu = (r, x) => `<label class="pole">Nazwa<input data-pole="nazwa" value="${esc(x.nazwa)}" maxlength="30" required></label>
-    ${x.kg ? `<div class="pola"><label class="pole">Rodzaj<select data-pole="typ">${opcjeSelect([['kettle', 'Kettle'], ['hantle', 'Hantle']], x.typ)}</select></label>
-    ${liczba('kg', 'Kilogramy', x.kg, 0.5, 200, 0.5)}${liczba('sztuk', 'Sztuk', x.sztuk, 1, 4)}</div>` : ''}`;
-
 function edycja(zakladka, r, x, uwaga) {
   const wlasny = D.wlasny(r, x.id);
   const czas = r === 'bloki' ? x.stacje.reduce((s, y) => s + y.czas, 0) : r === 'treningi' ? czasPlanu(budujPlan(x, 0, D.dane)) : 0;
   return `<header class="gorny"><a class="wstecz" href="${lacze(zakladka)}" aria-label="Wróć">${WSTECZ}</a>${czas ? `<span>${Math.round(czas / 60)} min</span>` : ''}</header>
-    <h1>${esc(nazwaPozycji(r, x))}</h1>
-    <div class="formularz">${{ treningi: edycjaTreningu, bloki: edycjaTreningu, cwiczenia: edycjaCwiczenia, sprzet: edycjaSprzetu }[r](r, x)}
+    <h1>${esc(x.nazwa)}</h1>
+    <div class="formularz">${{ treningi: edycjaTreningu, bloki: edycjaTreningu, cwiczenia: edycjaCwiczenia }[r](r, x)}
       ${wlasny || D.zmieniony(r, x.id) ? `<button class="lacze" data-akcja="przywroc">${wlasny ? 'Usuń' : 'Przywróć oryginał'}</button>` : ''}
       <p class="uwaga" role="alert">${esc(uwaga)}</p></div>`;
 }
 
 export function ustawienia(kontener, [zakladka = 'treningi', id]) {
   if (!ZAKLADKI.some(([z]) => z === zakladka)) zakladka = 'treningi';
+  if (zakladka === 'sprzet') id = undefined; // sprzęt edytuje się w arkuszu, nie na osobnym ekranie
   const r = rodzajDla(zakladka, id);
-  let figura = null, pytaj = false, uwaga = '';
+  let figura = null, sprzety = null, pytaj = false, uwaga = '';
   const biezacy = () => structuredClone(D.dane[r][id]);
 
   const rysuj = () => {
@@ -93,12 +92,16 @@ export function ustawienia(kontener, [zakladka = 'treningi', id]) {
     const klucz = a.pole ? `[data-pole="${a.pole}"]` : a.akcja ? `[data-akcja="${a.akcja}"]${a.i ? `[data-i="${a.i}"]` : ''}` : null;
     figura?.koniec();
     figura = null;
+    sprzety?.koniec();
+    sprzety = null;
     kontener.innerHTML = `<div class="tresc">${id ? edycja(zakladka, r, D.dane[r][id], uwaga) : lista(zakladka, pytaj)}</div>`;
     if (id && r === 'cwiczenia') {
       const x = D.dane.cwiczenia[id];
       figura = ozyw(kontener.querySelector('.podglad svg'));
       figura.pokaz(x, D.dane.sprzet[x.ciezar]);
     }
+    const spisSprzetu = kontener.querySelector('.sprzety');
+    if (spisSprzetu) sprzety = ekranSprzetu(spisSprzetu);
     if (klucz) kontener.querySelector(klucz)?.focus({ preventScroll: true });
   };
 
@@ -133,22 +136,18 @@ export function ustawienia(kontener, [zakladka = 'treningi', id]) {
     const b = e.target.closest('button');
     if (!b) return;
     const { akcja } = b.dataset;
+    if (!akcja) return; // lista sprzętu ma własną obsługę
     const i = Number(b.dataset.i);
     uwaga = '';
     if (akcja === 'test') { odblokuj(); sygnal.odliczanie(); mow('Przerwa. Następne: goblet skłot, kettel 12 kilo.', 400); return; }
     if (akcja === 'opis') { const x = biezacy(); return pokazCwiczenie(x, D.dane.sprzet[x.ciezar]); }
     if (akcja === 'z-biblioteki') return wybierz((nowe) => { location.hash = lacze('cwiczenia', nowe); });
-    if (akcja === 'nowy-ciezar') {
-      const nowy = { id: `sprzet-${Date.now().toString(36)}`, nazwa: 'Kettle', typ: 'kettle', sztuk: 1, kg: 16 };
-      zapisz('sprzet', nowy);
-      location.hash = lacze('sprzet', nowy.id);
-      return;
-    }
+    if (akcja === 'nowy-ciezar') return sprzety.nowy();
     if (akcja === 'wszystko') {
       if (pytaj) D.przywrocWszystko();
       pytaj = !pytaj;
     } else if (akcja === 'przywroc') {
-      const gdzie = D.wlasny(r, id) ? D.gdzieUzywane(r, id) : [];
+      const gdzie = D.wlasny(r, id) ? D.gdzieUzywane(id) : [];
       if (gdzie.length) uwaga = `Najpierw usuń z: ${gdzie.join(', ')}.`;
       else D.przywroc(r, id);
     } else if (akcja === 'wymien') {
@@ -178,5 +177,5 @@ export function ustawienia(kontener, [zakladka = 'treningi', id]) {
   };
 
   rysuj();
-  return () => { figura?.koniec(); kontener.onclick = null; kontener.onchange = null; };
+  return () => { figura?.koniec(); sprzety?.koniec(); kontener.onclick = null; kontener.onchange = null; };
 }

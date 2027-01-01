@@ -21,10 +21,10 @@ Skróty: `spacja` pauza, `→` pomiń, `Esc` pauza (na pełnym ekranie pierwszy 
 
 | Plik | Zawartość |
 |---|---|
-| `dane/sprzet.json` | Kettle, hantle, skakanka, krzesło, mata |
+| `dane/sprzet.json` | Kettle, hantle, krzesło, mata |
 | `dane/cwiczenia.json` | Nazwa, wymowa dla lektora, wskazówka, domyślny ciężar, sylwetka, zmiana strony |
 | `dane/treningi.json` | Treningi, rozgrzewka, rozciąganie, czasy przejść |
-| `dane/biblioteka.json` | 329 dodatkowych ćwiczeń do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
+| `dane/biblioteka.json` | 323 dodatkowe ćwiczenia do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
 
 W `treningi.json`:
 
@@ -33,7 +33,7 @@ W `treningi.json`:
 - `miedzy` – sekundy między stacjami (serie) lub obwodami.
 - Stacja może nadpisać ciężar: `{ "cwiczenie": "wykroki", "ciezar": "kettle-12" }`.
 
-Zmiany z ekranu Ustawienia nakładają się na te pliki i ich nie modyfikują. Pozycja zmieniona w ustawieniach ignoruje późniejsze zmiany w pliku, dopóki nie klikniesz „Przywróć oryginał”.
+Zmiany z ekranu Ustawienia nakładają się na te pliki i ich nie modyfikują. Pozycja zmieniona w ustawieniach ignoruje późniejsze zmiany w pliku, dopóki nie klikniesz „Przywróć oryginał”. Usunięty sprzęt jest w zmianach zapisany jako `null`; wraca po „Przywróć wszystko”.
 
 ## Kod
 
@@ -41,11 +41,12 @@ Zmiany z ekranu Ustawienia nakładają się na te pliki i ich nie modyfikują. P
 |---|---|
 | `js/plan.js` | Trening → lista odcinków czasu |
 | `js/ekran.js` | Ekran treningu i zegar |
-| `js/figura.js` | Animowane sylwetki (klatki kluczowe + IK) |
+| `js/figura.js` | Animowane sylwetki (klatki kluczowe + IK) z podświetlonymi mięśniami |
 | `js/miesnie.js` | Mapa mięśni |
 | `js/okno.js` | Opis ćwiczenia i wybór ćwiczenia |
 | `js/dzwiek.js` | Sygnały i polski lektor |
 | `js/dane.js` | Pliki JSON + zmiany z ustawień |
+| `js/sprzet.js` | Lista sprzętu: przesunięcie w lewo, edycja, usuwanie z zamiennikiem |
 | `js/ustawienia.js`, `js/historia.js`, `js/app.js` | Pozostałe ekrany |
 
 Testy: `npm test`.

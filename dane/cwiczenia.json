@@ -112,18 +112,18 @@
   },
   {
     "id": "skakanka",
-    "nazwa": "Skakanka",
-    "animacja": "skakanka",
-    "wskazowka": "Niskie skoki, kręć nadgarstkami",
+    "nazwa": "Skoki w miejscu",
+    "animacja": "skoki",
+    "wskazowka": "Niskie skoki, ląduj miękko",
     "ciezar": null,
-    "sprzet": [ "skakanka" ],
+    "sprzet": [],
     "jednostronne": false,
     "miesnie": [ "Cardio" ],
     "pomocnicze": [ "Calves", "Quads", "Hamstrings", "Glutes" ],
     "kroki": [
-      "Trzymaj uchwyty na wysokości bioder, łokcie blisko ciała.",
-      "Obracaj skakankę nadgarstkami.",
-      "Skacz tylko tak wysoko, by skakanka przeszła, i ląduj miękko na przedniej części stóp.",
+      "Stań prosto, stopy blisko siebie, łokcie przy ciele.",
+      "Odbijaj się lekko z przedniej części stóp, nisko nad podłogą.",
+      "Ląduj miękko, z lekko ugiętymi kolanami.",
       "Utrzymuj równy rytm."
     ],
     "zrodlo": "2612"
@@ -584,5 +584,112 @@
       "Połóż tułów na udach, ręce daleko w przód.",
       "Oddychaj spokojnie w plecy."
     ]
+  },
+  {
+    "id": "b-0294",
+    "nazwa": "Uginanie na biceps",
+    "ciezar": "hantle-5",
+    "animacja": "uginanie",
+    "jednostronne": false,
+    "miesnie": [ "Biceps" ],
+    "pomocnicze": [ "Forearms" ],
+    "kroki": [
+      "Stań prosto z hantlem w każdej dłoni, dłonie skierowane do przodu.",
+      "Ugnij ręce i unieś hantle do barków, łokcie blisko boków.",
+      "Trzymaj ciało nieruchomo; jeśli musisz się bujać, weź mniejszy ciężar.",
+      "Powoli opuść hantle, aż wyprostujesz ręce."
+    ],
+    "zrodlo": "0294",
+    "wskazowka": "Łokcie przy tułowiu, opuszczaj powoli",
+    "sprzet": []
+  },
+  {
+    "id": "b-0430",
+    "nazwa": "Prostowanie ramion",
+    "ciezar": "hantle-5",
+    "animacja": "triceps",
+    "jednostronne": false,
+    "miesnie": [ "Triceps" ],
+    "pomocnicze": [ "Shoulders" ],
+    "kroki": [
+      "Stań ze stopami na szerokość bioder i trzymaj jeden hantel nad głową, obie dłonie pod jego górnym końcem.",
+      "Ugnij łokcie i opuść hantel za głowę, ramiona przy uszach.",
+      "Wyprostuj ręce nad głową, nie wyginając pleców."
+    ],
+    "zrodlo": "0430",
+    "wskazowka": "Łokcie nieruchomo, hantle za głowę",
+    "sprzet": []
+  },
+  {
+    "id": "b-0334",
+    "nazwa": "Wznosy bokiem",
+    "ciezar": "hantle-5",
+    "animacja": "wznosy",
+    "jednostronne": false,
+    "miesnie": [ "Side Delts" ],
+    "pomocnicze": [ "Traps" ],
+    "kroki": [
+      "Stań prosto z hantlem w każdej dłoni, łokcie lekko ugięte.",
+      "Unieś ręce na boki na wysokość barków.",
+      "Powoli opuść ręce do boków.",
+      "Prowadź ruch łokciami i trzymaj barki nisko."
+    ],
+    "zrodlo": "0334",
+    "wskazowka": "Lekko ugięte łokcie, dłonie do wysokości barków",
+    "sprzet": []
+  },
+  {
+    "id": "b-1373",
+    "nazwa": "Wspięcia na palce",
+    "ciezar": null,
+    "animacja": "wspiecia",
+    "jednostronne": false,
+    "miesnie": [ "Calves" ],
+    "pomocnicze": [],
+    "kroki": [
+      "Stań z dłońmi na biodrach, stopy dokładnie pod nimi.",
+      "Wespnij się na palce tak wysoko, jak potrafisz.",
+      "Zatrzymaj na chwilę.",
+      "Powoli opuść pięty na podłogę."
+    ],
+    "zrodlo": "1373",
+    "wskazowka": "Zatrzymaj na górze, opuszczaj powoli",
+    "sprzet": []
+  },
+  {
+    "id": "b-0293",
+    "nazwa": "Wiosłowanie hantlami",
+    "ciezar": "hantle-5",
+    "animacja": "wioslo-oburacz",
+    "jednostronne": false,
+    "miesnie": [ "Mid Back" ],
+    "pomocnicze": [ "Biceps", "Forearms" ],
+    "kroki": [
+      "Pochyl się w biodrach, aż tułów będzie wyraźnie poniżej pionu, plecy proste.",
+      "Pozwól hantlom zwisać, po jednym w każdej dłoni, dłonie skierowane jedna do drugiej.",
+      "Przyciągnij hantle do boków, łokcie do tyłu.",
+      "Powoli opuść ciężar, aż wyprostujesz ręce."
+    ],
+    "zrodlo": "0293",
+    "wskazowka": "Plecy proste, łokcie blisko ciała",
+    "sprzet": []
+  },
+  {
+    "id": "b-0383",
+    "nazwa": "Odwrotne rozpiętki",
+    "ciezar": "hantle-5",
+    "animacja": "rozpietki",
+    "jednostronne": false,
+    "miesnie": [ "Rear Delts" ],
+    "pomocnicze": [ "Traps", "Mid Back" ],
+    "kroki": [
+      "Pochyl się w biodrach, aż tułów będzie prawie równolegle do podłogi, plecy proste.",
+      "Pozwól hantlom zwisać, po jednym w każdej dłoni, dłonie skierowane jedna do drugiej, łokcie lekko ugięte.",
+      "Unieś ręce na boki, aż będą na wysokości barków.",
+      "Powoli opuść barki."
+    ],
+    "zrodlo": "0383",
+    "wskazowka": "Pochyl się, prowadź łokcie na boki",
+    "sprzet": []
   }
 ]

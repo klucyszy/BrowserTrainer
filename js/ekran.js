@@ -1,6 +1,7 @@
 import { dane } from './dane.js';
 import { budujPlan, czasPlanu, czyRuch, opisCiezaru } from './plan.js';
 import { ozyw, pierwszaStrona } from './figura.js';
+import { poPolsku } from './miesnie.js';
 import { odmiana } from './historia.js';
 import { odblokuj, sygnal, mow, cisza } from './dzwiek.js';
 
@@ -23,8 +24,9 @@ export function pasek(plan) {
   return `<div class="postep" aria-hidden="true">${html}</div>`;
 }
 
-const NAZWY_FAZ = { przygotowanie: 'Przygotuj się', przejscie: 'Przejście', przerwa: 'Przerwa', dluga: 'Dłuższa przerwa', praca: 'Praca' };
-const TLO = { praca: 'na-zoltym', rozgrzewka: 'na-lila', rozciaganie: 'na-lila' };
+const NAZWY_FAZ = { przygotowanie: 'Przygotuj się', przejscie: 'Przerwa', przerwa: 'Przerwa', dluga: 'Dłuższa przerwa' };
+const ZMIANA = 3000; // ms ekranu „Zmień stronę”
+export const duza = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const PORZADKOWE = ['', 'pierwsz', 'drug', 'trzec', 'czwart', 'piąt', 'szóst'];
 const Z_ILU = ['', 'jednego', 'dwóch', 'trzech', 'czterech', 'pięciu', 'sześciu'];
 const seriaSlownie = (n, z) => (PORZADKOWE[n] && Z_ILU[z] ? `Seria ${PORZADKOWE[n]}${n === 3 ? 'ia' : 'a'}${n === z ? ', ostatnia' : ` z ${Z_ILU[z]}`}.` : `Seria ${n}.`);
@@ -32,7 +34,7 @@ const obwodSlownie = (n, z) => (PORZADKOWE[n] && Z_ILU[z] ? `Obwód ${PORZADKOWE
 
 /** Pasek przeglądarki i tło za kolumną w kolorze ekranu. */
 export function kolorPaska(el) {
-  document.querySelector('meta[name=theme-color]').content = el ? getComputedStyle(el).getPropertyValue('--kolor-paska').trim() : '#F1F4FA';
+  document.querySelector('meta[name=theme-color]').content = el ? getComputedStyle(el).getPropertyValue('--kolor-paska').trim() : '#FFFFFF';
 }
 
 /** Zegar w workerze: przeglądarka nie spowalnia go, gdy karta jest w tle. */
@@ -53,18 +55,22 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   const planowany = czasPlanu(plan);
   const poczatek = new Date();
 
+  // Jeden zestaw elementów na wszystkie etapy; klasy ekranu (ruch, odpoczynek, zaraz, zmiana, pauza) decydują, co widać.
   kontener.innerHTML = `
-    <section class="ekran" aria-label="${esc(trening.nazwa)}"><div class="kolumna">
-      <header>${pasek(plan)}<div class="licznik"><span class="faza"></span><span class="nr"></span></div></header>
-      <div class="zegar"><div class="cyfry" role="timer"></div><div class="strona"></div></div>
+    <section class="ekran" aria-label="${esc(trening.nazwa)}"><div class="kolumna"><div class="uklad">
+      <div class="serie" aria-hidden="true"></div>
+      ${pasek(plan)}
+      <div class="naglowek"><span class="faza"></span><span class="strona"></span></div>
+      <div class="cyfry" role="timer"></div>
       <div class="scena"><svg class="figura" aria-hidden="true"></svg></div>
-      <div class="opis"><p class="dalej-etykieta"></p><h1></h1><p class="kg"></p><p class="rada"></p></div>
+      <div class="opis"><h1></h1><p class="partia"></p></div>
+      <div class="zmien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Zmień stronę</div>
       <div class="sterowanie">
         <button class="przycisk lekki zakoncz">Zakończ</button>
         <button class="przycisk lekki pomin">Pomiń</button>
-        <button class="przycisk wstrzymaj">Pauza</button>
+        <button class="przycisk wstrzymaj"></button>
       </div>
-    </div></section>`;
+    </div></div></section>`;
   const $ = (s) => kontener.querySelector(s);
   const ekran = $('.ekran');
   const kreski = [...kontener.querySelectorAll('.postep i')].map((el) => ({ el, od: +el.dataset.od, do: +el.dataset.do }));
@@ -98,6 +104,21 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     return druga ? (p === 'prawa' ? 'lewa' : 'prawa') : p;
   }
 
+  const numer = (o) => `${trening.uklad === 'serie' ? 'Seria' : 'Obwód'} ${o.nr} z ${trening.ile}`;
+
+  /** Druga linijka przerwy: nowe ćwiczenie z ciężarem albo numer następnej serii tego samego. */
+  function coDalej(o) {
+    if (o.faza === 'przerwa' && trening.uklad === 'serie') return `Następna seria: ${o.nr} z ${trening.ile}`;
+    return `Następne${o.ciezar ? `, ${opisCiezaru(o.cwiczenie, o.ciezar, dane)}` : ''}`;
+  }
+
+  /** Pasek pracy: serie ćwiczenia, stacje obwodu albo kolejne pozycje rozgrzewki. */
+  function ustawSerie(o) {
+    const blok = o.faza !== 'praca' ? plan.filter((x) => x.faza === o.faza) : null;
+    const [ile, tu] = blok ? [blok.length, blok.indexOf(o)] : trening.uklad === 'serie' ? [trening.ile, o.nr - 1] : [trening.stacje.length, o.stacja - 1];
+    $('.serie').innerHTML = Array.from({ length: ile }, (_, n) => `<i${n === tu ? ' class="teraz"' : ''} style="--p:${n < tu ? 1 : 0}"></i>`).join('');
+  }
+
   function pokazFigure(o, lustro) {
     figura.pokaz(o.cwiczenie, o.ciezar, lustro);
   }
@@ -112,22 +133,18 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     ostatniaSekunda = null;
     zmienionaStrona = false;
 
-    ekran.className = `ekran ${TLO[o.faza] ?? 'na-niebieskim'}${pauza ? ' pauza' : ''}`;
+    ekran.className = `ekran ${ruch ? 'ruch na-bialym' : 'odpoczynek na-niebieskim'}${pauza ? ' pauza' : ''}`;
     kolorPaska(ekran);
 
-    const blok = ruch ? o.faza : plan[i + 1].faza;
-    $('.faza').innerHTML = o.faza === 'dluga' ? `${KROPLA}${NAZWY_FAZ.dluga}` : ruch && blok !== 'praca' ? esc(dane.bloki[blok].nazwa) : NAZWY_FAZ[o.faza];
-    if (blok === 'praca') $('.nr').textContent = `${trening.uklad === 'serie' ? 'Seria' : 'Obwód'} ${o.nr} z ${trening.ile}`;
-    else {
-      const lista = plan.filter((x) => x.faza === blok);
-      $('.nr').textContent = `${lista.indexOf(ruch ? o : plan[i + 1]) + 1} z ${lista.length}`;
-    }
-    $('.dalej-etykieta').textContent = ruch ? '' : 'Następne';
-    $('h1').textContent = o.cwiczenie.nazwa;
-    $('h1').classList.toggle('dlugie', o.cwiczenie.nazwa.length > 20);
-    $('.kg').textContent = blok === 'praca' ? opisCiezaru(o.cwiczenie, o.ciezar, dane) : '';
-    $('.rada').textContent = o.cwiczenie.wskazowka;
-    $('.strona').textContent = o.cwiczenie.jednostronne ? `Strona ${strona(o, false)}` : '';
+    const c = o.cwiczenie;
+    const blok = ruch && o.faza !== 'praca';
+    $('.faza').innerHTML = blok ? esc(dane.bloki[o.faza].nazwa) : ruch ? numer(o) : `${o.faza === 'dluga' ? KROPLA : ''}${NAZWY_FAZ[o.faza]}`;
+    $('.strona').textContent = ruch && c.jednostronne ? `${duza(strona(o, false))} strona` : '';
+    $('h1').textContent = c.nazwa;
+    $('.partia').textContent = ruch ? duza(poPolsku((c.miesnie ?? []).slice(0, 1))) : coDalej(o);
+    $('.partia').classList.toggle('kropka', ruch);
+    if (ruch) ustawSerie(o);
+    $('.figura').setAttribute('preserveAspectRatio', ruch ? 'xMidYMid meet' : 'xMidYMax meet');
     pokazFigure(o, false);
 
     if (!ruch) {
@@ -148,10 +165,16 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   function rysujCzas() {
     const o = plan[i];
     const s = Math.ceil(zostalo / 1000);
+    if (czyRuch(o)) {
+      $('.serie .teraz')?.style.setProperty('--p', 1 - zostalo / (o.czas * 1000));
+      const poZmianie = o.czas * 500 - zostalo;
+      ekran.classList.toggle('zmiana', zmienionaStrona && poZmianie < ZMIANA);
+    }
     for (const k of kreski) {
       const p = i > k.do ? 1 : i < k.od ? 0 : (i - k.od + 1 - zostalo / (o.czas * 1000)) / (k.do - k.od + 1);
       k.el.style.setProperty('--p', p);
       k.el.classList.toggle('teraz', i >= k.od && i <= k.do);
+      k.el.classList.toggle('byla', i > k.do);
     }
     if (s === ostatniaSekunda) return;
     const pierwszy = ostatniaSekunda === null;
@@ -159,11 +182,22 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     const c = $('.cyfry');
     c.textContent = s;
     c.classList.toggle('trzy', s > 99);
+    // Ostatnie 3 sekundy odpoczynku: sama cyfra na białym, żeby było ją widać kątem oka.
+    const start3 = !czyRuch(o) && s <= 3 && !pauza;
+    if (start3 && !ekran.classList.contains('zaraz')) {
+      ekran.classList.replace('na-niebieskim', 'na-bialym');
+      ekran.classList.add('zaraz');
+      kolorPaska(ekran);
+    }
     if (pierwszy || pauza) return;
     if (s <= 3 && s > 0) sygnal.odliczanie();
     // W rozgrzewce i rozciąganiu nie ma przerw, więc następne zapowiadamy przed końcem.
     const n = plan[i + 1];
-    if (s === 7 && o.czas >= 20 && czyRuch(o) && n && czyRuch(n)) mow(`Następne: ${wymowa(n.cwiczenie)}.`, 0);
+    if (s === 7 && o.czas >= 20 && czyRuch(o) && n && czyRuch(n)) {
+      mow(`Następne: ${wymowa(n.cwiczenie)}.`, 0);
+      $('.partia').textContent = `Następne: ${n.cwiczenie.nazwa}`;
+      $('.partia').classList.remove('kropka');
+    }
   }
 
   function tik() {
@@ -184,7 +218,7 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
       const s = strona(o, true);
       sygnal.strona();
       mow(`Zmiana strony. ${s}.`, 350);
-      $('.strona').textContent = `Strona ${s}`;
+      $('.strona').textContent = `${duza(s)} strona`;
       pokazFigure(o, true);
     }
     if (zostalo <= 0) return wejdz(i + 1, koniecO);
@@ -198,7 +232,12 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
     else { odblokuj(); koniecO = performance.now() + zostalo; ostatniTik = performance.now(); nieGas(); }
     figura.pauza(tak);
     ekran.classList.toggle('pauza', tak);
-    $('.wstrzymaj').textContent = tak ? 'Wznów' : 'Pauza';
+    przyciskPauzy();
+  }
+
+  function przyciskPauzy() {
+    $('.wstrzymaj').innerHTML = pauza ? 'Wznów' : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
+    $('.wstrzymaj').setAttribute('aria-label', pauza ? 'Wznów' : 'Pauza');
   }
 
   function pomin() { if (trwa) { cisza(); wejdz(i + 1); } }
@@ -249,6 +288,7 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   document.addEventListener('visibilitychange', powrot);
   addEventListener('beforeunload', ostrzez);
 
+  przyciskPauzy();
   odblokuj();
   document.documentElement.requestFullscreen?.().catch(() => {});
   nieGas();

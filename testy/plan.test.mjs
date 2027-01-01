@@ -68,10 +68,10 @@ test('obwody: liczba stacji i 60 s między obwodami', () => {
   }
 });
 
-test('Dwunastka i Środek nie mają rozgrzewki ani rozciągania', () => {
+test('krótkie treningi i stretching nie mają rozgrzewki ani rozciągania', () => {
   for (const x of t.treningi) {
     const p = plan(x.id);
-    const krotki = ['dwunastka', 'srodek'].includes(x.id);
+    const krotki = ['dwunastka', 'srodek', 'kocie-ruchy'].includes(x.id);
     assert.equal(ile(p, 'rozgrzewka') > 0, !krotki, x.id);
     assert.equal(ile(p, 'rozciaganie') > 0, !krotki, x.id);
   }

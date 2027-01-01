@@ -7,7 +7,7 @@ import { esc } from './ekran.js';
 
 const ZAMKNIJ = '<button class="zamknij" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 
-function okno(html, klasa, poZamknieciu) {
+export function okno(html, klasa, poZamknieciu) {
   const d = document.createElement('dialog');
   d.className = `okno ${klasa}`;
   d.innerHTML = `<div class="wnetrze">${ZAMKNIJ}${html}</div>`;
@@ -24,7 +24,7 @@ export function pokazCwiczenie(c, ciezar) {
   let figura;
   const d = okno(`
     <h2>${esc(c.nazwa)}</h2><p class="kg">${esc(opisCiezaru(c, ciezar, dane))}</p>
-    ${ANIMACJE[c.animacja] ? '<div class="podglad na-zoltym"><svg class="figura" aria-hidden="true"></svg></div>' : ''}
+    ${ANIMACJE[c.animacja] ? '<div class="podglad"><svg class="figura" aria-hidden="true"></svg></div>' : ''}
     <ol class="kroki">${(c.kroki ?? []).map((k) => `<li>${esc(k)}</li>`).join('')}</ol>
     ${c.miesnie?.length ? `<div class="partie"><svg class="miesnie" viewBox="${RAMKA_MIESNI}" aria-hidden="true">${mapaMiesni(c.miesnie, c.pomocnicze ?? [])}</svg>
       <dl><dt class="glowne">Główne</dt><dd>${esc(poPolsku(c.miesnie))}</dd>${c.pomocnicze?.length ? `<dt class="pomoc">Pomocnicze</dt><dd>${esc(poPolsku(c.pomocnicze))}</dd>` : ''}</dl></div>` : ''}`,
@@ -50,7 +50,7 @@ export function wybierzCwiczenie(gotowe) {
   const pole = d.querySelector('input');
   const pozycja = (c) => {
     const ciezar = dane.sprzet[c.ciezar];
-    const obraz = ANIMACJE[c.animacja] ? nieruchoma(c.animacja, ciezar?.typ) : `<svg class="miesnie" viewBox="${RAMKA_MIESNI}" aria-hidden="true">${mapaMiesni(c.miesnie ?? [], c.pomocnicze ?? [])}</svg>`;
+    const obraz = ANIMACJE[c.animacja] ? nieruchoma(c, ciezar?.typ) : `<svg class="miesnie" viewBox="${RAMKA_MIESNI}" aria-hidden="true">${mapaMiesni(c.miesnie ?? [], c.pomocnicze ?? [])}</svg>`;
     return `<li><button data-id="${esc(c.id)}"><span class="obraz">${obraz}</span><span><b>${esc(c.nazwa)}</b><small>${esc([ciezar ? opisSprzetu(ciezar) : '', poPolsku(c.miesnie ?? [])].filter(Boolean).join(', '))}</small></span></button></li>`;
   };
   const rysuj = () => {

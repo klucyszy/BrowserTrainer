@@ -89,6 +89,5 @@ export function opisSprzetu(s) {
 export function opisCiezaru(cwiczenie, ciezar, dane) {
   if (ciezar) return opisSprzetu(ciezar);
   const bezMaty = cwiczenie.sprzet.filter((x) => x !== 'mata').map((x) => dane.sprzet[x]?.nazwa).filter(Boolean);
-  const opis = bezMaty.join(', ') || 'Masa ciała';
-  return opis === cwiczenie.nazwa ? '' : opis; // „Skakanka” dwa razy nic nie wnosi
+  return bezMaty.join(', ') || 'Masa ciała';
 }

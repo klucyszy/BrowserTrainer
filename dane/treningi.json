@@ -31,9 +31,51 @@
   ],
   "treningi": [
     {
+      "id": "skrzydla",
+      "nazwa": "Skrzydła",
+      "rodzaj": "góra ciała",
+      "uklad": "serie",
+      "ile": 3,
+      "tempo": [
+        { "praca": 40, "przerwa": 30 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "stacje": [
+        { "cwiczenie": "wioslowanie" },
+        { "cwiczenie": "pompki" },
+        { "cwiczenie": "b-0383" },
+        { "cwiczenie": "wyciskanie-hantli" },
+        { "cwiczenie": "b-0293" },
+        { "cwiczenie": "b-0294" }
+      ]
+    },
+    {
+      "id": "sprezyny",
+      "nazwa": "Sprężyny",
+      "rodzaj": "dół ciała",
+      "uklad": "serie",
+      "ile": 3,
+      "tempo": [
+        { "praca": 40, "przerwa": 30 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "stacje": [
+        { "cwiczenie": "goblet-squat" },
+        { "cwiczenie": "martwy-ciag" },
+        { "cwiczenie": "wykroki-kettle" },
+        { "cwiczenie": "wejscia" },
+        { "cwiczenie": "most-biodrowy" },
+        { "cwiczenie": "b-1373" }
+      ]
+    },
+    {
       "id": "fundament",
-      "nazwa": "Fundament",
-      "rodzaj": "siła",
+      "nazwa": "Żelazo",
+      "rodzaj": "siła, całe ciało",
       "uklad": "serie",
       "ile": 3,
       "tempo": [
@@ -53,7 +95,7 @@
     },
     {
       "id": "silnik",
-      "nazwa": "Silnik",
+      "nazwa": "Turbo",
       "rodzaj": "cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -76,8 +118,8 @@
     },
     {
       "id": "mieszanka",
-      "nazwa": "Mieszanka",
-      "rodzaj": "hybryda",
+      "nazwa": "Koktajl",
+      "rodzaj": "siła i cardio",
       "uklad": "obwody",
       "ile": 3,
       "tempo": [
@@ -98,9 +140,34 @@
       ]
     },
     {
+      "id": "wyscig",
+      "nazwa": "Finisz",
+      "rodzaj": "styl Hyrox",
+      "uklad": "obwody",
+      "ile": 2,
+      "tempo": [
+        { "praca": 45, "przerwa": 15 },
+        { "praca": 60, "przerwa": 15 },
+        { "praca": 90, "przerwa": 15 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "stacje": [
+        { "cwiczenie": "bieg-bokserski" },
+        { "cwiczenie": "swing" },
+        { "cwiczenie": "bieg-bokserski" },
+        { "cwiczenie": "wykroki-kettle" },
+        { "cwiczenie": "bieg-bokserski" },
+        { "cwiczenie": "spacer-farmera" },
+        { "cwiczenie": "burpees" },
+        { "cwiczenie": "thruster-kettle" }
+      ]
+    },
+    {
       "id": "dwunastka",
-      "nazwa": "Dwunastka",
-      "rodzaj": "szybki",
+      "nazwa": "Espresso",
+      "rodzaj": "szybki, całe ciało",
       "uklad": "obwody",
       "ile": 2,
       "tempo": [
@@ -120,8 +187,8 @@
     },
     {
       "id": "srodek",
-      "nazwa": "Środek",
-      "rodzaj": "core",
+      "nazwa": "Rdzeń",
+      "rodzaj": "brzuch i plecy",
       "uklad": "obwody",
       "ile": 2,
       "tempo": [
@@ -138,28 +205,27 @@
       ]
     },
     {
-      "id": "wyscig",
-      "nazwa": "Wyścig",
-      "rodzaj": "styl Hyrox",
+      "id": "kocie-ruchy",
+      "nazwa": "Kocie ruchy",
+      "rodzaj": "stretching",
       "uklad": "obwody",
       "ile": 2,
       "tempo": [
-        { "praca": 45, "przerwa": 15 },
-        { "praca": 60, "przerwa": 15 },
-        { "praca": 90, "przerwa": 15 }
+        { "praca": 45, "przerwa": 10 }
       ],
-      "miedzy": 60,
-      "rozgrzewka": true,
-      "rozciaganie": true,
+      "miedzy": 20,
+      "rozgrzewka": false,
+      "rozciaganie": false,
       "stacje": [
-        { "cwiczenie": "skakanka" },
-        { "cwiczenie": "swing" },
-        { "cwiczenie": "skakanka" },
-        { "cwiczenie": "wykroki-kettle" },
-        { "cwiczenie": "skakanka" },
-        { "cwiczenie": "spacer-farmera" },
-        { "cwiczenie": "burpees" },
-        { "cwiczenie": "thruster-kettle" }
+        { "cwiczenie": "krazenia-ramion" },
+        { "cwiczenie": "kocie-grzbiety" },
+        { "cwiczenie": "pozycja-dziecka" },
+        { "cwiczenie": "wykrok-rotacja" },
+        { "cwiczenie": "zginacze" },
+        { "cwiczenie": "gleboki-przysiad" },
+        { "cwiczenie": "czworoglowe" },
+        { "cwiczenie": "sklon" },
+        { "cwiczenie": "klatka" }
       ]
     }
   ]
