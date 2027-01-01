@@ -1,6 +1,6 @@
 import * as D from './dane.js';
 import { NAZWY_ANIMACJI, ozyw } from './figura.js';
-import { budujPlan, czasPlanu, opisSprzetu, ciezarStacji } from './plan.js';
+import { budujPlan, czasPlanu, opisSprzetu, ciezarStacji, czyCiezar } from './plan.js';
 import { esc } from './ekran.js';
 import { wybierzCwiczenie, zBiblioteki, pokazCwiczenie } from './okno.js';
 import { ekranSprzetu } from './sprzet.js';
@@ -16,7 +16,7 @@ const ikona = (akcja, i, opis, wyl) => `<button data-akcja="${akcja}" data-i="${
 const opcjeSelect = (lista, wybrane) => lista.map(([v, n]) => `<option value="${esc(v)}"${v === wybrane ? ' selected' : ''}>${esc(n)}</option>`).join('');
 const poNazwie = (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl');
 const liczba = (pole, etykieta, v, min, max, krok = 1) => `<label class="pole">${etykieta}<input type="number" inputmode="decimal" data-pole="${pole}" value="${v}" min="${min}" max="${max}" step="${krok}" required></label>`;
-const ciezary = () => [['', 'Bez ciężaru'], ...Object.values(D.dane.sprzet).filter((s) => s.kg).map((s) => [s.id, opisSprzetu(s)])];
+const ciezary = () => [['', 'Bez ciężaru'], ...Object.values(D.dane.sprzet).filter(czyCiezar).map((s) => [s.id, opisSprzetu(s)])];
 const rodzajDla = (zakladka, id) => (zakladka === 'treningi' && id in D.dane.bloki ? 'bloki' : zakladka);
 const lacze = (z, id) => `#ustawienia/${z}${id ? `/${encodeURIComponent(id)}` : ''}`;
 const WSTECZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -33,7 +33,7 @@ function lista(zakladka, pytaj) {
       <button class="przycisk lekki" data-akcja="test">Sprawdź dźwięk</button>
       ${polskiGlos() ? '' : '<p class="uwaga">To urządzenie nie ma polskiego głosu. Dodasz go w ustawieniach systemu, w sekcji Dostępność.</p>'}`,
   }[zakladka]();
-  const plus = { cwiczenia: ['z-biblioteki', 'Dodaj ćwiczenie'], sprzet: ['nowy-ciezar', 'Dodaj ciężar'] }[zakladka];
+  const plus = { cwiczenia: ['z-biblioteki', 'Dodaj ćwiczenie'], sprzet: ['nowy-ciezar', 'Dodaj kettle, hantle albo gumę'] }[zakladka];
   return `<header class="gorny"><a class="wstecz" href="#" aria-label="Wróć">${WSTECZ}</a>${plus ? `<button class="ikona" data-akcja="${plus[0]}" aria-label="${plus[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ''}</header>
     <h1>Ustawienia</h1>
     <nav class="zakladki" aria-label="Sekcje ustawień">${ZAKLADKI.map(([z, n]) => `<a href="${lacze(z)}"${z === zakladka ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>

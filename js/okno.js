@@ -45,7 +45,7 @@ export function wybierzCwiczenie(gotowe) {
   let sprzet = '';
   const d = okno(`<h2>Wybierz ćwiczenie</h2>
     <input type="search" placeholder="Szukaj" aria-label="Szukaj ćwiczenia" enterkeyhint="search">
-    <div class="filtry">${[['', 'Wszystko'], ['kettle', 'Kettle'], ['hantle', 'Hantle'], ['brak', 'Bez ciężaru']].map(([v, n]) => `<button data-sprzet="${v}" aria-pressed="${v === ''}">${n}</button>`).join('')}</div>
+    <div class="filtry">${[['', 'Wszystko'], ['kettle', 'Kettle'], ['hantle', 'Hantle'], ['guma', 'Guma'], ['brak', 'Bez ciężaru']].map(([v, n]) => `<button data-sprzet="${v}" aria-pressed="${v === ''}">${n}</button>`).join('')}</div>
     <div class="wyniki"></div>`, 'wysokie');
   const pole = d.querySelector('input');
   const pozycja = (c) => {

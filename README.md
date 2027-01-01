@@ -21,10 +21,10 @@ Skróty: `spacja` pauza, `→` pomiń, `Esc` pauza (na pełnym ekranie pierwszy 
 
 | Plik | Zawartość |
 |---|---|
-| `dane/sprzet.json` | Kettle, hantle, krzesło, mata |
+| `dane/sprzet.json` | Kettle, hantle, guma, krzesło, mata, roller, piłka, klocek |
 | `dane/cwiczenia.json` | Nazwa, wymowa dla lektora, wskazówka, domyślny ciężar, sylwetka, zmiana strony |
 | `dane/treningi.json` | Treningi, rozgrzewka, rozciąganie, czasy przejść |
-| `dane/biblioteka.json` | 323 dodatkowe ćwiczenia do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
+| `dane/biblioteka.json` | 322 dodatkowe ćwiczenia do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
 
 W `treningi.json`:
 
@@ -32,6 +32,8 @@ W `treningi.json`:
 - `tempo` – lista par praca/przerwa. Więcej niż jedna para daje wybór obok przycisku Start.
 - `miedzy` – sekundy między stacjami (serie) lub obwodami.
 - Stacja może nadpisać ciężar: `{ "cwiczenie": "wykroki", "ciezar": "kettle-12" }`.
+
+Guma (`"typ": "guma"`) jest obciążeniem jak kettle i hantle, ale `kg` (opór) może nie mieć.
 
 Zmiany z ekranu Ustawienia nakładają się na te pliki i ich nie modyfikują. Pozycja zmieniona w ustawieniach ignoruje późniejsze zmiany w pliku, dopóki nie klikniesz „Przywróć oryginał”. Usunięty sprzęt jest w zmianach zapisany jako `null`; wraca po „Przywróć wszystko”.
 

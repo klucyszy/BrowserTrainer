@@ -2,6 +2,10 @@
   { "id": "kettle-12", "nazwa": "Kettle", "typ": "kettle", "sztuk": 1, "kg": 12 },
   { "id": "kettle-20", "nazwa": "Kettle", "typ": "kettle", "sztuk": 1, "kg": 20 },
   { "id": "hantle-5", "nazwa": "Hantle", "typ": "hantle", "sztuk": 2, "kg": 5 },
+  { "id": "guma", "nazwa": "Guma", "typ": "guma" },
   { "id": "krzeslo", "nazwa": "Krzesło", "typ": "inne" },
-  { "id": "mata", "nazwa": "Mata", "typ": "inne" }
+  { "id": "mata", "nazwa": "Mata", "typ": "inne" },
+  { "id": "roller", "nazwa": "Roller", "typ": "inne" },
+  { "id": "pilka", "nazwa": "Piłka do rolowania", "typ": "inne" },
+  { "id": "klocek", "nazwa": "Klocek do jogi", "typ": "inne" }
 ]

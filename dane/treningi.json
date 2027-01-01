@@ -32,7 +32,7 @@
   "treningi": [
     {
       "id": "skrzydla",
-      "nazwa": "Skrzydła",
+      "nazwa": "Arc",
       "rodzaj": "góra ciała",
       "uklad": "serie",
       "ile": 3,
@@ -53,7 +53,7 @@
     },
     {
       "id": "sprezyny",
-      "nazwa": "Sprężyny",
+      "nazwa": "Root",
       "rodzaj": "dół ciała",
       "uklad": "serie",
       "ile": 3,
@@ -74,7 +74,7 @@
     },
     {
       "id": "fundament",
-      "nazwa": "Żelazo",
+      "nazwa": "Mass",
       "rodzaj": "siła, całe ciało",
       "uklad": "serie",
       "ile": 3,
@@ -94,8 +94,31 @@
       ]
     },
     {
+      "id": "proca",
+      "nazwa": "Tension",
+      "rodzaj": "siła z gumą, całe ciało",
+      "uklad": "obwody",
+      "ile": 3,
+      "tempo": [
+        { "praca": 40, "przerwa": 20 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "stacje": [
+        { "cwiczenie": "guma-przysiad" },
+        { "cwiczenie": "guma-wioslowanie" },
+        { "cwiczenie": "guma-wyciskanie" },
+        { "cwiczenie": "guma-martwy-ciag" },
+        { "cwiczenie": "guma-rozciaganie" },
+        { "cwiczenie": "b-0628" },
+        { "cwiczenie": "guma-biceps" },
+        { "cwiczenie": "guma-sciaganie" }
+      ]
+    },
+    {
       "id": "silnik",
-      "nazwa": "Turbo",
+      "nazwa": "Pulse",
       "rodzaj": "cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -118,7 +141,7 @@
     },
     {
       "id": "mieszanka",
-      "nazwa": "Koktajl",
+      "nazwa": "Prism",
       "rodzaj": "siła i cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -141,7 +164,7 @@
     },
     {
       "id": "wyscig",
-      "nazwa": "Finisz",
+      "nazwa": "Vertex",
       "rodzaj": "styl Hyrox",
       "uklad": "obwody",
       "ile": 2,
@@ -166,7 +189,7 @@
     },
     {
       "id": "dwunastka",
-      "nazwa": "Espresso",
+      "nazwa": "Spark",
       "rodzaj": "szybki, całe ciało",
       "uklad": "obwody",
       "ile": 2,
@@ -187,7 +210,7 @@
     },
     {
       "id": "srodek",
-      "nazwa": "Rdzeń",
+      "nazwa": "Axis",
       "rodzaj": "brzuch i plecy",
       "uklad": "obwody",
       "ile": 2,
@@ -206,7 +229,7 @@
     },
     {
       "id": "kocie-ruchy",
-      "nazwa": "Kocie ruchy",
+      "nazwa": "Drift",
       "rodzaj": "stretching",
       "uklad": "obwody",
       "ile": 2,
@@ -226,6 +249,30 @@
         { "cwiczenie": "czworoglowe" },
         { "cwiczenie": "sklon" },
         { "cwiczenie": "klatka" }
+      ]
+    },
+    {
+      "id": "walkon",
+      "nazwa": "Orbit",
+      "rodzaj": "rolowanie i stretching",
+      "uklad": "obwody",
+      "ile": 2,
+      "tempo": [
+        { "praca": 45, "przerwa": 15 }
+      ],
+      "miedzy": 20,
+      "rozgrzewka": false,
+      "rozciaganie": false,
+      "stacje": [
+        { "cwiczenie": "roller-plecy" },
+        { "cwiczenie": "roller-uda" },
+        { "cwiczenie": "roller-posladki" },
+        { "cwiczenie": "roller-lydki" },
+        { "cwiczenie": "pilka-posladek" },
+        { "cwiczenie": "pilka-stopa" },
+        { "cwiczenie": "klocek-sklon" },
+        { "cwiczenie": "klocek-most" },
+        { "cwiczenie": "klocek-klatka" }
       ]
     }
   ]

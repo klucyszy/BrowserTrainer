@@ -19,8 +19,8 @@ Timer treningowy w stylu ekranu F45 do ćwiczeń w domu. Uruchamianie, format da
 - Klucze localStorage: `bt.zmiany`, `bt.historia`, `bt.wybor`, `bt.dzwiek`. Nie zmieniaj ich formatu bez migracji.
 - Zmiany z ustawień nakładają się na oryginał w `js/dane.js`; pliki w `dane/` są oryginałem.
 - Nowy plik aplikacji dopisz do listy `PLIKI` w `sw.js`, inaczej nie zadziała offline.
-- Nowa sylwetka: klatki kluczowe w `ANIMACJE` w `js/figura.js`; łokcie i kolana liczy IK. Ćwiczenie z `animacja: null` pokazuje mapę mięśni.
-- Kettle 12 kg jest jeden, hantle są 2 × 5 kg. Ćwiczenia z kettlem planuj na jedną sztukę. Skakanki nie ma: ćwiczenie o id `skakanka` to dziś „Skoki w miejscu” (id zostało, bo mogą go używać zapisane zmiany).
+- Nowa sylwetka: klatki kluczowe w `ANIMACJE` w `js/figura.js`; łokcie i kolana liczy IK. Pole `guma` mówi, którędy biegnie guma. Ćwiczenie z `animacja: null` pokazuje mapę mięśni.
+- Kettle 12 kg jest jeden, hantle są 2 × 5 kg. Ćwiczenia z kettlem planuj na jedną sztukę. Gumy oporowe są, ale Kamil nie zna jeszcze ich oporu, więc `guma` nie ma `kg`; to długie gumy, planuj ćwiczenia bez mocowania do drzwi. Jest roller, piłka do rolowania i jeden klocek do jogi. Skakanki nie ma: ćwiczenie o id `skakanka` to dziś „Skoki w miejscu” (id zostało, bo mogą go używać zapisane zmiany).
 
 ## Licencje
 

@@ -30,3 +30,14 @@ test('ciężar ustawiony na stacji też dostaje zamiennik', async () => {
   D.przywrocWszystko();
   assert.ok(D.dane.sprzet['kettle-20']);
 });
+
+test('guma: opór jest opcjonalny, a zmiana w sprzęcie trafia do ćwiczeń i treningu', async () => {
+  const { budujPlan, czyCiezar, opisSprzetu } = await import('../js/plan.js');
+  assert.ok(czyCiezar(D.dane.sprzet.guma));
+  assert.ok(!czyCiezar(D.dane.sprzet.mata));
+  assert.equal(opisSprzetu(D.dane.sprzet.guma), 'Guma');
+  D.zmien('sprzet', 'guma', { ...D.dane.sprzet.guma, nazwa: 'Guma czerwona', kg: 12.5 });
+  const praca = budujPlan(D.dane.treningi.proca, 0, D.dane).filter((o) => o.faza === 'praca');
+  assert.ok(praca.every((o) => opisSprzetu(o.ciezar) === 'Guma czerwona 12,5 kg'));
+  D.przywrocWszystko();
+});
