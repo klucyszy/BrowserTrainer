@@ -23,7 +23,11 @@ function zloz() {
   for (const r of RODZAJE) {
     dane[r] = { ...oryginal[r] };
     // Pola, których zmiana nie zna (np. dodane w nowszej wersji pliku), biorą się z oryginału.
-    for (const [id, z] of Object.entries(zmiany[r])) dane[r][id] = { ...oryginal[r][id], ...structuredClone(z) };
+    // null = usunięta pozycja z oryginału.
+    for (const [id, z] of Object.entries(zmiany[r])) {
+      if (z === null) delete dane[r][id];
+      else dane[r][id] = { ...oryginal[r][id], ...structuredClone(z) };
+    }
   }
 }
 
@@ -69,17 +73,33 @@ export function przywrocWszystko() {
   zloz();
   pamiec.zapisz(KLUCZ, zmiany);
 }
+/** Nazwy ćwiczeń, w których sprzęt jest używany: jako ciężar domyślny, ciężar stacji albo przybór. */
+export function cwiczeniaZeSprzetem(id) {
+  const ids = new Set(Object.values(dane.cwiczenia).filter((c) => c.ciezar === id || c.sprzet.includes(id)).map((c) => c.id));
+  for (const t of Object.values(dane.treningi)) for (const s of t.stacje) if (s.ciezar === id) ids.add(s.cwiczenie);
+  return [...ids].map((x) => dane.cwiczenia[x].nazwa);
+}
+/** Usuwa sprzęt, a ćwiczeniom i stacjom z tym ciężarem daje zamiennik (id albo null). Zwraca { zapisane, cofnij }. */
+export function usunSprzet(id, zamiennik = null) {
+  const przed = structuredClone(zmiany);
+  for (const c of Object.values(dane.cwiczenia)) {
+    if (c.ciezar === id) zmiany.cwiczenia[c.id] = { ...zmiany.cwiczenia[c.id], ciezar: zamiennik };
+  }
+  for (const t of Object.values(dane.treningi)) {
+    if (!t.stacje.some((s) => s.ciezar === id)) continue;
+    zmiany.treningi[t.id] = { ...zmiany.treningi[t.id], stacje: structuredClone(t.stacje).map((s) => (s.ciezar === id ? { ...s, ciezar: zamiennik } : s)) };
+  }
+  if (wlasny('sprzet', id)) delete zmiany.sprzet[id]; else zmiany.sprzet[id] = null;
+  zloz();
+  return {
+    zapisane: pamiec.zapisz(KLUCZ, zmiany),
+    cofnij() { zmiany = przed; zloz(); pamiec.zapisz(KLUCZ, zmiany); },
+  };
+}
 export const zmieniony = (rodzaj, id) => id in zmiany[rodzaj];
 export const wlasny = (rodzaj, id) => !(id in oryginal[rodzaj]);
 export const saZmiany = () => RODZAJE.some((r) => Object.keys(zmiany[r]).length);
 
-export function gdzieUzywane(rodzaj, id) {
-  const nazwy = [];
-  if (rodzaj === 'sprzet') {
-    for (const c of Object.values(dane.cwiczenia)) if (c.ciezar === id || c.sprzet.includes(id)) nazwy.push(c.nazwa);
-  }
-  for (const t of [...Object.values(dane.treningi), ...Object.values(dane.bloki)]) {
-    if (t.stacje.some((s) => (rodzaj === 'sprzet' ? s.ciezar : s.cwiczenie) === id)) nazwy.push(t.nazwa);
-  }
-  return nazwy;
-}
+/** Treningi i bloki, w których jest ćwiczenie. */
+export const gdzieUzywane = (id) => [...Object.values(dane.treningi), ...Object.values(dane.bloki)]
+  .filter((t) => t.stacje.some((s) => s.cwiczenie === id)).map((t) => t.nazwa);

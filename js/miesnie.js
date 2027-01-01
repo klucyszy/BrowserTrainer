@@ -43,7 +43,17 @@ export const poPolsku = (lista) => lista.map((m) => PL[m] ?? m).join(', ');
 
 const GRUPY = { Shoulders: ['Front Delts', 'Side Delts', 'Rear Delts'], Back: ['Lats', 'Mid Back', 'Traps', 'Lower Back'] };
 const rozwin = (lista) => new Set(lista.flatMap((m) => GRUPY[m] ?? [m]));
-const wielokat = (k, klasa) => `<polygon class="${klasa}" points="${k.map((p) => p.join()).join(' ')}"/>`;
+/** Wielokąt zaokrąglony krzywymi (Catmull-Rom). */
+function gladko(k) {
+  const n = k.length, f = (v) => v.toFixed(1);
+  let d = `M${f(k[0][0])} ${f(k[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const a = k[(i + n - 1) % n], b = k[i], c = k[(i + 1) % n], e = k[(i + 2) % n];
+    d += `C${f(b[0] + (c[0] - a[0]) / 7)} ${f(b[1] + (c[1] - a[1]) / 7)} ${f(c[0] - (e[0] - b[0]) / 7)} ${f(c[1] - (e[1] - b[1]) / 7)} ${f(c[0])} ${f(c[1])}`;
+  }
+  return `${d}Z`;
+}
+const wielokat = (k, klasa) => `<path class="${klasa}" d="${gladko(k)}"/>`;
 const lustro = (k) => k.map(([x, y]) => [+(100 - x).toFixed(1), y]);
 
 export const RAMKA_MIESNI = '8 0 194 218';
@@ -58,5 +68,6 @@ export function mapaMiesni(glowne, pomocnicze) {
       const klasa = g.has(x.m) ? 'm-glowny' : 'm-pomocniczy';
       return wielokat(x.k, klasa) + (x.para ? wielokat(lustro(x.k), klasa) : '');
     }).join('')}</g>`;
-  return strona('front', 0) + strona('back', 110);
+  const serce = g.has('Cardio') ? '<circle class="m-glowny" cx="54" cy="46" r="6"/>' : '';
+  return strona('front', 0) + serce + strona('back', 110);
 }
