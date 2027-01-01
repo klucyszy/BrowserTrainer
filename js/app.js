@@ -6,6 +6,7 @@ import { esc, uruchomTrening, kolorPaska } from './ekran.js';
 import { ustawienia } from './ustawienia.js';
 import { pokazCwiczenie } from './okno.js';
 import { naZmianeGlosow } from './dzwiek.js';
+import { wczytaj3d } from './figura3d.js';
 
 const app = document.getElementById('app');
 const tempa = pamiec.czytaj('bt.wybor', {}).tempo ?? {};
@@ -151,6 +152,7 @@ try {
   addEventListener('hashchange', () => { trasa(); if (!wTreningu) scrollTo(0, 0); });
   naZmianeGlosow(() => { if (location.hash === '#ustawienia/dzwiek' && !wTreningu) trasa(); });
   trasa();
+  setTimeout(wczytaj3d, 400); // zawczasu, żeby postać była gotowa przed startem treningu
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 } catch (e) {
   app.innerHTML = `<p class="blad"><b>Nie udało się wczytać treningów.</b><br>${esc(e.message)}</p>`;

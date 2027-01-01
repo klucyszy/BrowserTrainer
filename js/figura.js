@@ -449,9 +449,9 @@ export const nieruchoma = (c, typ) => `<svg class="figura" viewBox="${kadr(c.ani
 /** Podpina ciągłą animację do elementu <svg>. Ćwiczenie bez sylwetki pokazuje mapę mięśni. */
 export function ozyw(svg) {
   const skokowo = matchMedia('(prefers-reduced-motion: reduce)');
-  let co = null, start = 0, stop = null, id, ostatnia = 0;
+  let co = null, start = 0, stop = null, id, ostatnia = 0, ukryta = false;
   const klatka = (teraz) => {
-    if (co?.animacja && stop === null && teraz - ostatnia > 30) { // ok. 30 klatek na sekundę wystarcza i oszczędza baterię
+    if (co?.animacja && !ukryta && stop === null && teraz - ostatnia > 30) { // ok. 30 klatek na sekundę wystarcza i oszczędza baterię
       ostatnia = teraz;
       svg.innerHTML = rysuj(co.animacja, Math.max(0, teraz - start) / 1000, { ...co, skokowo: skokowo.matches });
     }
@@ -472,6 +472,8 @@ export function ozyw(svg) {
       if (tak && stop === null) stop = performance.now();
       else if (!tak && stop !== null) { start += performance.now() - stop; stop = null; }
     },
+    /** Gdy widać postać 3D, sylwetka nie traci czasu na rysowanie. */
+    ukryj(tak) { ukryta = tak; },
     koniec() { cancelAnimationFrame(id); },
   };
 }

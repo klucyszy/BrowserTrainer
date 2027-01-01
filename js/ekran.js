@@ -1,6 +1,7 @@
 import { dane } from './dane.js';
 import { budujPlan, czasPlanu, czyRuch, coPrzygotowac } from './plan.js';
-import { ozyw, pierwszaStrona } from './figura.js';
+import { pierwszaStrona } from './figura.js';
+import { ozyw } from './figura3d.js';
 import { poPolsku } from './miesnie.js';
 import { odmiana } from './historia.js';
 import { odblokuj, sygnal, mow, cisza } from './dzwiek.js';

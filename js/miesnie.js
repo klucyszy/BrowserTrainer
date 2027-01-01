@@ -42,7 +42,7 @@ const PL = {
 export const poPolsku = (lista) => lista.map((m) => PL[m] ?? m).join(', ');
 
 const GRUPY = { Shoulders: ['Front Delts', 'Side Delts', 'Rear Delts'], Back: ['Lats', 'Mid Back', 'Traps', 'Lower Back'] };
-const rozwin = (lista) => new Set(lista.flatMap((m) => GRUPY[m] ?? [m]));
+export const rozwin = (lista) => new Set(lista.flatMap((m) => GRUPY[m] ?? [m]));
 /** Wielokąt zaokrąglony krzywymi (Catmull-Rom). */
 function gladko(k) {
   const n = k.length, f = (v) => v.toFixed(1);

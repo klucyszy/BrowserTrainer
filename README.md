@@ -43,7 +43,11 @@ Zmiany z ekranu Ustawienia nakładają się na te pliki i ich nie modyfikują. P
 |---|---|
 | `js/plan.js` | Trening → lista odcinków czasu |
 | `js/ekran.js` | Ekran treningu i zegar |
-| `js/figura.js` | Animowane sylwetki (klatki kluczowe + IK) z podświetlonymi mięśniami |
+| `js/figura3d.js` | Postać 3D w aplikacji: wczytywanie, animacja, miniatury |
+| `js/3d/ruchy.js` | Ruchy postaci 3D jako dane |
+| `js/3d/szkielet.js`, `postac.js`, `rekwizyty.js`, `scena.js` | Poza z kontaktów (IK), ciało z mięśniami, sprzęt, kamera i światło |
+| `js/3d/cialo.bin` | Model ciała, robi go `narzedzia/cialo.py` |
+| `js/figura.js` | Sylwetki 2D: na czas wczytywania i gdy 3D nie działa |
 | `js/miesnie.js` | Mapa mięśni |
 | `js/okno.js` | Opis ćwiczenia i wybór ćwiczenia |
 | `js/dzwiek.js` | Sygnały i polski lektor |
