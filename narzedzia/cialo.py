@@ -45,9 +45,13 @@ def zamkniete(r,odejmij,sig,plus=None):
 # tułów: duże domknięcie uszczelnia brzuch i lędźwie, zostaje tylko jego wnętrze
 Y0=(lo[1]+np.arange(dim[1])*h)[None,:,None]; X0=np.abs(lo[0]+np.arange(dim[0])*h)[:,None,None]
 duze=nd.binary_fill_holes(d<.045); rdz=(nd.distance_transform_edt(duze)*h>.045+.004-.0105)&(Y0>.84)&(Y0<1.43)&(X0<.15)
-body=zamkniete(.011,.0105,.005,rdz)
-head=zamkniete(.03,.030,.009)
-hand=zamkniete(.008,.0055,.003)
+# duże domknięcie i rozmycie: zostają bryły, znikają pojedyncze mięśnie; mniejsze odjęcie wyrównuje chudnięcie od rozmycia
+gl_=lambda x,a,b:np.clip((x-a)/(b-a),0,1)
+# mocne domknięcie tylko na tułowiu: niżej skleiłoby uda, a przy pachach ręce z bokami
+tul=gl_(Y0,.87,.95)*(1-gl_(X0,.12,.16))
+body=zamkniete(.024,.0215,.011,rdz)*tul+zamkniete(.011,.0088,.0095,rdz)*(1-tul)
+head=zamkniete(.03,.030,.013)
+hand=zamkniete(.009,.0055,.0045)
 Y=lo[1]+np.arange(dim[1])*h; X=np.abs(lo[0]+np.arange(dim[0])*h)
 g=lambda x,a,b:np.clip((x-a)/(b-a),0,1)
 hy=P[L!=-1]
@@ -66,7 +70,12 @@ v,fc,_,_=marching_cubes(f,0); v=v*h+lo
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
 _,lab=connected_components(coo_matrix((np.ones(len(fc)*2),(np.r_[fc[:,0],fc[:,1]],np.r_[fc[:,1],fc[:,2]])),shape=(len(v),)*2)); big=np.bincount(lab).argmax()
 fc=fc[lab[fc[:,0]]==big]; uq,inv=np.unique(fc,return_inverse=True); v=v[uq]; fc=inv.reshape(-1,3)
-v,fc=fast_simplification.simplify(v.astype('f4'),fc.astype('i4'),target_count=90000,agg=3)
+v,fc=fast_simplification.simplify(v.astype('f4'),fc.astype('i4'),target_count=50000,agg=3)
+# wygładzenie siatki bez utraty objętości (Taubin); dłonie i stopy prawie bez zmian
+e0=np.vstack([fc[:,[0,1]],fc[:,[1,2]],fc[:,[2,0]]]); A0=coo_matrix((np.ones(len(e0)),(e0[:,0],e0[:,1])),shape=(len(v),)*2).tocsr(); A0=((A0+A0.T)>0).astype(float); d0=np.asarray(A0.sum(1)).ravel()[:,None]
+v=v.astype(float); sila=(g(v[:,1],.07,.14)*(1-g(np.abs(v[:,0]),.235,.25)*(v[:,1]<.9)))[:,None]
+for _ in range(30):
+    for k_ in (.5,-.52): v=v+k_*sila*(A0@v/d0-v)
 fc=fc[:,::-1].copy(); print('v',len(v),'f',len(fc))
 # wagi i etykiety z najbliższych wierzchołków oryginału
 tr=cKDTree(P); dd,ii=tr.query(v,k=24,workers=-1); w=1/(dd+.004)**2
@@ -114,7 +123,7 @@ ax_=np.abs(v[:,0]); tyl=v[:,2]<.075; przod=v[:,2]>.1
 obszar(tyl&(ax_<.062-.012*np.abs(v[:,1]-1.07)/.1)&(v[:,1]>.965)&(v[:,1]<1.19),'Lower Back')
 u_=np.clip(((ax_-.055)*.065+(v[:,1]-.865)*.085)/(.065**2+.085**2),0,1)
 obszar(przod&(np.hypot(ax_-.055-.065*u_,v[:,1]-.865-.085*u_)<.027),'Hip Flexors')
-for _ in range(14): E=.5*E+.5*(A@E)/deg[:,None]
+for _ in range(16): E=.5*E+.5*(A@E)/deg[:,None]
 t2=np.argsort(-E,1)[:,:2]; e2=np.take_along_axis(E,t2,1); fr=np.round(255*e2[:,0]/e2.sum(1)).astype('u1')
 parts=[('pozycje',np.round((v-v.min(0))/np.ptp(v,0)*65535).astype('<u2')),('indeksy',fc.astype('<u4')),('kosci',top.astype('u1')),('wagi',wq.astype('u1')),('mies',t2.astype('u1')),('udzial',fr)]
 par={N[c]['name']:x['name'] for x in N for c in x.get('children',[]) if 'name' in N[c]}

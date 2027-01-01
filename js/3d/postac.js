@@ -34,19 +34,15 @@ export function zrobPostac({ opis, czesc }) {
     kosci.push(k); odwrotne.push(k.matrix.clone().invert()); korzen.add(k);
   }
 
-  const mat = new THREE.MeshStandardMaterial({ color: CIALO, roughness: 0.62 });
+  const mat = new THREE.MeshStandardMaterial({ color: CIALO, roughness: 0.75 });
   mat.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 rola;\nvarying vec4 vRola;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRola = rola;\ntransformed += normalize(objectNormal) * (rola.x * 0.005 + rola.y * 0.002);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vRola;')
       .replace('#include <color_fragment>', `
-  vec3 n0 = normalize(vNormal), dx = dFdx(n0), dy = dFdy(n0);
-  float krzyw = (cross(n0 - dx, n0 + dx).y - cross(n0 - dy, n0 + dy).x) * 4.0 / max(length(vViewPosition), 0.2);
   float gl = max(smoothstep(0.42, 0.58, vRola.x), smoothstep(0.35, 0.65, vRola.w)), pom = smoothstep(0.42, 0.58, vRola.y);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.2, 0.15), pom * 0.66);
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74, 0.015, 0.008), gl);
-  diffuseColor.rgb *= 1.0 + clamp(krzyw * 0.035, -0.45, 0.12);
-  diffuseColor.rgb *= 1.0 - 0.28 * vRola.z;`);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74, 0.015, 0.008), gl);`);
   };
   const siatka = new THREE.SkinnedMesh(g, mat);
   siatka.castShadow = siatka.receiveShadow = true; siatka.frustumCulled = false;
@@ -69,8 +65,7 @@ export function zrobPostac({ opis, czesc }) {
         const a = mies[2 * v], b = mies[2 * v + 1], w = udzial[v];
         const ma = (x) => (r[a] === x ? w : 0) + (r[b] === x ? 255 - w : 0);
         rola.array[4 * v] = ma(1); rola.array[4 * v + 1] = ma(2);
-        rola.array[4 * v + 2] = a && b ? Math.min(255, 2 * (255 - w)) : 0; // cienka kreska na styku dwóch mięśni
-        const d = serce ? Math.hypot(P[3 * v] - SERCE[0], P[3 * v + 1] - SERCE[1], (P[3 * v + 2] - SERCE[2]) / 2) / PROMIEN_SERCA : 9;
+            const d = serce ? Math.hypot(P[3 * v] - SERCE[0], P[3 * v + 1] - SERCE[1], (P[3 * v + 2] - SERCE[2]) / 2) / PROMIEN_SERCA : 9;
         rola.array[4 * v + 3] = Math.max(0, Math.min(255, 255 * (3 - 2.5 * d)));
       }
       rola.needsUpdate = true;

@@ -83,6 +83,7 @@ const kolo = (kat) => { // krążenie ramion: przód prosto, tyłem szerzej, bo 
 // chwyt: 'oburacz' (jeden kettle, dwa hantle), 'prawa' (tylko prawa dłoń), 'jeden' (jeden hantel w obu dłoniach); bez pola ćwiczenie nie ma ciężaru
 // kettle: jak ustawiony jest kettle trzymany oburącz - 'tulow' przy klatce, 'ramie' wzdłuż rąk, bez pola zwisa
 // guma: którędy biegnie - 'plecy', 'biodra', 'kolana', 'dlonie' (między dłońmi), 'kark' (za głową), 'zaplecy'; bez pola od stóp do dłoni
+// wolniej: ile razy wydłużyć wszystkie czasy; ruchy dynamiczne mają być spokojne i czytelne (prośba Kamila)
 // kam: [kąt od przodu w stronę lewego boku postaci, wysokość], strona: tylko te mięśnie pracują
 export const RUCHY = {
   'przysiad': { chwyt: 'oburacz', kettle: 'tulow', kam: [24, 6], klatki: (typ) => { const r = przyKlatce(typ); return [
@@ -108,13 +109,13 @@ export const RUCHY = {
       [0.6, { r, b: [0, 0.89, -0.12], br: [8, 0, 0], nL, nP: nP(palce(-0.1, -0.42, 40, 0.07)) }]]); } },
   'pompka': { kam: [42, 9], guma: 'plecy', klatki: () => { const r = podloga(0.25, 0.37); return [
     [0.85, { ...prosto(72, -0.95), r: { ...r, bk: [0, 9] } }], [0.3], [1.3, { ...prosto(84, -0.95), g: [-14, 0, 0], r: { ...r, bk: [0, -8] } }], [0.15]]; } },
-  'skoki': { kam: [28, 5], klatki: () => { const r = { zg: 82, c: [0.07, -0.265, -0.05], gr: [1, 0, 0], z: 0.6 }, x = 0.08; return [
+  'skoki': { wolniej: 1.5, kam: [28, 5], klatki: () => { const r = { zg: 82, c: [0.07, -0.265, -0.05], gr: [1, 0, 0], z: 0.6 }, x = 0.08; return [
     [0.17, { b: [0, 1.01, 0], r: { ...r, zg: 70 }, n: { ...palce(x, 0.1, 42, 0.07), ro: 5 } }], [0.17, { b: [0, 0.94, 0], r, n: { ...palce(x, 0.1, 22), ro: 5 } }],
     [0.12, { b: [0, 0.875, -0.03], br: [7, 0, 0], r: { ...r, zg: 95 }, n: { s: [x, KOSTKA, 0.01], ro: 5 } }], [0.12, { b: [0, 0.95, 0], r, n: { ...palce(x, 0.1, 26), ro: 5 } }]]; } },
-  'swing': { chwyt: 'oburacz', kam: [104, 8], kettle: 'ramie', klatki: () => { const n = { ...SZEROKO, k: [0.25, 0, 1] }, r = { c: [-0.125, 0, 0], ch: 1, l: [1, 0, -0.6], gr: [0.2, 0, 1], z: 0.9 }; return [
+  'swing': { wolniej: 1.3, chwyt: 'oburacz', kam: [104, 8], kettle: 'ramie', klatki: () => { const n = { ...SZEROKO, k: [0.25, 0, 1] }, r = { c: [-0.125, 0, 0], ch: 1, l: [1, 0, -0.6], gr: [0.2, 0, 1], z: 0.9 }; return [
     [0.75, { b: [0, 0.74, -0.21], br: [60, 0, 0], k: [6, 0, 0], g: [-26, 0, 0], n, r: { ...r, pol: [-36, 0, 0.56], bk: [0, 5] } }],
     [0.65, { b: [0, 0.932, 0.03], br: [-4, 0, 0], n, r: { ...r, gr: [0.2, 1, 0], pol: [86, 0, 0.58], bk: [0, 8] } }], [0.12]]; } },
-  'wejscie': { chwyt: 'oburacz', kam: [68, 9], krzeslo: true, klatki: () => {
+  'wejscie': { wolniej: 1.3, chwyt: 'oburacz', kam: [68, 9], krzeslo: true, klatki: () => {
     const naK = KOSTKA + 0.45, L = { ro: 4, k: [0.08, 0, 1] }, P = { ro: 4, k: [-0.08, 0, 1] };
     const r = (a, b) => ({ rL: { pol: [a, 15, 0.49] }, rP: { pol: [b, -15, 0.49] } });
     const A = { ...r(4, 4), nL: { ...L, s: [0.1, KOSTKA, 0.01] }, nP: { ...P, s: [-0.1, KOSTKA, 0.01] } };
@@ -124,25 +125,25 @@ export const RUCHY = {
     const C2 = { ...C, b: [0, 1.3, 0.37], br: [8, 0, 0], nP: { ...P, s: [-0.1, 0.62, 0.22], st: 25 } };
     const D = { ...r(4, 4), b: [0, 1.375, 0.42], nL: B.nL, nP: { ...P, s: [-0.1, naK, 0.43] } };
     return naZmiane([[0.25, A], [0.35, A2], [0.3, B], [0.35, C], [0.3, C2], [0.3, D], [0.25], [0.35, C2], [0.35, C], [0.35, { ...B, b: [0, 0.935, 0.07] }], [0.3, A2], [0.3, A]]); } },
-  'wspinaczka': { kam: [55, 8], klatki: () => { const d = prosto(74, -0.95), P = d.n;
+  'wspinaczka': { wolniej: 2.2, kam: [55, 8], klatki: () => { const d = prosto(74, -0.95), P = d.n;
     const kolano = { ...d, b: [d.b[0], d.b[1] + 0.05, d.b[2] - 0.01], br: [78, 0, 0], r: { ...podloga(0.19, 0.37), bk: [0, 10] }, nL: { s: [0.1, 0.24, d.b[2] + 0.08], k: [0.15, -0.1, 1], st: 55, ro: 0 }, nP: { ...P, s: [-0.09, P.s[1], P.s[2]] } };
     // zmiana nóg w lekkim podskoku, kolana nie szorują po podłodze
     const lot = { ...kolano, b: [0, d.b[1] + 0.13, d.b[2] + 0.02], br: [85, 0, 0], nL: { s: [0.1, 0.27, -0.56], k: [0.1, -0.2, 1], st: 65, ro: 0 }, nP: { s: [-0.1, 0.27, -0.56], k: [-0.1, -0.2, 1], st: 65, ro: 0 } };
     return naZmiane([[0.18, lot], [0.18, kolano]]); } },
-  'pajacyk': { kam: [8, 4], klatki: () => [
+  'pajacyk': { wolniej: 1.7, kam: [8, 4], klatki: () => [
     [0.25, { n: { s: [0.08, KOSTKA, 0.01] }, r: { pol: [10, 85, 0.5] } }], [0.2, { b: [0, 0.96, 0], n: { ...palce(0.22, 0.1, 30, 0.03) }, r: { pol: [88, 88, 0.5], gr: [0.2, 1, 0], bk: [6, 0] } }],
     [0.22, { b: [0, 0.885, 0], n: { s: [0.36, KOSTKA, 0.01], ro: 14, k: [0.5, 0, 1] }, r: { pol: [164, 88, 0.5], gr: [0.9, 0.3, 0], bk: [20, 0] } }],
     [0.2, { b: [0, 0.95, 0], n: { ...palce(0.22, 0.1, 30, 0.03) }, r: { pol: [88, 88, 0.5], gr: [0.2, 1, 0], bk: [6, 0] } }]] },
   'thruster': { chwyt: 'oburacz', kettle: 'tulow', kam: [30, 5], klatki: (typ) => { const t = typ ?? 'hantle', r = przyKlatce(t); return [
     [1.2, przysiadDol(r)], [0.15], [0.65, { n: SZEROKO, r }], [0.4, { n: SZEROKO, r: nadGlowa(t) }], [0.25], [0.55, { n: SZEROKO, r }]]; } },
-  'boks': { kam: [34, 4], klatki: () => {
+  'boks': { wolniej: 1.9, kam: [34, 4], klatki: () => {
     const garda = { w: 'tulow', c: [0.08, 1.43, 0.25], p: [-0.2, 0.9, 0.35], gr: [0.7, 0, 0.7], l: [0.4, -1, 0], z: 1 };
     const poza = { b: [0, 0.895, 0], br: [6, 0, 0], k: [2, 0, 24], g: [0, 0, -16], rL: garda,
       rP: { w: 'tulow', c: [0.0, 1.41, 0.53], p: [0, 0, 1], gr: [-0.3, 1, 0], l: [-0.6, -1, 0], z: 1, bk: [4, 14] },
       nL: { s: [0.13, KOSTKA, 0.12], ro: 2 }, nP: { ...palce(-0.13, -0.02, 32, 0.05), ro: 14 } };
     const srodek = { b: [0, 0.905, 0], br: [6, 0, 0], r: garda, nL: { s: [0.13, 0.075, 0.08], ro: 2 }, nP: { s: [-0.13, 0.075, 0.03], ro: 8 } };
     return naZmiane([[0.19, poza], [0.17, srodek]]); } },
-  'burpee': { kam: [55, 8], klatki: () => { const r = podloga(0.2, 0.37, { bk: [0, 8] });
+  'burpee': { wolniej: 1.6, kam: [55, 8], klatki: () => { const r = podloga(0.2, 0.37, { bk: [0, 8] });
     const dol = { b: [0, 0.42, -0.07], br: [66, 0, 0], k: [26, 0, 0], g: [-25, 0, 0], r, n: { ...palce(0.15, 0.09, 24), k: [0.55, 0.1, 1], ro: 10 } };
     const pol = { b: [0, 0.68, -0.13], br: [44, 0, 0], k: [14, 0, 0], g: [-12, 0, 0], r: { ...r, c: [0.19, 0.43, 0.33], p: [0.05, -0.6, 0.8], gr: [0.2, 0.7, 0.6] }, n: { s: [0.15, KOSTKA, 0.01], k: [0.4, 0, 1], ro: 10 } };
     const stoi = { r: { w: 'swiat', c: [0.22, 0.87, 0.06], p: [0, -1, 0.1], gr: [1, 0, 0.1], l: [0.25, 0, -1], z: 0.2 }, n: { s: [0.15, KOSTKA, 0.01], ro: 10 } };
@@ -162,12 +163,12 @@ export const RUCHY = {
     [1.1, { ...CZWORAKI, rP: { ...lustroReki(reka(podloga(0.17, 0.45))), c: [-0.17, 0.56, 0.96], gr: [-1, 0.3, 0], p: [0, 0.05, 1], l: [-1, -0.3, 0], bk: [14, 0] }, nL: { s: [0.1, 0.52, -0.87], k: [0, -1, 0.1], sw: 1, st: 90, ro: 0 } }], [0.6]]) },
   'most': { kam: [66, 9], guma: 'biodra', klatki: () => [
     [1.1, { ...LEZY, r: PRZY_BIODRACH, n: STOPY_LEZAC }], [0.15], [0.9, { b: [0, 0.395, -0.075], br: [-128, 0, 0], g: [32, 0, 0], r: PRZY_BIODRACH, n: STOPY_LEZAC }], [0.7]] },
-  'farmer': { kam: [-38, 7], chwyt: 'prawa', sunie: 0.9, plynnie: true, klatki: () => {
+  'farmer': { wolniej: 1.35, kam: [-38, 7], chwyt: 'prawa', sunie: 0.9, plynnie: true, klatki: () => {
     const rP = { w: 'bark', c: [-0.075, -0.595, 0.02], ch: 1, p: [0, -1, 0], gr: [-1, 0, 0], l: [-0.2, 0, -1], z: 0.95 };
     const nogi = (i) => [ // kontakt, podpór, odbicie, przeniesienie
       { s: [0.09, 0.078, 0.26], st: -14, ro: 4 }, { s: [0.09, KOSTKA, -0.01], ro: 4 }, { ...palce(0.09, -0.18, 34), ro: 4 }, { s: [0.09, 0.17, -0.02], st: 30, ro: 4 }][i % 4];
     return [0, 1, 2, 3].map((i) => [0.3, { b: [0, i % 2 ? 0.925 : 0.895, 0], br: [3, 0, 0], k: [0, 0, [-5, 0, 5, 0][i]], rP, rL: { pol: [[-16, 2, 20, 4][i], 20, 0.5] }, nL: nogi(i), nP: lustroNogi(noga(nogi(i + 2))) }]); } },
-  'marsz': { kam: [38, 5], klatki: () => {
+  'marsz': { wolniej: 1.5, kam: [38, 5], klatki: () => {
     const zgiete = (a) => ({ c: [0.06, -0.27 * Math.cos(a * RAD), 0.27 * Math.sin(a * RAD)], zg: a + 88, gr: [1, 0, 0], z: 0.5 });
     return naZmiane([[0.34, { rL: zgiete(-32), rP: lustroReki(reka(zgiete(28))), nL: { s: [0.1, 0.5, 0.33], st: 12, ro: 0 } }], [0.3, { b: [0, 0.915, 0], r: zgiete(-2) }]]); } },
   'krazenia': { kam: [32, 5], plynnie: true, klatki: () => Array.from({ length: 16 }, (_, i) => [0.18, { n: { s: [0.13, KOSTKA, 0.01] }, r: kolo(i * 22.5) }]) },
@@ -235,7 +236,7 @@ export const RUCHY = {
     r: { w: 'bark', c: [0.16 + 0.08 * s, -0.045, -0.485 + 0.03 * s], gr: [0.2, -1, 0], l: [1, 0, 0.2], z: 0.15, bk: [14, 0] }, pr: [0, 0.0375, -0.31] });
     return [[2, p(0)], [2, p(1)]]; } },
   // Stopa, od której odsuwa się ciało, stoi w miejscu.
-  'chod-bokiem': { kam: [14, 6], guma: 'kolana', klatki: () => {
+  'chod-bokiem': { wolniej: 1.35, kam: [14, 6], guma: 'kolana', klatki: () => {
     const p = (x, l, r, yl = 0, yr = 0) => ({ b: [x, 0.77, -0.12], br: [24, 0, 0], k: [3, 0, 0], g: [-16, 0, 0], r: przyKlatce(null), nL: { s: [l, KOSTKA + yl, 0.01], k: [0.35, 0, 1], ro: 6 }, nP: { s: [r, KOSTKA + yr, 0.01], k: [-0.35, 0, 1], ro: 6 } });
     const kl = [[0.3, p(-0.18, -0.06, -0.3)], [0.12], [0.3, p(-0.09, 0.12, -0.3, 0.05)], [0.3, p(0, 0.3, -0.3)], [0.1], [0.3, p(0.09, 0.3, -0.12, 0, 0.05)]];
     return naZmiane(kl); } },
@@ -253,7 +254,7 @@ export function ruch(nazwa, typ = null) {
   if (!gotowe.has(klucz)) {
     const r = RUCHY[nazwa];
     let t = 0, p;
-    const klatki = r.klatki(typ).map(([czas, q]) => { t += czas; p = q ? normalizuj(q) : p; return { do: t, t: czas, p }; });
+    const klatki = r.klatki(typ).map(([c, q]) => { const czas = c * (r.wolniej ?? 1); t += czas; p = q ? normalizuj(q) : p; return { do: t, t: czas, p }; });
     gotowe.set(klucz, { ...r, nazwa, typ, chwytany: !!r.chwyt, klatki, dlugosc: t });
   }
   return gotowe.get(klucz);
