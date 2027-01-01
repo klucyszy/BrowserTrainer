@@ -41,7 +41,9 @@ const klek = { b: [160, 50], t: -2, r: oba([197, 58]), n: [[116, 6, 180], [210, 
 // Widok z przodu: wartości dla prawej strony ekranu, lewa jest lustrem.
 const przod = (b, r, n) => ({ b, t: 0, r, n });
 
-// chwyt: jak trzymany jest ciężar. klatki: [czas dojścia w s, poza].
+// chwyt: jak trzymany jest ciężar. s: skrót rąk skierowanych do widza (1 = pełna długość).
+// guma: którędy biegnie guma – 'plecy', 'biodra', 'kolana', 'dlonie' (między dłońmi), 'kark' (między dłońmi, za głową);
+//   bez tego pola od stóp do dłoni. przedmiot: 'roller', 'pilka' albo 'klocek', w pozie pr: [x, y] jego środka. klatki: [czas dojścia w s, poza].
 export const ANIMACJE = {
   'przysiad': { chwyt: 'oburacz', klatki: [[1.1, stanie], [0.15, stanie], [1.3, przysiad], [0.2, przysiad]] },
   'wioslowanie': { chwyt: 'bliska', klatki: [
@@ -55,7 +57,7 @@ export const ANIMACJE = {
   'wykrok': { chwyt: 'oburacz', klatki: [
     [0.8, { ...stanie, b: [190, 95], n: [[194, 6, 0], [186, 6, 0]] }], [1, wykrokTyl], [0.15, null],
     [0.8, { ...stanie, b: [190, 95], n: [[194, 6, 0], [186, 6, 0]] }], [1, zamien(wykrokTyl)], [0.15, null]] },
-  'pompka': { klatki: [[0.8, deska], [0.15, null], [1.1, { ...deska, b: [164, 19], t: 87, g: -8 }], [0.1, null]] },
+  'pompka': { guma: 'plecy', klatki: [[0.8, deska], [0.15, null], [1.1, { ...deska, b: [164, 19], t: 87, g: -8 }], [0.1, null]] },
   'skoki': { widok: 'przod', plynnie: true, lokiec: -1, klatki: [
     [0.2, przod([180, 104], P(14, 50), [8, 16])], [0.18, przod([180, 94], P(20, 48), [8, 6])],
     [0.1, przod([180, 88], P(24, 46), [9, 6])], [0.1, przod([180, 94], P(20, 48), [8, 6])]] },
@@ -89,7 +91,7 @@ export const ANIMACJE = {
     [1.6, { b: [168, 25], t: 78, r: [P(178, 58.8), [254, 5]], n: [[80, 9, -40], [80, 6, -20]] }],
     [1.6, { b: [168, 28], t: 81, r: [P(178, 58.8), [254, 5]], n: [[80, 9, -40], [80, 6, -20]] }]] },
   'bird-dog': { klatki: [[0.9, czworaki], [1.1, birdA], [0.5, null], [0.9, czworaki], [1.1, zamien(birdA)], [0.5, null]] },
-  'most': { klatki: [
+  'most': { guma: 'biodra', klatki: [
     [1, { b: [188, 12], t: -90, r: oba([188, 6]), n: [[234, 6, 0], [228, 6, 0]] }],
     [0.9, { b: [181, 40], t: -119, g: 29, r: oba([188, 6]), n: [[234, 6, 0], [228, 6, 0]] }], [0.7, null]] },
   'farmer': { chwyt: 'bliska', sunie: 62, plynnie: true, klatki: [[0.34, krok], [0.34, krokSrodek], [0.34, krok2], [0.34, krokSrodek2]] },
@@ -128,6 +130,41 @@ export const ANIMACJE = {
     [0.8, { b: [150, 76], t: 60, g: -10, r: oba(P(-52, 32)), n: STOI }], [0.3, null]] },
   'rozpietki': { widok: 'przod', chwyt: 'obie', lokiec: -1, tul: 36, szy: 8, klatki: [
     [1.3, przod([180, 93], P(6, 54), [16, 6])], [0.15, null], [0.9, przod([180, 93], P(84, 58), [16, 6])], [0.3, null]] },
+  'rozciaganie-gumy': { widok: 'przod', guma: 'dlonie', lokiec: -1, klatki: [
+    [1.3, { ...przod([180, 95], P(88, 9), [12, 6]), s: 0.16 }], [0.2, null], [0.9, przod([180, 95], P(88, 58), [12, 6])], [0.4, null]] },
+  'sciaganie-gumy': { widok: 'przod', guma: 'kark', lokiec: -1, klatki: [
+    [1.3, przod([180, 95], P(160, 58), [12, 6])], [0.15, null], [0.9, przod([180, 95], P(112, 42), [12, 6])], [0.4, null]] },
+  'roller-plecy': { przedmiot: 'roller', klatki: [
+    [2, { b: [204, 31], t: -80, g: -4, r: oba(P(118, 24)), n: [[250, 6, 0], [244, 6, 0]], pr: [146, 12] }],
+    [2, { b: [178, 31], t: -80, g: -4, r: oba(P(118, 24)), n: [[250, 6, 0], [244, 6, 0]], pr: [133, 12] }]] },
+  'roller-uda': { przedmiot: 'roller', klatki: [
+    [2, { b: [172, 38], t: 93, g: -14, r: [[252, 4], [247, 4]], n: [[84, 20, -80], [84, 20, -80]], pr: [136, 12] }],
+    [2, { b: [150, 38], t: 91, g: -14, r: [[252, 4], [247, 4]], n: [[62, 20, -80], [62, 20, -80]], pr: [125, 12] }]] },
+  'roller-posladki': { przedmiot: 'roller', klatki: [
+    [1.6, { b: [172, 35], t: -24, g: 12, r: oba([116, 4]), n: [[228, 6, 0], [222, 6, 0]], pr: [170, 12] }],
+    [1.6, { b: [190, 35], t: -32, g: 16, r: oba([116, 4]), n: [[228, 6, 0], [222, 6, 0]], pr: [179, 12] }]] },
+  'roller-lydki': { przedmiot: 'roller', klatki: [
+    [1.8, { b: [126, 27], t: -14, g: 8, r: oba([94, 4]), n: [[215, 30, 80], [215, 30, 80]], pr: [200, 12] }],
+    [1.8, { b: [146, 27], t: -26, g: 14, r: oba([94, 4]), n: [[235, 30, 80], [235, 30, 80]], pr: [210, 12] }]] },
+  'pilka-posladek': { przedmiot: 'pilka', klatki: [
+    [1.4, { b: [176, 23], t: -24, g: 12, r: oba([122, 4]), n: [[230, 6, 0], [224, 6, 0]], pr: [174, 6] }],
+    [1.4, { b: [186, 23], t: -29, g: 14, r: oba([122, 4]), n: [[230, 6, 0], [224, 6, 0]], pr: [179, 6] }]] },
+  'pilka-stopa': { przedmiot: 'pilka', klatki: [
+    [1.3, { b: [178, 95], t: 2, r: oba(P(4, 57)), n: [[192, 18, 0], [174, 6, 0]], pr: [204, 6] }],
+    [1.3, { b: [178, 95], t: 2, r: oba(P(4, 57)), n: [[212, 18, 0], [174, 6, 0]], pr: [214, 6] }]] },
+  'klocek-sklon': { przedmiot: 'klocek', klatki: [
+    [2, { b: [160, 92], t: 118, g: 20, r: oba([212, 27]), n: STOI, pr: [214, 11] }],
+    [2, { b: [158, 92], t: 125, g: 20, r: oba([212, 27]), n: STOI, pr: [214, 11] }]] },
+  'klocek-most': { przedmiot: 'klocek', klatki: [
+    [2, { b: [181, 35], t: -114, g: 24, r: oba([190, 6]), n: [[234, 6, 0], [228, 6, 0]], pr: [176, 11] }],
+    [2, { b: [181, 35], t: -114, g: 24, k: 2, r: oba([192, 6]), n: [[234, 6, 0], [228, 6, 0]], pr: [176, 11] }]] },
+  'klocek-klatka': { przedmiot: 'klocek', klatki: [
+    [2, { b: [194, 13], t: -66, g: -44, r: oba(P(-100, 57)), n: [[244, 6, 0], [238, 6, 0]], pr: [146, 11] }],
+    [2, { b: [194, 13], t: -66, g: -48, r: oba(P(-80, 57)), n: [[244, 6, 0], [238, 6, 0]], pr: [146, 11] }]] },
+  // Stopa, od której odsuwa się ciało, stoi w miejscu: biodro i rozstaw zmieniają się o tyle samo.
+  'chod-bokiem': { widok: 'przod', guma: 'kolana', lokiec: -1, klatki: [
+    [0.5, przod([162, 84], P(-14, 30), [11, 6])], [0.15, null], [0.6, przod([180, 82], P(-14, 30), [29, 6])], [0.1, null],
+    [0.5, przod([198, 84], P(-14, 30), [11, 6])], [0.15, null], [0.6, przod([180, 82], P(-14, 30), [29, 6])], [0.1, null]] },
 };
 export const NAZWY_ANIMACJI = Object.keys(ANIMACJE);
 
@@ -162,7 +199,7 @@ function pozaW(anim, t, skokowo) {
   const p = k[(i + k.length - 1) % k.length][1];
   let u = k[i][0] ? Math.min(1, t / k[i][0]) : 1;
   if (!anim.plynnie) u = (1 - Math.cos(u * Math.PI)) / 2;
-  const w = { b: mix2(p.b, q.b, u), t: mix(p.t, q.t, u), g: mix(p.g ?? 0, q.g ?? 0, u), k: mix(p.k ?? 0, q.k ?? 0, u) };
+  const w = { b: mix2(p.b, q.b, u), t: mix(p.t, q.t, u), g: mix(p.g ?? 0, q.g ?? 0, u), k: mix(p.k ?? 0, q.k ?? 0, u), s: mix(p.s ?? 1, q.s ?? 1, u), pr: p.pr && mix2(p.pr, q.pr, u) };
   if (anim.widok === 'przod') return { ...w, r: P(mix(p.r.a, q.r.a, u), mix(p.r.d, q.r.d, u)), n: mix2(p.n, q.n, u) };
   return { ...w, r: [0, 1].map((j) => mixDlon(p, q, j, u)), n: [0, 1].map((j) => mix2(p.n[j], q.n[j], u)) };
 }
@@ -227,7 +264,13 @@ function plotno(anim, { typ, glowne, pomocnicze }) {
       const klasa = nazwy.some((n) => gl.includes(n)) ? 'm-glowny' : nazwy.some((n) => po.includes(n)) ? 'm-pomocniczy' : null;
       if (klasa) { const p = punkty; punkty = null; daj(ksztalt(), klasa); punkty = p; }
     },
+    przedmiot([x, y]) {
+      const r = { roller: 12, pilka: 6 }[anim.przedmiot];
+      daj(r ? kolo([x, y], r) : `M${f(x - 17)} ${f(Y(y + 10))}h34v20h-34Z`, 'przedmiot');
+    },
+    guma(...pkt) { daj(`M${pkt.map(([x, y]) => `${f(x)} ${f(Y(y))}`).join('L')}`, 'guma'); },
     ciezar(q, kat = 0) {
+      if (typ === 'guma') return;
       punkty?.push([...q, anim.kettleDoGory ? 36 : 18]);
       const a = rad(kat);
       const tr = (x, y) => `${f(q[0] + x * Math.cos(a) - y * Math.sin(a))} ${f(Y(q[1]) + x * Math.sin(a) + y * Math.cos(a))}`;
@@ -244,7 +287,7 @@ function plotno(anim, { typ, glowne, pomocnicze }) {
 }
 
 function rysujBok(anim, p, typ, pl) {
-  const { daj, miesien, ciezar } = pl;
+  const { daj, miesien, ciezar, guma } = pl;
   const s = bark(p);
   const rece = p.r.map((r) => ik(s, Array.isArray(r) ? r : zPolarnych(s, r), DL.ramie, DL.przedramie, -1));
   const nogi = p.n.map((n) => ik(p.b, n, DL.udo, DL.lydka, 1));
@@ -275,6 +318,9 @@ function rysujBok(anim, p, typ, pl) {
     miesien(['Front Delts', 'Side Delts', 'Rear Delts'], () => czlon(mix2(s, l, 0.02), mix2(s, l, 0.34), 8.6, 5));
   };
 
+  if (p.pr) pl.przedmiot(p.pr);
+  const odStop = typ === 'guma' && !anim.guma;
+  if (odStop && anim.chwyt !== 'bliska') guma(nogi[1][1], rd[1]);
   if (typ === 'hantle' && anim.chwyt !== 'bliska') ciezar(rd[1]);
   reka(rd, false);
   noga(1);
@@ -306,17 +352,27 @@ function rysujBok(anim, p, typ, pl) {
     const kat = anim.wzdluzRamion ? -Math.atan2(rb[1][0] - s[0], s[1] - rb[1][1]) * (180 / Math.PI) : anim.kettleDoGory && typ === 'kettle' ? 180 : 0;
     ciezar(anim.chwyt === 'bliska' || typ === 'hantle' ? rb[1] : mix2(rb[1], rd[1], 0.5), kat);
   }
+  if (odStop) guma(nogi[0][1], rb[1]);
   reka(rb, true);
+  if (typ === 'guma') {
+    const poza = (u, z) => { const q = os(u); return [q[0] + n[0] * z * (grubosc(u) + 1), q[1] + n[1] * z * (grubosc(u) + 1)]; };
+    if (anim.guma === 'plecy') guma([rb[1][0] - 4, 2], poza(0.8, 1), poza(0.92, 1), [rb[1][0] + 5, 2]);
+    if (anim.guma === 'biodra') guma([rb[1][0] + 5, 2], poza(0.02, -1), poza(0.14, -1), [rb[1][0] - 4, 2]);
+  }
 }
 
 function rysujPrzod(anim, p, typ, pl) {
-  const { daj, miesien, ciezar } = pl;
+  const { daj, miesien, ciezar, guma } = pl;
   const tl = anim.tul ?? DL.tulow, B = p.b; // tul i szy: skrót pochylonego tułowia
   const s0 = [B[0], B[1] + tl], glowa = [s0[0], s0[1] + (anim.szy ?? DL.szyja + 1)];
   const strony = [1, -1].map((z) => {
     const s = [s0[0] + 18 * z, s0[1] - 3], h = [B[0] + 8 * z, B[1]];
-    return { z, s, h, r: ik(s, zPolarnych(s, p.r, z), DL.ramie, DL.przedramie, z * (anim.lokiec ?? 1)), n: ik(h, [B[0] + p.n[0] * z, p.n[1]], DL.udo, DL.lydka, z) };
+    return { z, s, h, r: ik(s, zPolarnych(s, p.r, z), DL.ramie * (p.s ?? 1), DL.przedramie * (p.s ?? 1), z * (anim.lokiec ?? 1)), n: ik(h, [B[0] + p.n[0] * z, p.n[1]], DL.udo, DL.lydka, z) };
   });
+  if (typ === 'guma') {
+    if (!anim.guma) strony.forEach((q) => guma(q.n[1], q.r[1]));
+    if (anim.guma === 'kark') guma(strony[0].r[1], strony[1].r[1]);
+  }
   for (const { h, n, z } of strony) {
     daj(czlon(h, n[0], 10.5, 8), 'cialo');
     daj(czlon(n[0], n[1], 8, 4.8), 'cialo');
@@ -324,6 +380,7 @@ function rysujPrzod(anim, p, typ, pl) {
     miesien(['Quads'], () => brzusiec(h, n[0], 10.5, 8, 0, 0.1, 0.98));
     miesien(['Adductors'], () => brzusiec(h, n[0], 10.5, 8, z, 0.05, 0.7));
     miesien(['Calves'], () => brzusiec(n[0], n[1], 8, 4.8, z, 0.05, 0.65, 1.5));
+    miesien(['Glutes', 'Abductors'], () => brzusiec(h, n[0], 10.5, 8, z, -0.12, 0.5));
   }
   const [a, b] = strony;
   daj(`M${f(a.s[0])} ${f(Y(a.s[1] + 7))}L${f(b.s[0])} ${f(Y(b.s[1] + 7))}Q${f(B[0] - 20)} ${f(Y(B[1] + 0.59 * tl))} ${f(B[0] - 13)} ${f(Y(B[1] + 0.31 * tl))}L${f(B[0] - 18.5)} ${f(Y(B[1]))}Q${f(B[0])} ${f(Y(B[1] - 16))} ${f(B[0] + 18.5)} ${f(Y(B[1]))}L${f(B[0] + 13)} ${f(Y(B[1] + 0.31 * tl))}Q${f(B[0] + 20)} ${f(Y(B[1] + 0.59 * tl))} ${f(a.s[0])} ${f(Y(a.s[1] + 7))}Z`, 'cialo');
@@ -332,6 +389,7 @@ function rysujPrzod(anim, p, typ, pl) {
   daj(kolo(glowa, 13.5), 'cialo');
   if (!anim.tul) miesien(['Traps'], () => `M${f(s0[0] - 15)} ${f(Y(s0[1] + 3))}Q${f(s0[0] - 6)} ${f(Y(s0[1] + 6))} ${f(s0[0] - 6)} ${f(Y(s0[1] + 13))}H${f(s0[0] + 6)}Q${f(s0[0] + 6)} ${f(Y(s0[1] + 6))} ${f(s0[0] + 15)} ${f(Y(s0[1] + 3))}Z`);
   miesien(['Chest'], () => sciezkaKola([s0[0] - 8, s0[1] - 11], 7.5) + sciezkaKola([s0[0] + 8, s0[1] - 11], 7.5));
+  if (!anim.tul) miesien(['Lats'], () => strony.map(({ z }) => brzusiec([B[0] + 8 * z, B[1] + 20], [B[0] + 13 * z, B[1] + 46], 8, 9, -z, 0, 1, 0, 0.9)).join(''));
   miesien(['Abs'], () => brzusiec([B[0], B[1] + 2], [B[0], B[1] + 38], 10, 10, 0, 0, 1));
   if (pl.cardio) daj(sciezkaKola([s0[0] + 3, s0[1] - 13], 6), 'm-glowny');
   for (const q of strony) {
@@ -341,7 +399,10 @@ function rysujPrzod(anim, p, typ, pl) {
     miesien(['Triceps'], () => brzusiec(q.s, q.r[0], 7.6, 5.8, q.z, 0.3, 1));
     miesien(['Front Delts', 'Side Delts', 'Rear Delts'], () => czlon(q.s, mix2(q.s, q.r[0], 0.36), 9, 5.4));
   }
-  if (typ === 'kettle') ciezar(mix2(a.r[1], b.r[1], 0.5));
+  if (typ === 'guma') {
+    if (anim.guma === 'dlonie') guma(a.r[1], b.r[1]);
+    if (anim.guma === 'kolana') { const q = strony.map(({ h, n, z }) => { const k = mix2(h, n[0], 0.82); return [k[0] + 9 * z, k[1]]; }); guma(...q); }
+  } else if (typ === 'kettle') ciezar(mix2(a.r[1], b.r[1], 0.5));
   else if (typ) strony.forEach((q) => ciezar(q.r[1]));
 }
 
@@ -349,7 +410,7 @@ const KRZESLO = '<path class="krzeslo" d="M202 201h50M207 201v39M247 240v-84"/>'
 
 export function rysuj(nazwa, t, { typ = null, lustro = false, skokowo = false, glowne = [], pomocnicze = [] } = {}) {
   const anim = ANIMACJE[nazwa];
-  const ciezar = anim.chwyt ? typ : null;
+  const ciezar = anim.chwyt || (typ === 'guma' && anim.guma) ? typ : null;
   const pl = plotno(anim, { typ: ciezar, glowne, pomocnicze });
   (anim.widok === 'przod' ? rysujPrzod : rysujBok)(anim, pozaW(anim, t, skokowo), ciezar, pl);
   const przesuw = anim.sunie ? ` stroke-dasharray="44 18" stroke-dashoffset="${f(t * anim.sunie)}"` : '';

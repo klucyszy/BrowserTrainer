@@ -79,6 +79,9 @@ export function sprzetTreningu(trening, dane) {
   return [...ids].map((id) => dane.sprzet[id]).filter(Boolean);
 }
 
+/** Kettle, hantle i gumy to obciążenie do wyboru w ćwiczeniu; guma może nie mieć podanego oporu (kg). */
+export const czyCiezar = (s) => Boolean(s.kg) || s.typ === 'guma';
+
 export function opisSprzetu(s) {
   if (!s) return '';
   if (!s.kg) return s.nazwa;
@@ -86,8 +89,12 @@ export function opisSprzetu(s) {
   return s.sztuk > 1 ? `${s.nazwa} ${s.sztuk} × ${kg} kg` : `${s.nazwa} ${kg} kg`;
 }
 
-export function opisCiezaru(cwiczenie, ciezar, dane) {
+/** Ciężar albo przybory, po które trzeba sięgnąć; mata leży cały czas. */
+export function coPrzygotowac(cwiczenie, ciezar, dane) {
   if (ciezar) return opisSprzetu(ciezar);
-  const bezMaty = cwiczenie.sprzet.filter((x) => x !== 'mata').map((x) => dane.sprzet[x]?.nazwa).filter(Boolean);
-  return bezMaty.join(', ') || 'Masa ciała';
+  return cwiczenie.sprzet.filter((x) => x !== 'mata').map((x) => dane.sprzet[x]?.nazwa).filter(Boolean).join(', ');
+}
+
+export function opisCiezaru(cwiczenie, ciezar, dane) {
+  return coPrzygotowac(cwiczenie, ciezar, dane) || 'Masa ciała';
 }

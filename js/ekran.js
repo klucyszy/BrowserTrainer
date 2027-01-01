@@ -1,5 +1,5 @@
 import { dane } from './dane.js';
-import { budujPlan, czasPlanu, czyRuch, opisCiezaru } from './plan.js';
+import { budujPlan, czasPlanu, czyRuch, coPrzygotowac } from './plan.js';
 import { ozyw, pierwszaStrona } from './figura.js';
 import { poPolsku } from './miesnie.js';
 import { odmiana } from './historia.js';
@@ -87,7 +87,9 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   let trwa = true;
 
   const wymowa = (c) => c.wymowa || c.nazwa;
-  const mowaCiezar = (o) => (o.ciezar?.kg ? `, ${o.ciezar.nazwa.replace(/kettle/i, 'kettel')} ${o.ciezar.sztuk > 1 ? `${o.ciezar.sztuk} razy ` : ''}${String(o.ciezar.kg).replace('.', ',')} kilo` : '');
+  // Guma bez podanego oporu: nazwa ćwiczenia już o niej mówi, chyba że ma własną nazwę, np. „Guma czerwona”.
+  const mowaCiezar = (o) => (o.ciezar?.typ === 'guma' && !o.ciezar.kg && o.ciezar.nazwa !== 'Guma' ? `, ${o.ciezar.nazwa}` : mowaKilo(o));
+  const mowaKilo = (o) => (o.ciezar?.kg ? `, ${o.ciezar.nazwa.replace(/kettle/i, 'kettel')} ${o.ciezar.sztuk > 1 ? `${o.ciezar.sztuk} razy ` : ''}${String(o.ciezar.kg).replace('.', ',')} kilo` : '');
 
   function zapowiedz(o) {
     const c = wymowa(o.cwiczenie);
@@ -108,7 +110,8 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
   /** Druga linijka przerwy: nowe ćwiczenie z ciężarem albo numer następnej serii tego samego. */
   function coDalej(o) {
     if (o.faza === 'przerwa' && trening.uklad === 'serie') return `Następna seria: ${o.nr} z ${trening.ile}`;
-    return `Następne${o.ciezar ? `, ${opisCiezaru(o.cwiczenie, o.ciezar, dane)}` : ''}`;
+    const co = coPrzygotowac(o.cwiczenie, o.ciezar, dane);
+    return `Następne${co ? `, ${co}` : ''}`;
   }
 
   function pokazFigure(o, lustro) {

@@ -691,5 +691,360 @@
     "zrodlo": "0383",
     "wskazowka": "Pochyl się, prowadź łokcie na boki",
     "sprzet": []
+  },
+  {
+    "id": "guma-przysiad",
+    "nazwa": "Przysiad z gumą",
+    "animacja": "przysiad",
+    "wskazowka": "Guma pod stopami, pięty na podłodze",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Abs" ],
+    "kroki": [
+      "Stań na gumie, stopy na szerokość barków, i trzymaj jej końce przy klatce.",
+      "Zejdź powoli do przysiadu, kolana w linii stóp.",
+      "Odepchnij podłogę i wstań, pokonując opór gumy."
+    ]
+  },
+  {
+    "id": "guma-martwy-ciag",
+    "nazwa": "Martwy ciąg z gumą",
+    "animacja": "martwy-ciag",
+    "wskazowka": "Biodra w tył, plecy proste",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Lower Back" ],
+    "kroki": [
+      "Stań na środku gumy, stopy na szerokość bioder.",
+      "Cofnij biodra, lekko ugnij kolana i chwyć gumę tak nisko, żeby już na dole była napięta.",
+      "Wypchnij biodra w przód i wstań z prostymi plecami.",
+      "Wracaj powoli, nie pozwól gumie się szarpnąć."
+    ]
+  },
+  {
+    "id": "guma-wioslowanie",
+    "nazwa": "Wiosłowanie z gumą",
+    "animacja": "wioslo-oburacz",
+    "wskazowka": "Plecy proste, łokcie blisko ciała",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Mid Back" ],
+    "pomocnicze": [ "Lats", "Biceps", "Rear Delts" ],
+    "kroki": [
+      "Stań na gumie i chwyć ją po obu stronach stóp.",
+      "Pochyl się w biodrach, plecy proste, ręce wyprostowane.",
+      "Przyciągnij dłonie do boków, łokcie do tyłu, i ściągnij łopatki.",
+      "Powoli wyprostuj ręce."
+    ]
+  },
+  {
+    "id": "guma-sciaganie",
+    "nazwa": "Ściąganie gumy znad głowy",
+    "animacja": "sciaganie-gumy",
+    "wskazowka": "Ściągaj łokcie w dół, barki nisko",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Lats" ],
+    "pomocnicze": [ "Mid Back", "Rear Delts", "Biceps" ],
+    "kroki": [
+      "Trzymaj gumę nad głową, dłonie szerzej niż barki, guma lekko napięta.",
+      "Rozciągnij gumę na boki i ściągnij łokcie w dół, aż guma zejdzie za głowę na wysokość karku.",
+      "Na chwilę ściągnij łopatki.",
+      "Powoli wróć rękami nad głowę."
+    ]
+  },
+  {
+    "id": "guma-rozciaganie",
+    "nazwa": "Rozciąganie gumy na boki",
+    "animacja": "rozciaganie-gumy",
+    "wskazowka": "Proste ręce, ściągnij łopatki",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Rear Delts" ],
+    "pomocnicze": [ "Mid Back", "Traps" ],
+    "kroki": [
+      "Trzymaj gumę przed sobą na wysokości barków, ręce prawie proste.",
+      "Rozciągnij gumę na boki, aż dotknie klatki.",
+      "Na chwilę ściągnij łopatki.",
+      "Wracaj powoli, guma ma być cały czas napięta."
+    ]
+  },
+  {
+    "id": "guma-wyciskanie",
+    "nazwa": "Wyciskanie gumy nad głowę",
+    "animacja": "wyciskanie",
+    "wskazowka": "Napnij brzuch, nie wyginaj pleców",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Shoulders" ],
+    "pomocnicze": [ "Triceps", "Abs" ],
+    "kroki": [
+      "Stań na gumie i trzymaj jej końce przy barkach, dłonie skierowane do przodu.",
+      "Napnij brzuch i pośladki.",
+      "Wyciśnij dłonie nad głowę, aż wyprostujesz ręce.",
+      "Powoli opuść dłonie do barków."
+    ]
+  },
+  {
+    "id": "guma-wznosy",
+    "nazwa": "Wznosy bokiem z gumą",
+    "animacja": "wznosy",
+    "wskazowka": "Lekko ugięte łokcie, dłonie do wysokości barków",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Side Delts" ],
+    "pomocnicze": [ "Traps" ],
+    "kroki": [
+      "Stań na gumie i trzymaj jej końce przy udach.",
+      "Unieś ręce na boki do wysokości barków, łokcie lekko ugięte.",
+      "Powoli opuść ręce."
+    ]
+  },
+  {
+    "id": "guma-biceps",
+    "nazwa": "Uginanie na biceps z gumą",
+    "animacja": "uginanie",
+    "wskazowka": "Łokcie przy tułowiu, opuszczaj powoli",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Biceps" ],
+    "pomocnicze": [ "Forearms" ],
+    "kroki": [
+      "Stań na gumie i trzymaj jej końce, dłonie skierowane do przodu.",
+      "Ugnij ręce i przyciągnij dłonie do barków, łokcie blisko boków.",
+      "Powoli wyprostuj ręce."
+    ]
+  },
+  {
+    "id": "guma-triceps",
+    "nazwa": "Prostowanie ramion z gumą",
+    "animacja": "triceps",
+    "wskazowka": "Łokcie nieruchomo, przy uszach",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Triceps" ],
+    "pomocnicze": [ "Shoulders" ],
+    "kroki": [
+      "Stań piętami na gumie i poprowadź ją za plecami.",
+      "Chwyć ją za głową, łokcie skierowane w górę.",
+      "Wyprostuj ręce nad głową, nie wyginając pleców.",
+      "Powoli ugnij łokcie."
+    ]
+  },
+  {
+    "id": "guma-pompki",
+    "nazwa": "Pompki z gumą",
+    "animacja": "pompka",
+    "wskazowka": "Guma na łopatkach, ciało w jednej linii",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Chest" ],
+    "pomocnicze": [ "Triceps", "Shoulders", "Abs" ],
+    "kroki": [
+      "Przełóż gumę przez plecy na wysokości łopatek i przyciśnij jej końce dłońmi do podłogi.",
+      "Przyjmij pozycję do pompki, brzuch i pośladki napięte.",
+      "Opuść klatkę, aż będzie tuż nad podłogą.",
+      "Wypchnij się w górę, pokonując opór gumy."
+    ]
+  },
+  {
+    "id": "guma-most",
+    "nazwa": "Most biodrowy z gumą",
+    "animacja": "most",
+    "wskazowka": "Ściśnij pośladki i zatrzymaj na górze",
+    "ciezar": "guma",
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Abs" ],
+    "kroki": [
+      "Połóż się na plecach, ugnij kolana, stopy płasko.",
+      "Przełóż gumę przez biodra i przytrzymaj jej końce dłońmi przy podłodze.",
+      "Unieś biodra, aż uda i tułów będą w jednej linii.",
+      "Zatrzymaj na chwilę i powoli opuść biodra."
+    ]
+  },
+  {
+    "id": "b-0628",
+    "nazwa": "Chód bokiem z gumą",
+    "animacja": "chod-bokiem",
+    "wskazowka": "Zostań nisko, kolana na zewnątrz",
+    "ciezar": "guma",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Abductors", "Quads" ],
+    "kroki": [
+      "Załóż gumę wokół nóg nad kolanami; długą zwiąż albo złóż w mniejszą pętlę.",
+      "Zejdź do półprzysiadu, stopy na szerokość bioder.",
+      "Zrób krok w bok, pokonując opór gumy, i powoli dostaw drugą stopę.",
+      "Idź kilka kroków w jedną stronę, potem wróć."
+    ],
+    "zrodlo": "0628"
+  },
+  {
+    "id": "roller-plecy",
+    "nazwa": "Rolowanie pleców",
+    "animacja": "roller-plecy",
+    "wskazowka": "Tylko górna część pleców, oddychaj",
+    "ciezar": null,
+    "sprzet": [ "roller", "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Mid Back" ],
+    "pomocnicze": [ "Traps", "Lats" ],
+    "kroki": [
+      "Połóż się tak, żeby roller był w poprzek pod łopatkami, kolana ugięte.",
+      "Skrzyżuj ręce na klatce i lekko unieś biodra.",
+      "Odpychaj się stopami i roluj powoli od środka pleców do barków.",
+      "Nie wjeżdżaj na odcinek lędźwiowy ani na szyję."
+    ]
+  },
+  {
+    "id": "roller-uda",
+    "nazwa": "Rolowanie przodu ud",
+    "animacja": "roller-uda",
+    "wskazowka": "Brzuch napięty, roluj powoli",
+    "ciezar": null,
+    "sprzet": [ "roller", "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Hip Flexors" ],
+    "kroki": [
+      "Połóż się przodem na przedramionach, roller pod udami.",
+      "Napnij brzuch, żeby nie zapadać się w lędźwiach.",
+      "Roluj powoli od bioder do miejsca tuż nad kolanami.",
+      "W bolesnym punkcie zatrzymaj się na kilka oddechów."
+    ]
+  },
+  {
+    "id": "roller-posladki",
+    "nazwa": "Rolowanie pośladków",
+    "animacja": "roller-posladki",
+    "wskazowka": "Przechyl się na rolowany pośladek",
+    "ciezar": null,
+    "sprzet": [ "roller", "mata" ],
+    "jednostronne": true,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Abductors" ],
+    "kroki": [
+      "Usiądź na rollerze, dłonie z tyłu na podłodze, kolana ugięte.",
+      "Przechyl się na jeden pośladek.",
+      "Roluj powoli w przód i w tył.",
+      "Na sygnał zmień stronę."
+    ]
+  },
+  {
+    "id": "roller-lydki",
+    "nazwa": "Rolowanie łydek",
+    "animacja": "roller-lydki",
+    "wskazowka": "Biodra nad podłogą, stopy luźno",
+    "ciezar": null,
+    "sprzet": [ "roller", "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Calves" ],
+    "pomocnicze": [ "Hamstrings" ],
+    "kroki": [
+      "Usiądź z prostymi nogami, roller pod łydkami, dłonie z tyłu.",
+      "Unieś biodra nad podłogę.",
+      "Roluj powoli od kostek do miejsca tuż pod kolanami.",
+      "Jeśli jest za mocno, zostaw biodra na podłodze."
+    ]
+  },
+  {
+    "id": "pilka-posladek",
+    "nazwa": "Piłka pod pośladkiem",
+    "animacja": "pilka-posladek",
+    "wskazowka": "Szukaj spiętego punktu i oddychaj",
+    "ciezar": null,
+    "sprzet": [ "pilka", "mata" ],
+    "jednostronne": true,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Abductors" ],
+    "kroki": [
+      "Usiądź na podłodze z piłką pod jednym pośladkiem, dłonie z tyłu.",
+      "Przenieś ciężar na piłkę i zataczaj małe koła.",
+      "W spiętym punkcie zatrzymaj się na kilka oddechów.",
+      "Na sygnał zmień stronę."
+    ]
+  },
+  {
+    "id": "pilka-stopa",
+    "nazwa": "Piłka pod stopą",
+    "animacja": "pilka-stopa",
+    "wskazowka": "Od pięty do palców, powoli",
+    "ciezar": null,
+    "sprzet": [ "pilka" ],
+    "jednostronne": true,
+    "miesnie": [ "Calves" ],
+    "pomocnicze": [],
+    "kroki": [
+      "Stań prosto, w razie potrzeby oprzyj się o ścianę.",
+      "Połóż piłkę pod jedną stopą i lekko dociśnij.",
+      "Roluj powoli od pięty do palców.",
+      "Na sygnał zmień stopę."
+    ]
+  },
+  {
+    "id": "klocek-sklon",
+    "nazwa": "Skłon do klocka",
+    "animacja": "klocek-sklon",
+    "wskazowka": "Luźna głowa, kolana lekko ugięte",
+    "ciezar": null,
+    "sprzet": [ "klocek" ],
+    "jednostronne": false,
+    "miesnie": [ "Hamstrings" ],
+    "pomocnicze": [ "Glutes", "Calves" ],
+    "kroki": [
+      "Postaw klocek przed stopami, stopy pod biodrami.",
+      "Pochyl się w biodrach i oprzyj dłonie na klocku.",
+      "Rozluźnij głowę i szyję.",
+      "Z każdym wydechem pogłębiaj skłon."
+    ]
+  },
+  {
+    "id": "klocek-most",
+    "nazwa": "Most na klocku",
+    "animacja": "klocek-most",
+    "wskazowka": "Oprzyj ciężar na klocku i puść biodra",
+    "ciezar": null,
+    "sprzet": [ "klocek", "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Hip Flexors" ],
+    "pomocnicze": [ "Lower Back", "Glutes" ],
+    "kroki": [
+      "Połóż się na plecach, ugnij kolana, stopy płasko.",
+      "Unieś biodra i wsuń klocek pod kość krzyżową, nie pod lędźwie.",
+      "Oprzyj na nim cały ciężar i rozluźnij pośladki.",
+      "Oddychaj spokojnie. Żeby skończyć, unieś biodra i wysuń klocek."
+    ]
+  },
+  {
+    "id": "klocek-klatka",
+    "nazwa": "Otwieranie klatki na klocku",
+    "animacja": "klocek-klatka",
+    "wskazowka": "Klocek między łopatkami, ręce luźno",
+    "ciezar": null,
+    "sprzet": [ "klocek", "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Chest" ],
+    "pomocnicze": [ "Shoulders", "Lats" ],
+    "kroki": [
+      "Połóż klocek płasko na macie, wzdłuż kręgosłupa.",
+      "Połóż się tak, żeby był między łopatkami, kolana ugięte.",
+      "Opuść głowę na matę; jeśli nie sięga, podłóż coś miękkiego.",
+      "Wyciągnij ręce za głowę i oddychaj w klatkę."
+    ]
   }
 ]

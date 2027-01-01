@@ -94,6 +94,29 @@
       ]
     },
     {
+      "id": "proca",
+      "nazwa": "Proca",
+      "rodzaj": "siła z gumą, całe ciało",
+      "uklad": "obwody",
+      "ile": 3,
+      "tempo": [
+        { "praca": 40, "przerwa": 20 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "stacje": [
+        { "cwiczenie": "guma-przysiad" },
+        { "cwiczenie": "guma-wioslowanie" },
+        { "cwiczenie": "guma-wyciskanie" },
+        { "cwiczenie": "guma-martwy-ciag" },
+        { "cwiczenie": "guma-rozciaganie" },
+        { "cwiczenie": "b-0628" },
+        { "cwiczenie": "guma-biceps" },
+        { "cwiczenie": "guma-sciaganie" }
+      ]
+    },
+    {
       "id": "silnik",
       "nazwa": "Turbo",
       "rodzaj": "cardio",
@@ -226,6 +249,30 @@
         { "cwiczenie": "czworoglowe" },
         { "cwiczenie": "sklon" },
         { "cwiczenie": "klatka" }
+      ]
+    },
+    {
+      "id": "walkon",
+      "nazwa": "Wałkoń",
+      "rodzaj": "rolowanie i stretching",
+      "uklad": "obwody",
+      "ile": 2,
+      "tempo": [
+        { "praca": 45, "przerwa": 15 }
+      ],
+      "miedzy": 20,
+      "rozgrzewka": false,
+      "rozciaganie": false,
+      "stacje": [
+        { "cwiczenie": "roller-plecy" },
+        { "cwiczenie": "roller-uda" },
+        { "cwiczenie": "roller-posladki" },
+        { "cwiczenie": "roller-lydki" },
+        { "cwiczenie": "pilka-posladek" },
+        { "cwiczenie": "pilka-stopa" },
+        { "cwiczenie": "klocek-sklon" },
+        { "cwiczenie": "klocek-most" },
+        { "cwiczenie": "klocek-klatka" }
       ]
     }
   ]

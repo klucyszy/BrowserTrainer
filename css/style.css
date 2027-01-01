@@ -50,6 +50,9 @@ h1 { font-size: 2.45rem; text-wrap: balance; overflow-wrap: break-word; }
 .figura .ciezar { fill: var(--atrament); }
 .figura .uchwyt, .figura .talerz { fill: none; stroke: var(--atrament); stroke-width: 4.2; }
 .figura .talerz { stroke-width: 8; }
+.figura .przedmiot { fill: #9BA4AE; }
+.na-niebieskim .przedmiot { fill: #5F92B3; }
+.figura .guma { fill: none; stroke: var(--atrament); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
 .figura .podloga { fill: none; stroke: #DDE2E7; stroke-width: 2; }
 .na-niebieskim .podloga { display: none; }
 .figura .krzeslo { fill: none; stroke: #9BA4AE; stroke-width: 5; }
@@ -227,6 +230,7 @@ input:not([type=checkbox], [type=radio]), select { min-height: 54px; padding: 0 
 .sprzety .uwaga { padding: 16px var(--brzeg) 0; }
 .cofka { position: fixed; z-index: 2; bottom: calc(var(--dol) + 24px); left: 50%; translate: -50%; width: min(100% - 48px, 432px); min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 0 22px; border-radius: 30px; background: var(--atrament); color: #fff; }
 .cofka button { min-height: 48px; padding: 0 16px; font-weight: 700; color: #A6D2F0; }
+.formularz [hidden] { display: none; }
 .krok { display: flex; align-items: center; justify-content: space-between; }
 .krok span { display: flex; align-items: center; gap: 6px; }
 .krok button { width: 52px; height: 52px; border-radius: 50%; background: var(--szary); font-size: 1.55rem; line-height: 1; text-align: center; }

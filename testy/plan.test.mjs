@@ -22,6 +22,15 @@ test('dane są spójne', () => {
   for (const x of [...t.treningi, ...t.bloki]) for (const s of x.stacje) assert.ok(dane.cwiczenia[s.cwiczenie], s.cwiczenie);
 });
 
+test('każde ćwiczenie z gumą rysuje gumę, a bez niej sylwetka jej nie ma', () => {
+  const zGuma = Object.values(dane.cwiczenia).filter((c) => c.ciezar === 'guma');
+  assert.equal(zGuma.length, 12);
+  for (const c of zGuma) {
+    assert.match(rysuj(c.animacja, 0.5, { typ: 'guma' }), /class="guma"/, c.id);
+    assert.doesNotMatch(rysuj(c.animacja, 0.5), /class="guma"/, c.id);
+  }
+});
+
 test('biblioteka jest spójna i nie powtarza Twoich ćwiczeń', () => {
   const b = json('biblioteka');
   assert.equal(new Set(b.map((c) => c.id)).size, b.length);
@@ -71,7 +80,7 @@ test('obwody: liczba stacji i 60 s między obwodami', () => {
 test('krótkie treningi i stretching nie mają rozgrzewki ani rozciągania', () => {
   for (const x of t.treningi) {
     const p = plan(x.id);
-    const krotki = ['dwunastka', 'srodek', 'kocie-ruchy'].includes(x.id);
+    const krotki = ['dwunastka', 'srodek', 'kocie-ruchy', 'walkon'].includes(x.id);
     assert.equal(ile(p, 'rozgrzewka') > 0, !krotki, x.id);
     assert.equal(ile(p, 'rozciaganie') > 0, !krotki, x.id);
   }
