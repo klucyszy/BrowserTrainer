@@ -32,7 +32,7 @@
   "treningi": [
     {
       "id": "skrzydla",
-      "nazwa": "Skrzydła",
+      "nazwa": "Wingspan",
       "rodzaj": "góra ciała",
       "uklad": "serie",
       "ile": 3,
@@ -53,7 +53,7 @@
     },
     {
       "id": "sprezyny",
-      "nazwa": "Sprężyny",
+      "nazwa": "Ground Force",
       "rodzaj": "dół ciała",
       "uklad": "serie",
       "ile": 3,
@@ -74,7 +74,7 @@
     },
     {
       "id": "fundament",
-      "nazwa": "Żelazo",
+      "nazwa": "Heavy Metal",
       "rodzaj": "siła, całe ciało",
       "uklad": "serie",
       "ile": 3,
@@ -95,7 +95,7 @@
     },
     {
       "id": "proca",
-      "nazwa": "Proca",
+      "nazwa": "Slingshot",
       "rodzaj": "siła z gumą, całe ciało",
       "uklad": "obwody",
       "ile": 3,
@@ -118,7 +118,7 @@
     },
     {
       "id": "silnik",
-      "nazwa": "Turbo",
+      "nazwa": "Redline",
       "rodzaj": "cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -141,7 +141,7 @@
     },
     {
       "id": "mieszanka",
-      "nazwa": "Koktajl",
+      "nazwa": "Mixtape",
       "rodzaj": "siła i cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -164,7 +164,7 @@
     },
     {
       "id": "wyscig",
-      "nazwa": "Finisz",
+      "nazwa": "Photo Finish",
       "rodzaj": "styl Hyrox",
       "uklad": "obwody",
       "ile": 2,
@@ -189,7 +189,7 @@
     },
     {
       "id": "dwunastka",
-      "nazwa": "Espresso",
+      "nazwa": "Double Shot",
       "rodzaj": "szybki, całe ciało",
       "uklad": "obwody",
       "ile": 2,
@@ -210,7 +210,7 @@
     },
     {
       "id": "srodek",
-      "nazwa": "Rdzeń",
+      "nazwa": "Hard Core",
       "rodzaj": "brzuch i plecy",
       "uklad": "obwody",
       "ile": 2,
@@ -229,7 +229,7 @@
     },
     {
       "id": "kocie-ruchy",
-      "nazwa": "Kocie ruchy",
+      "nazwa": "Slow Flow",
       "rodzaj": "stretching",
       "uklad": "obwody",
       "ile": 2,
@@ -253,7 +253,7 @@
     },
     {
       "id": "walkon",
-      "nazwa": "Wałkoń",
+      "nazwa": "Roll Out",
       "rodzaj": "rolowanie i stretching",
       "uklad": "obwody",
       "ile": 2,
