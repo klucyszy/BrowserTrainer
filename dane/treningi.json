@@ -32,7 +32,7 @@
   "treningi": [
     {
       "id": "skrzydla",
-      "nazwa": "Wingspan",
+      "nazwa": "Arc",
       "rodzaj": "góra ciała",
       "uklad": "serie",
       "ile": 3,
@@ -53,7 +53,7 @@
     },
     {
       "id": "sprezyny",
-      "nazwa": "Ground Force",
+      "nazwa": "Root",
       "rodzaj": "dół ciała",
       "uklad": "serie",
       "ile": 3,
@@ -74,7 +74,7 @@
     },
     {
       "id": "fundament",
-      "nazwa": "Heavy Metal",
+      "nazwa": "Mass",
       "rodzaj": "siła, całe ciało",
       "uklad": "serie",
       "ile": 3,
@@ -95,7 +95,7 @@
     },
     {
       "id": "proca",
-      "nazwa": "Slingshot",
+      "nazwa": "Tension",
       "rodzaj": "siła z gumą, całe ciało",
       "uklad": "obwody",
       "ile": 3,
@@ -118,7 +118,7 @@
     },
     {
       "id": "silnik",
-      "nazwa": "Redline",
+      "nazwa": "Pulse",
       "rodzaj": "cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -141,7 +141,7 @@
     },
     {
       "id": "mieszanka",
-      "nazwa": "Mixtape",
+      "nazwa": "Prism",
       "rodzaj": "siła i cardio",
       "uklad": "obwody",
       "ile": 3,
@@ -164,7 +164,7 @@
     },
     {
       "id": "wyscig",
-      "nazwa": "Photo Finish",
+      "nazwa": "Vertex",
       "rodzaj": "styl Hyrox",
       "uklad": "obwody",
       "ile": 2,
@@ -189,7 +189,7 @@
     },
     {
       "id": "dwunastka",
-      "nazwa": "Double Shot",
+      "nazwa": "Spark",
       "rodzaj": "szybki, całe ciało",
       "uklad": "obwody",
       "ile": 2,
@@ -210,7 +210,7 @@
     },
     {
       "id": "srodek",
-      "nazwa": "Hard Core",
+      "nazwa": "Axis",
       "rodzaj": "brzuch i plecy",
       "uklad": "obwody",
       "ile": 2,
@@ -229,7 +229,7 @@
     },
     {
       "id": "kocie-ruchy",
-      "nazwa": "Slow Flow",
+      "nazwa": "Drift",
       "rodzaj": "stretching",
       "uklad": "obwody",
       "ile": 2,
@@ -253,7 +253,7 @@
     },
     {
       "id": "walkon",
-      "nazwa": "Roll Out",
+      "nazwa": "Orbit",
       "rodzaj": "rolowanie i stretching",
       "uklad": "obwody",
       "ile": 2,
