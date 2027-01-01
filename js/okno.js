@@ -1,6 +1,7 @@
 // Arkusz wysuwany z dołu, na <dialog>: fokus, Esc i tło daje przeglądarka.
 import { dane, biblioteka } from './dane.js';
-import { ozyw, nieruchoma, ANIMACJE } from './figura.js';
+import { ANIMACJE } from './figura.js';
+import { ozyw, miniatura, ozywMiniatury } from './figura3d.js';
 import { mapaMiesni, poPolsku, RAMKA_MIESNI } from './miesnie.js';
 import { opisCiezaru, opisSprzetu } from './plan.js';
 import { esc } from './ekran.js';
@@ -30,7 +31,7 @@ export function pokazCwiczenie(c, ciezar) {
       <dl><dt class="glowne">Główne</dt><dd>${esc(poPolsku(c.miesnie))}</dd>${c.pomocnicze?.length ? `<dt class="pomoc">Pomocnicze</dt><dd>${esc(poPolsku(c.pomocnicze))}</dd>` : ''}</dl></div>` : ''}`,
   '', () => figura?.koniec());
   const svg = d.querySelector('.podglad svg');
-  if (svg) { figura = ozyw(svg); figura.pokaz(c, ciezar); }
+  if (svg) { figura = ozyw(svg, { obracanie: true }); figura.pokaz(c, ciezar); }
 }
 
 const proste = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -43,14 +44,15 @@ export function wybierzCwiczenie(gotowe) {
   let reszta = [];
   let blad = '';
   let sprzet = '';
+  let puscMiniatury = () => {};
   const d = okno(`<h2>Wybierz ćwiczenie</h2>
     <input type="search" placeholder="Szukaj" aria-label="Szukaj ćwiczenia" enterkeyhint="search">
     <div class="filtry">${[['', 'Wszystko'], ['kettle', 'Kettle'], ['hantle', 'Hantle'], ['guma', 'Guma'], ['brak', 'Bez ciężaru']].map(([v, n]) => `<button data-sprzet="${v}" aria-pressed="${v === ''}">${n}</button>`).join('')}</div>
-    <div class="wyniki"></div>`, 'wysokie');
+    <div class="wyniki"></div>`, 'wysokie', () => puscMiniatury());
   const pole = d.querySelector('input');
   const pozycja = (c) => {
     const ciezar = dane.sprzet[c.ciezar];
-    const obraz = ANIMACJE[c.animacja] ? nieruchoma(c, ciezar?.typ) : `<svg class="miesnie" viewBox="${RAMKA_MIESNI}" aria-hidden="true">${mapaMiesni(c.miesnie ?? [], c.pomocnicze ?? [])}</svg>`;
+    const obraz = ANIMACJE[c.animacja] ? miniatura(c, ciezar?.typ) : `<svg class="miesnie" viewBox="${RAMKA_MIESNI}" aria-hidden="true">${mapaMiesni(c.miesnie ?? [], c.pomocnicze ?? [])}</svg>`;
     return `<li><button data-id="${esc(c.id)}"><span class="obraz">${obraz}</span><span><b>${esc(c.nazwa)}</b><small>${esc([ciezar ? opisSprzetu(ciezar) : '', poPolsku(c.miesnie ?? [])].filter(Boolean).join(', '))}</small></span></button></li>`;
   };
   const rysuj = () => {
@@ -67,6 +69,8 @@ export function wybierzCwiczenie(gotowe) {
       (a.length ? `<h3>Twoje</h3><ul>${a.map(pozycja).join('')}</ul>` : '')
       + (b.length ? `<h3>Biblioteka, ${b.length}</h3><ul>${b.slice(0, LIMIT).map(pozycja).join('')}</ul>${b.length > LIMIT ? '<p>Wpisz nazwę lub mięsień, żeby zawęzić.</p>' : ''}` : '')
       + (!a.length && !b.length && !blad ? '<p>Nic nie pasuje. Spróbuj nazwy mięśnia, np. „pośladki”.</p>' : '') + (blad ? `<p class="uwaga">${esc(blad)}</p>` : '');
+    puscMiniatury();
+    puscMiniatury = ozywMiniatury(d.querySelector('.wyniki'), (id) => { const c = dane.cwiczenia[id] ?? reszta.find((x) => x.id === id); return { c, typ: dane.sprzet[c.ciezar]?.typ }; });
   };
   pole.addEventListener('input', rysuj);
   d.addEventListener('click', (e) => {

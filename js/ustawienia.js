@@ -1,5 +1,6 @@
 import * as D from './dane.js';
-import { NAZWY_ANIMACJI, ozyw } from './figura.js';
+import { NAZWY_ANIMACJI } from './figura.js';
+import { ozyw } from './figura3d.js';
 import { budujPlan, czasPlanu, opisSprzetu, ciezarStacji, czyCiezar } from './plan.js';
 import { esc } from './ekran.js';
 import { wybierzCwiczenie, zBiblioteki, pokazCwiczenie } from './okno.js';
@@ -21,6 +22,9 @@ const rodzajDla = (zakladka, id) => (zakladka === 'treningi' && id in D.dane.blo
 const lacze = (z, id) => `#ustawienia/${z}${id ? `/${encodeURIComponent(id)}` : ''}`;
 const WSTECZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
+/** Wymagane przez CC BY 4.0: autorzy modelu, licencja i informacja o zmianach. */
+const AUTORZY = `<p class="autorzy">Postać 3D: <a href="https://github.com/cadenburleson/fitnit-anatomy">Fitnit Anatomy by Caden Burleson</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model został uproszczony i wygładzony.</p>`;
+
 /* ---- lista ---- */
 function lista(zakladka, pytaj) {
   const wiersze = (r, xs) => xs.map((x) => `<li><a href="${lacze(zakladka, x.id)}"><span>${esc(x.nazwa)}</span>${D.zmieniony(r, x.id) ? `<em>${D.wlasny(r, x.id) ? 'dodane' : 'zmienione'}</em>` : ''}</a></li>`).join('');
@@ -37,7 +41,8 @@ function lista(zakladka, pytaj) {
   return `<header class="gorny"><a class="wstecz" href="#" aria-label="Wróć">${WSTECZ}</a>${plus ? `<button class="ikona" data-akcja="${plus[0]}" aria-label="${plus[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ''}</header>
     <h1>Ustawienia</h1>
     <nav class="zakladki" aria-label="Sekcje ustawień">${ZAKLADKI.map(([z, n]) => `<a href="${lacze(z)}"${z === zakladka ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-    <div class="formularz">${tresc}${D.saZmiany() && zakladka !== 'dzwiek' ? `<button class="lacze" data-akcja="wszystko">${pytaj ? 'Na pewno przywrócić wszystko?' : 'Przywróć wszystko'}</button>` : ''}</div>`;
+    <div class="formularz">${tresc}${D.saZmiany() && zakladka !== 'dzwiek' ? `<button class="lacze" data-akcja="wszystko">${pytaj ? 'Na pewno przywrócić wszystko?' : 'Przywróć wszystko'}</button>` : ''}</div>
+    ${AUTORZY}`;
 }
 
 /* ---- edycja ---- */

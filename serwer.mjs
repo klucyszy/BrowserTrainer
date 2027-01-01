@@ -10,7 +10,7 @@ const KATALOG = fileURLToPath(new URL('.', import.meta.url));
 // Stały port: historia w localStorage jest przypisana do adresu razem z portem.
 const PORT = Number(process.env.PORT) || 4545;
 const ADRES = `http://localhost:${PORT}`;
-const TYPY = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPY = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 // Domyślnie tylko ten komputer; --siec otwiera dostęp z telefonu w tej samej sieci Wi-Fi.
 const SIEC = process.argv.includes('--siec');
 
@@ -25,7 +25,7 @@ const serwer = http.createServer(async (req, res) => {
     const typ = TYPY[extname(plik)];
     if (!plik.startsWith(KATALOG) || !typ || plik.includes(`${sep}.`)) throw new Error('404');
     const tresc = await readFile(plik);
-    res.writeHead(200, { 'Content-Type': /^(font|image)/.test(typ) ? typ : `${typ}; charset=utf-8`, 'Cache-Control': 'no-cache' });
+    res.writeHead(200, { 'Content-Type': /^(font|image|application\/octet)/.test(typ) ? typ : `${typ}; charset=utf-8`, 'Cache-Control': 'no-cache' });
     res.end(tresc);
   } catch {
     res.writeHead(404).end('Nie ma takiego pliku');

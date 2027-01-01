@@ -10,7 +10,24 @@ Z projektu [Sore Today](https://github.com/AppendinoCom/SoreTodayAppPublic), Cop
 
 Aplikacja nie jest powiązana z Sore Today i nie używa jego nazwy ani logo jako własnych.
 
-Zdjęć i animacji ćwiczeń nie ma ani w Sore Today, ani tutaj: należą do [Gym visual](https://gymvisual.com). Sylwetki w `js/figura.js` są własne.
+Zdjęć i animacji ćwiczeń nie ma ani w Sore Today, ani tutaj: należą do [Gym visual](https://gymvisual.com). Sylwetki w `js/figura.js` i ruchy w `js/3d/ruchy.js` są własne.
+
+## Postać 3D
+
+`js/3d/cialo.bin` to przerobiony model z projektu [Fitnit Anatomy](https://github.com/cadenburleson/fitnit-anatomy):
+
+- Fitnit Anatomy by Caden Burleson (https://github.com/cadenburleson/fitnit-anatomy), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+- BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+Zmiany (2027-01-01): osobne mięśnie i kości połączone w jedną gładką siatkę, mniej trójkątów, mięśnie zapisane jako etykiety, obszary dołu pleców i zginaczy bioder wyznaczone z położenia. Robi to `narzedzia/cialo.py`. Model nie jest materiałem medycznym.
+
+Sposób liczenia rąk, nóg i skrętu kości w `js/3d/szkielet.js` jest wzorowany na kodzie tego samego projektu na licencji MIT ([tekst](fitnit-MIT.txt)).
+
+Autorzy są podani także w aplikacji, na dole Ustawień.
+
+## three.js
+
+`js/3d/three.module.min.js` i `js/3d/three.core.min.js`, wersja 0.185.1, licencja MIT ([tekst](three-MIT.txt)).
 
 ## exercises-dataset
 
