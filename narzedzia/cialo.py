@@ -65,6 +65,18 @@ Z=lo[2]+np.arange(dim[2])*h
 al=(X[:,None,None]-wr[0])*ax[0]+(Y[None,:,None]-wr[1])*ax[1]+(Z[None,None,:]-wr[2])*ax[2]
 c=g(al,-.01,.04)*(X[:,None,None]>.25)
 f=f*(1-c)+hand*c
+# szczelina pod pachą: bez niej siatka skleja rękę z bokiem i przy uniesieniu naciąga się jak płachta
+import re
+czy_reka=np.array([bool(re.search('(Left|Right)(Arm|ForeArm|Hand|Fingers|Thumb)',x)) for x in jn])
+rekaP=(W*czy_reka[Jt]).sum(1)>.5
+do=lambda p:nd.distance_transform_edt(~np.isin(np.arange(V.size),np.unique(np.ravel_multi_index(np.round((p-lo)/h).astype(int).T,V.shape))).reshape(V.shape))*h
+kl=rekaP[F].mean(1)[k]>.5
+dA=do(S[:len(k)][kl]); dT=do(S[:len(k)][~kl])
+PACHA=1.33
+otw=1-g(Y,PACHA-.03,PACHA)[None,:,None]
+rozn=nd.gaussian_filter(dA-dT,.014/h) # rozmyta, bo granica ręki w modelu jest poszarpana
+f=np.minimum(f,np.abs(rozn)-.014*otw+.05*(1-otw))
+strona_reki=rozn<0
 v,fc,_,_=marching_cubes(f,0); v=v*h+lo
 # największa składowa
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
@@ -76,12 +88,25 @@ e0=np.vstack([fc[:,[0,1]],fc[:,[1,2]],fc[:,[2,0]]]); A0=coo_matrix((np.ones(len(
 v=v.astype(float); sila=(g(v[:,1],.07,.14)*(1-g(np.abs(v[:,0]),.235,.25)*(v[:,1]<.9)))[:,None]
 for _ in range(30):
     for k_ in (.5,-.52): v=v+k_*sila*(A0@v/d0-v)
+# ściany szczeliny i sama pacha: mocniejsze, zwykłe wygładzenie
+u_=np.abs(nd.map_coordinates(rozn,((v-lo)/h).T,order=1)); pas=((1-g(u_,.02,.05))*g(v[:,1],1.1,1.16)*(1-g(v[:,1],1.37,1.41)))[:,None]
+krok_=(1-g(np.abs(v[:,0]),.04,.07))*g(v[:,1],.77,.8)*(1-g(v[:,1],.93,.97)) # wgłębienie między nogami i pośladkami
+pas=np.maximum(pas,krok_[:,None])
+for _ in range(60): v=v+.5*pas*(A0@v/d0-v)
 fc=fc[:,::-1].copy(); print('v',len(v),'f',len(fc))
 # wagi i etykiety z najbliższych wierzchołków oryginału
 tr=cKDTree(P); dd,ii=tr.query(v,k=24,workers=-1); w=1/(dd+.004)**2
+# ręka bierze wagi tylko od ręki, tułów pod pachą tylko od tułowia
+vr=strona_reki[tuple(np.clip(np.round((v-lo)/h).astype(int),0,np.array(V.shape)-1).T)]
+pod=v[:,1]<PACHA-.01
+for maska,zr in ((pod&vr,rekaP),(pod&~vr,~rekaP)):
+    gdzie=np.where(zr)[0]; dd[maska],i_=cKDTree(P[gdzie]).query(v[maska],k=24,workers=-1); ii[maska]=gdzie[i_]
+w=1/(dd+.004)**2
 M=np.zeros((len(v),len(jn)))
 for q in range(24):
     for e in range(4): np.add.at(M,(np.arange(len(v)),Jt[ii[:,q],e]),w[:,q]*W[ii[:,q],e])
+# najszerszy i piersiowy ciągną się do ramienia dopiero przy samej pasze
+M[:,czy_reka]*=np.where(vr,1,g(v[:,1],PACHA-.03,PACHA+.05))[:,None]
 M/=M.sum(1,keepdims=True)
 # wygładzenie wag po siatce
 e=np.vstack([fc[:,[0,1]],fc[:,[1,2]],fc[:,[2,0]]]); A=coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(v),)*2).tocsr(); A=((A+A.T)>0).astype(float); deg=np.asarray(A.sum(1)).ravel()
