@@ -1,0 +1,12 @@
+{
+  "name": "browser-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node serwer.mjs --otworz",
+    "telefon": "node serwer.mjs --siec",
+    "test": "node --test testy/*.test.mjs"
+  }
+}

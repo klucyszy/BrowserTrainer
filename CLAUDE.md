@@ -1,0 +1,31 @@
+# Trening (BrowserTrainer)
+
+Timer treningowy w stylu ekranu F45 do ćwiczeń w domu. Uruchamianie, format danych i mapa plików: @README.md
+
+## Czego chce użytkownik
+
+- Wybiera trening, klika Start i nic więcej nie ustawia. Wszystko leci automatycznie.
+- Układ mobilny jest układem głównym, także na komputerze: jedna kolumna, bez osobnej wersji desktopowej.
+- Na ekranie treningu najważniejsze są: czas, numer serii/obwodu, kiedy jest dłuższa przerwa i postęp (kreska = odcinek pracy, kropla = dłuższa przerwa). Lista kolejnych ćwiczeń jest mało ważna; następne widać tylko w przerwie.
+- Minimum tekstu na ekranie. Interfejs, głos i komentarze w kodzie po polsku.
+- Bez backendu i bazy: dane w plikach JSON, zmiany użytkownika i historia w localStorage.
+
+## Zasady techniczne
+
+- Czysty HTML/CSS/JS (moduły ES), bez zależności i bez kroku budowania.
+- Port 4545 i adres `localhost` są stałe: localStorage jest przypisany do adresu z portem, więc zmiana ukrywa historię.
+- Klucze localStorage: `bt.zmiany`, `bt.historia`, `bt.wybor`, `bt.dzwiek`. Nie zmieniaj ich formatu bez migracji.
+- Zmiany z ustawień nakładają się na oryginał w `js/dane.js`; pliki w `dane/` są oryginałem.
+- Nowy plik aplikacji dopisz do listy `PLIKI` w `sw.js`, inaczej nie zadziała offline.
+- Nowa sylwetka: klatki kluczowe w `ANIMACJE` w `js/figura.js`; łokcie i kolana liczy IK. Ćwiczenie z `animacja: null` pokazuje mapę mięśni.
+- Kettle 12 kg jest jeden, hantle są 2 × 5 kg. Ćwiczenia z kettlem planuj na jedną sztukę.
+
+## Licencje
+
+Opisy ćwiczeń i mapa ciała pochodzą z Sore Today (AGPL-3.0). Zdjęcia i animacje z exercises-dataset należą do Gym visual: nie dodawaj ich do repo. Szczegóły: licencje/ZRODLA.md
+
+## Sprawdzanie
+
+`npm test`, potem obejrzyj zmianę w podglądzie przy szerokości 390 px.
+
+Niesprawdzone na prawdziwym sprzęcie: polski lektor, iPhone/Android, `start.command` po zmianie dla nvm.

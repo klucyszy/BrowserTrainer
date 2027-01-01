@@ -1,0 +1,588 @@
+[
+  {
+    "id": "goblet-squat",
+    "nazwa": "Goblet squat",
+    "wymowa": "goblet skłot",
+    "animacja": "przysiad",
+    "wskazowka": "Łokcie między kolana, pięty na podłodze",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Trzymaj kettlebell oburącz za uchwyt przed klatką.",
+      "Uginaj biodra i kolana i zejdź, aż uda będą co najmniej równolegle do podłogi.",
+      "Trzymaj łokcie po wewnętrznej stronie kolan.",
+      "Odepchnij podłogę i wstań."
+    ],
+    "zrodlo": "0534"
+  },
+  {
+    "id": "wioslowanie",
+    "nazwa": "Wiosłowanie",
+    "animacja": "wioslowanie",
+    "wskazowka": "Łokieć do biodra, plecy proste",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": true,
+    "miesnie": [ "Mid Back" ],
+    "pomocnicze": [ "Biceps", "Forearms" ],
+    "kroki": [
+      "Stań w wykroku, pochyl się i oprzyj jedną dłoń na przednim kolanie.",
+      "Pozwól kettlebellowi zwisać w drugiej dłoni.",
+      "Przyciągnij ciężar do boku, łokieć do tyłu, nie obracając tułowia.",
+      "Powoli opuść ciężar, aż wyprostujesz rękę.",
+      "Dokończ serię, potem zmień rękę."
+    ],
+    "zrodlo": "0541"
+  },
+  {
+    "id": "martwy-ciag",
+    "nazwa": "Martwy ciąg",
+    "animacja": "martwy-ciag",
+    "wskazowka": "Biodra w tył, plecy proste",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Lower Back" ],
+    "kroki": [
+      "Postaw kettlebell między stopami, stopy na szerokość bioder.",
+      "Cofnij biodra, lekko ugnij kolana i chwyć uchwyt oburącz.",
+      "Trzymaj proste plecy.",
+      "Odepchnij podłogę i wstań do pełnego wyprostu."
+    ],
+    "zrodlo": "0300"
+  },
+  {
+    "id": "wyciskanie-hantli",
+    "nazwa": "Wyciskanie hantli",
+    "animacja": "wyciskanie",
+    "wskazowka": "Napnij brzuch, nie wyginaj pleców",
+    "ciezar": "hantle-5",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Shoulders" ],
+    "pomocnicze": [ "Triceps", "Mid Back" ],
+    "kroki": [
+      "Stań ze stopami na szerokość bioder, brzuch i pośladki napięte.",
+      "Trzymaj po hantlu w każdej dłoni przy barkach, dłonie skierowane do przodu.",
+      "Wyciśnij ciężar nad głowę, aż wyprostujesz ręce, nie wyginając pleców.",
+      "Powoli opuść ciężar do barków."
+    ],
+    "zrodlo": "0426"
+  },
+  {
+    "id": "wykroki",
+    "nazwa": "Wykroki w tył",
+    "animacja": "wykrok",
+    "wskazowka": "Raz jedna, raz druga noga, tułów prosto",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Stań prosto, dłonie przy klatce.",
+      "Zrób długi krok do tyłu.",
+      "Uginaj oba kolana, aż tylne będzie tuż nad podłogą.",
+      "Naciskaj przednią stopą i dostaw tylną nogę.",
+      "Zmieniaj nogę co powtórzenie."
+    ],
+    "zrodlo": "0381"
+  },
+  {
+    "id": "pompki",
+    "nazwa": "Pompki",
+    "animacja": "pompka",
+    "wskazowka": "Ciało w jednej linii, łokcie blisko",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Chest" ],
+    "pomocnicze": [ "Triceps", "Shoulders", "Abs" ],
+    "kroki": [
+      "Przyjmij pozycję do pompki, dłonie trochę szerzej niż barki, ciało w jednej linii.",
+      "Napnij brzuch i pośladki.",
+      "Opuść klatkę, aż będzie tuż nad podłogą.",
+      "Wypchnij się w górę, aż wyprostujesz ręce."
+    ],
+    "zrodlo": "0662"
+  },
+  {
+    "id": "skakanka",
+    "nazwa": "Skakanka",
+    "animacja": "skakanka",
+    "wskazowka": "Niskie skoki, kręć nadgarstkami",
+    "ciezar": null,
+    "sprzet": [ "skakanka" ],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Calves", "Quads", "Hamstrings", "Glutes" ],
+    "kroki": [
+      "Trzymaj uchwyty na wysokości bioder, łokcie blisko ciała.",
+      "Obracaj skakankę nadgarstkami.",
+      "Skacz tylko tak wysoko, by skakanka przeszła, i ląduj miękko na przedniej części stóp.",
+      "Utrzymuj równy rytm."
+    ],
+    "zrodlo": "2612"
+  },
+  {
+    "id": "swing",
+    "nazwa": "Swing",
+    "animacja": "swing",
+    "wskazowka": "Siła z bioder, ręce tylko prowadzą",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Abs" ],
+    "kroki": [
+      "Stań ze stopami trochę szerzej niż biodra i trzymaj kettlebell oburącz.",
+      "Zamachnij ciężarem do tyłu między nogami, plecy proste.",
+      "Wypchnij biodra do przodu i pozwól ciężarowi unieść się na wysokość klatki.",
+      "Ręce tylko prowadzą ciężar; siła pochodzi z bioder.",
+      "Pozwól ciężarowi wrócić zamachem do tyłu i przejdź do kolejnego powtórzenia."
+    ],
+    "zrodlo": "0549"
+  },
+  {
+    "id": "wejscia",
+    "nazwa": "Wejścia na krzesło",
+    "animacja": "wejscie",
+    "wskazowka": "Cała stopa na krześle, zmieniaj nogi",
+    "ciezar": null,
+    "sprzet": [ "krzeslo" ],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Ustaw krzesło na równej podłodze, oparciem przy ścianie.",
+      "Postaw jedną stopę płasko na siedzisku.",
+      "Naciskaj tą stopą i wejdź na krzesło.",
+      "Zejdź powoli, zaczynając od drugiej stopy.",
+      "Zmieniaj nogę co powtórzenie."
+    ],
+    "zrodlo": "0431"
+  },
+  {
+    "id": "mountain-climbers",
+    "nazwa": "Mountain climbers",
+    "wymowa": "mauntin klajmbers",
+    "animacja": "wspinaczka",
+    "wskazowka": "Biodra nisko, barki nad dłońmi",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Abs", "Shoulders", "Triceps" ],
+    "kroki": [
+      "Przyjmij pozycję do pompki, ciało w jednej linii.",
+      "Przyciągnij jedno kolano w stronę klatki.",
+      "Szybko zmieniaj nogi, jak w biegu.",
+      "Trzymaj biodra nisko."
+    ],
+    "zrodlo": "0630"
+  },
+  {
+    "id": "pajacyki",
+    "nazwa": "Pajacyki",
+    "animacja": "pajacyk",
+    "wskazowka": "Ląduj miękko na śródstopiu",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Calves", "Shoulders", "Quads" ],
+    "kroki": [
+      "Stań prosto, ręce wzdłuż ciała.",
+      "Podskokiem rozstaw stopy szerzej niż biodra i unieś ręce bokiem nad głowę.",
+      "Podskokiem wróć do pozycji wyjściowej.",
+      "Ląduj miękko i trzymaj równy rytm."
+    ]
+  },
+  {
+    "id": "przysiad-wyciskanie",
+    "nazwa": "Przysiad z wyciskaniem hantli",
+    "animacja": "thruster",
+    "wskazowka": "Wstań mocno, hantle idą z rozpędu",
+    "ciezar": "hantle-5",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Shoulders" ],
+    "pomocnicze": [ "Quads", "Glutes", "Abs" ],
+    "kroki": [
+      "Stań ze stopami na szerokość bioder, po hantlu w każdej dłoni przy barkach.",
+      "Zejdź do przysiadu, łokcie wysoko.",
+      "Wybij się w górę i jednym ruchem wyciśnij hantle nad głowę.",
+      "Opuść ciężar do barków i przejdź do kolejnego przysiadu."
+    ],
+    "zrodlo": "0550"
+  },
+  {
+    "id": "bieg-bokserski",
+    "nazwa": "Bieg bokserski w miejscu",
+    "animacja": "boks",
+    "wskazowka": "Szybkie stopy, ciosy na wysokość brody",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Shoulders", "Calves", "Abs" ],
+    "kroki": [
+      "Stań lekko w wykroku, dłonie przy brodzie.",
+      "Szybko przebieraj stopami w miejscu.",
+      "Dokładaj naprzemienne ciosy proste na wysokość brody.",
+      "Po każdym ciosie wracaj dłonią do gardy."
+    ]
+  },
+  {
+    "id": "burpees",
+    "nazwa": "Burpees bez wyskoku",
+    "wymowa": "berpis bez wyskoku",
+    "animacja": "burpee",
+    "wskazowka": "Dłonie pod barki, równe tempo",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Quads", "Hamstrings", "Calves", "Shoulders", "Chest" ],
+    "kroki": [
+      "Stań ze stopami pod biodrami.",
+      "Zejdź do przysiadu i postaw dłonie na podłodze.",
+      "Krokami albo skokiem cofnij stopy do pozycji pompki.",
+      "Przyciągnij stopy z powrotem pod siebie.",
+      "Wstań do pełnego wyprostu, bez wyskoku."
+    ],
+    "zrodlo": "1160"
+  },
+  {
+    "id": "dead-bug",
+    "nazwa": "Dead bug",
+    "wymowa": "ded bag",
+    "animacja": "dead-bug",
+    "wskazowka": "Lędźwie wciśnięte w podłogę",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Abs" ],
+    "pomocnicze": [ "Hip Flexors", "Lower Back" ],
+    "kroki": [
+      "Połóż się na plecach, ręce skierowane w sufit, biodra i kolana ugięte do 90 stopni.",
+      "Dociśnij dolne plecy do podłogi.",
+      "Opuść jedną rękę za głowę i przeciwną nogę, aż obie będą tuż nad podłogą.",
+      "Wróć i zrób to samo drugą ręką i nogą."
+    ],
+    "zrodlo": "0276"
+  },
+  {
+    "id": "plank-bokiem",
+    "nazwa": "Plank bokiem",
+    "animacja": "plank-bok",
+    "wskazowka": "Łokieć pod barkiem, biodra wysoko",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": true,
+    "miesnie": [ "Abs" ],
+    "pomocnicze": [ "Obliques", "Glutes" ],
+    "kroki": [
+      "Połóż się na boku, łokieć pod barkiem, stopy jedna na drugiej.",
+      "Unieś biodra, aż ciało będzie w jednej linii.",
+      "Utrzymaj górną pozycję i oddychaj.",
+      "Na sygnał zmień stronę."
+    ],
+    "zrodlo": "0705"
+  },
+  {
+    "id": "bird-dog",
+    "nazwa": "Bird dog",
+    "wymowa": "berd dog",
+    "animacja": "bird-dog",
+    "wskazowka": "Biodra równo, sięgaj daleko",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Lower Back" ],
+    "pomocnicze": [ "Glutes", "Abs", "Shoulders" ],
+    "kroki": [
+      "Uklęknij podparty: dłonie pod barkami, kolana pod biodrami.",
+      "Napnij brzuch i trzymaj plecy płasko.",
+      "Wyprostuj jedną rękę w przód i przeciwną nogę w tył.",
+      "Zatrzymaj na chwilę, wróć i zmień strony."
+    ]
+  },
+  {
+    "id": "most-biodrowy",
+    "nazwa": "Most biodrowy",
+    "animacja": "most",
+    "wskazowka": "Ściśnij pośladki i zatrzymaj na górze",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Abs" ],
+    "kroki": [
+      "Połóż się na plecach, ugnij kolana, stopy płasko.",
+      "Naciskaj piętami i unieś biodra, aż uda i tułów będą w jednej linii.",
+      "Na chwilę napnij pośladki.",
+      "Powoli opuść biodra."
+    ],
+    "zrodlo": "3013"
+  },
+  {
+    "id": "wykroki-kettle",
+    "nazwa": "Wykroki z kettlem",
+    "animacja": "wykrok",
+    "wskazowka": "Kettle przy klatce, tułów prosto",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Stań prosto, trzymaj kettlebell oburącz przy klatce.",
+      "Zrób długi krok do tyłu.",
+      "Uginaj oba kolana, aż tylne będzie tuż nad podłogą.",
+      "Naciskaj przednią stopą i dostaw tylną nogę.",
+      "Zmieniaj nogę co powtórzenie."
+    ],
+    "zrodlo": "0381"
+  },
+  {
+    "id": "spacer-farmera",
+    "nazwa": "Spacer farmera",
+    "animacja": "farmer",
+    "wskazowka": "Nie przechylaj się w stronę ciężaru",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": true,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Calves", "Forearms", "Abs" ],
+    "kroki": [
+      "Stań prosto z kettlem w jednej dłoni.",
+      "Idź krótkimi, równymi krokami.",
+      "Trzymaj barki równo, a tułów pionowo.",
+      "Na sygnał przełóż kettlebell do drugiej ręki."
+    ],
+    "zrodlo": "2133"
+  },
+  {
+    "id": "thruster-kettle",
+    "nazwa": "Thruster z kettlem",
+    "wymowa": "traster z kettlem",
+    "animacja": "thruster",
+    "wskazowka": "Z przysiadu płynnie nad głowę",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Shoulders" ],
+    "pomocnicze": [ "Quads", "Glutes", "Abs" ],
+    "kroki": [
+      "Stań ze stopami na szerokość bioder, trzymaj kettlebell oburącz przy klatce.",
+      "Zejdź do przysiadu, łokcie wysoko.",
+      "Wybij się w górę i jednym ruchem wyciśnij kettlebell nad głowę.",
+      "Opuść ciężar do klatki i przejdź do kolejnego przysiadu."
+    ],
+    "zrodlo": "0550"
+  },
+  {
+    "id": "marsz",
+    "nazwa": "Marsz w miejscu",
+    "animacja": "marsz",
+    "wskazowka": "Kolana do wysokości bioder",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Cardio" ],
+    "pomocnicze": [ "Hip Flexors", "Calves" ],
+    "kroki": [
+      "Stań prosto.",
+      "Unoś kolana na zmianę do wysokości bioder.",
+      "Pracuj przeciwną ręką."
+    ]
+  },
+  {
+    "id": "krazenia-ramion",
+    "nazwa": "Krążenia ramion",
+    "animacja": "krazenia",
+    "wskazowka": "Duże, wolne koła",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Shoulders" ],
+    "pomocnicze": [ "Traps" ],
+    "kroki": [
+      "Stań prosto, ręce wzdłuż ciała.",
+      "Zataczaj rękami duże koła.",
+      "W połowie zmień kierunek."
+    ]
+  },
+  {
+    "id": "zawias",
+    "nazwa": "Zawias biodrowy",
+    "animacja": "martwy-ciag",
+    "wskazowka": "Biodra w tył, kolana lekko ugięte",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Hamstrings" ],
+    "pomocnicze": [ "Glutes", "Lower Back" ],
+    "kroki": [
+      "Stań na szerokość bioder, kolana lekko ugięte.",
+      "Cofnij biodra i pochyl prosty tułów.",
+      "Gdy poczujesz tył ud, wypchnij biodra i wstań."
+    ]
+  },
+  {
+    "id": "przysiad",
+    "nazwa": "Przysiad",
+    "animacja": "przysiad",
+    "wskazowka": "Schodź powoli, pięty na podłodze",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Abs" ],
+    "kroki": [
+      "Ustaw stopy na szerokość barków.",
+      "Zejdź powoli do przysiadu, kolana w linii stóp.",
+      "Odepchnij podłogę i wstań."
+    ],
+    "zrodlo": "1685"
+  },
+  {
+    "id": "kocie-grzbiety",
+    "nazwa": "Kocie grzbiety",
+    "animacja": "koci-grzbiet",
+    "wskazowka": "Wydech w górę, wdech w dół",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Lower Back" ],
+    "pomocnicze": [ "Abs", "Mid Back" ],
+    "kroki": [
+      "Uklęknij podparty, dłonie pod barkami.",
+      "Z wydechem zaokrąglij plecy i schowaj głowę.",
+      "Z wdechem opuść brzuch i unieś wzrok."
+    ]
+  },
+  {
+    "id": "wykrok-rotacja",
+    "nazwa": "Wykrok z rotacją",
+    "animacja": "rotacja",
+    "wskazowka": "Ręka do sufitu, wzrok za dłonią",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": true,
+    "miesnie": [ "Hamstrings" ],
+    "pomocnicze": [ "Glutes", "Quads", "Calves" ],
+    "kroki": [
+      "Zrób długi krok do przodu i postaw obie dłonie na podłodze obok przedniej stopy.",
+      "Trzymaj tylną nogę prostą i pozwól biodrom opaść.",
+      "Obróć klatkę w stronę przedniej nogi i wyciągnij tę rękę w sufit.",
+      "Postaw dłoń i zmień stronę."
+    ],
+    "zrodlo": "1604"
+  },
+  {
+    "id": "klatka",
+    "nazwa": "Otwieranie klatki",
+    "animacja": "klatka",
+    "wskazowka": "Splecione dłonie w dół i w tył",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Chest" ],
+    "pomocnicze": [ "Shoulders" ],
+    "kroki": [
+      "Stań prosto i spleć dłonie za plecami.",
+      "Ściągnij łopatki i wyprostuj łokcie.",
+      "Odsuwaj dłonie od ciała i oddychaj."
+    ]
+  },
+  {
+    "id": "czworoglowe",
+    "nazwa": "Rozciąganie uda stojąc",
+    "animacja": "udo",
+    "wskazowka": "Kolana razem, biodro do przodu",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": true,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Hip Flexors" ],
+    "kroki": [
+      "Stań przy ścianie i oprzyj się jedną ręką.",
+      "Chwyć stopę i przyciągnij piętę do pośladka.",
+      "Trzymaj kolana razem i wypchnij biodro w przód.",
+      "Na sygnał zmień nogę."
+    ]
+  },
+  {
+    "id": "sklon",
+    "nazwa": "Skłon w przód",
+    "animacja": "sklon",
+    "wskazowka": "Luźna głowa, kolana lekko ugięte",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Calves" ],
+    "kroki": [
+      "Stań prosto, stopy pod biodrami.",
+      "Pochyl się w biodrach i sięgnij do palców stóp.",
+      "W razie potrzeby lekko ugnij kolana.",
+      "Zostań na dole i rozluźnij głowę."
+    ],
+    "zrodlo": "3212"
+  },
+  {
+    "id": "gleboki-przysiad",
+    "nazwa": "Głęboki przysiad",
+    "animacja": "siad",
+    "wskazowka": "Łokciami rozpychaj kolana",
+    "ciezar": null,
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Adductors" ],
+    "pomocnicze": [ "Glutes", "Calves" ],
+    "kroki": [
+      "Stań trochę szerzej niż barki, palce lekko na zewnątrz.",
+      "Zejdź najniżej, jak możesz, z piętami na podłodze.",
+      "Łokciami delikatnie rozpychaj kolana."
+    ]
+  },
+  {
+    "id": "zginacze",
+    "nazwa": "Zginacze bioder w klęku",
+    "animacja": "zginacze",
+    "wskazowka": "Podwiń miednicę i wypchnij biodro w przód",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": true,
+    "miesnie": [ "Hip Flexors" ],
+    "pomocnicze": [ "Quads" ],
+    "kroki": [
+      "Uklęknij na jednym kolanie, druga stopa z przodu.",
+      "Podwiń miednicę i napnij pośladek.",
+      "Przesuń biodro lekko w przód i zostań.",
+      "Na sygnał zmień stronę."
+    ]
+  },
+  {
+    "id": "pozycja-dziecka",
+    "nazwa": "Pozycja dziecka",
+    "animacja": "dziecko",
+    "wskazowka": "Oddychaj spokojnie w plecy",
+    "ciezar": null,
+    "sprzet": [ "mata" ],
+    "jednostronne": false,
+    "miesnie": [ "Lats" ],
+    "pomocnicze": [ "Lower Back", "Glutes" ],
+    "kroki": [
+      "Uklęknij i usiądź na piętach.",
+      "Połóż tułów na udach, ręce daleko w przód.",
+      "Oddychaj spokojnie w plecy."
+    ]
+  }
+]
