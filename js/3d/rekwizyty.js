@@ -86,6 +86,7 @@ export function zrobRekwizyty() {
       H[0].visible = ma === 'hantle' && ruch.chwyt !== 'prawa'; H[1].visible = ma === 'hantle' && ruch.chwyt !== 'jeden';
       for (const g of G) g.m.visible = ruch.typ === 'guma' && (ruch.chwytany || !!ruch.guma);
       krz.visible = !!ruch.krzeslo;
+      krz.rotation.y = ruch.krzeslo === true ? 0 : Math.PI; krz.position.z = ruch.krzeslo === 'oparcie' ? 1.16 : 0;
       for (const r of Object.values(rzeczy)) r.visible = false;
       if (ruch.przedmiot) { const r = (rzeczy[ruch.przedmiot] ??= PRZEDMIOTY[ruch.przedmiot]()); r.visible = true; korzen.add(r); }
     },

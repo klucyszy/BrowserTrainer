@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { budujPlan, czasPlanu, czyRuch } from '../js/plan.js';
+import { budujPlan, czasPlanu, czyRuch, ilePoziomow, poTreningu } from '../js/plan.js';
 import { NAZWY_ANIMACJI, rysuj } from '../js/figura.js';
 import { poPolsku } from '../js/miesnie.js';
 import { pasek } from '../js/ekran.js';
@@ -92,6 +92,29 @@ test('Wyścig ma trzy tempa', () => {
 
 test('odpoczynek zawsze pokazuje to, co jest po nim', () => {
   for (const x of t.treningi) plan(x.id).forEach((o, i, p) => { if (!czyRuch(o)) assert.equal(o.cwiczenie, p[i + 1].cwiczenie); });
+});
+
+test('progres: ciężar rośnie z poziomem, a poziom po trzech ukończonych treningach', () => {
+  const gran = dane.treningi.gran, kg = (s) => (s?.kg ? s.kg * s.sztuk : 0);
+  assert.equal(ilePoziomow(gran), 5);
+  assert.equal(ilePoziomow(dane.treningi.fundament), 0);
+  const suma = [0, 1, 2, 3, 4, 9].map((p) => budujPlan(gran, 0, dane, p).filter((o) => o.faza === 'praca').map((o) => kg(o.ciezar)));
+  for (let p = 1; p < 5; p++) {
+    assert.ok(suma[p].every((x, i) => x >= suma[p - 1][i]), `poziom ${p + 1} nie jest lżejszy`);
+    assert.ok(suma[p].some((x, i) => x > suma[p - 1][i]), `poziom ${p + 1} jest cięższy`);
+  }
+  assert.deepEqual(suma[5], suma[4]);
+  let s;
+  const droga = Array.from({ length: 16 }, () => (s = poTreningu(s, 5)).nr);
+  assert.deepEqual(droga, [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4]);
+  assert.ok(czasPlanu(budujPlan(gran, 0, dane)) <= 45 * 60);
+});
+
+test('rozgrzewka przed trailem nie ma skoków, a w innych treningach się nie zmienia', () => {
+  const r = (id) => plan(id).filter((o) => o.faza === 'rozgrzewka').map((o) => o.cwiczenie.id);
+  assert.ok(!r('gran').some((x) => ['pajacyki', 'bieg-bokserski'].includes(x)));
+  assert.equal(r('gran').length, r('fundament').length);
+  assert.ok(r('fundament').includes('pajacyki'));
 });
 
 test('sylwetki rysują się bez błędów liczbowych', () => {

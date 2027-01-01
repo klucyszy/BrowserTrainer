@@ -112,6 +112,8 @@ h1 { font-size: 2.45rem; text-wrap: balance; overflow-wrap: break-word; }
 .tempo input, .opcje input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .tempo label:has(:checked) { background: #fff; }
 .tempo label:has(:focus-visible), .opcje label:has(:focus-visible) { outline: 3px solid #1F7FBF; outline-offset: 2px; }
+.poziomy label:has(:checked) { flex: 2.2; }
+.awans { display: grid; justify-items: center; margin-top: 20px; font-size: 1.1rem; }
 .start, .koniec .przycisk { width: 100%; min-height: 72px; font-size: 1.35rem; }
 .koniec { padding-top: calc(var(--gora) + 56px); padding-bottom: calc(var(--dol) + 24px); }
 .koniec h1 { font-size: 3.5rem; letter-spacing: -.035em; }

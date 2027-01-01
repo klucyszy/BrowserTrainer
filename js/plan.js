@@ -1,21 +1,36 @@
 // Zamienia definicję treningu na płaską listę odcinków czasu. Bez DOM, więc da się to testować.
 
-/** Ciężar stacji: nadpisanie w treningu ma pierwszeństwo przed domyślnym z ćwiczenia. */
-export function ciezarStacji(stacja, cwiczenie) {
-  return stacja.ciezar !== undefined ? stacja.ciezar : cwiczenie.ciezar;
+/** Ciężar stacji: stały z treningu, potem z listy `progres` dla poziomu (od 0), na końcu domyślny z ćwiczenia. */
+export function ciezarStacji(stacja, cwiczenie, poziom = 0) {
+  if (stacja.ciezar !== undefined) return stacja.ciezar;
+  return stacja.progres ? stacja.progres[Math.min(poziom, stacja.progres.length - 1)] : cwiczenie.ciezar;
 }
 
-export function budujPlan(trening, wariant, dane) {
+/** Ile poziomów ciężaru ma trening; 0 = trening bez progresu. */
+export const ilePoziomow = (trening) => Math.max(0, ...trening.stacje.map((s) => (s.ciezar === undefined && s.progres?.length) || 0));
+
+const NA_POZIOM = 3; // tyle ukończonych treningów na jednym poziomie
+/** Stan progresu { nr: poziom od 0, razy: ukończone na nim treningi } po kolejnym ukończonym treningu. */
+export function poTreningu({ nr = 0, razy = 0 } = {}, poziomow) {
+  const ostatni = nr >= poziomow - 1;
+  return !ostatni && razy + 1 >= NA_POZIOM ? { nr: nr + 1, razy: 0 } : { nr, razy: razy + 1 };
+}
+
+/** Stacje rozgrzewki lub rozciągania; trening może w nich podmienić ćwiczenia polem `zamiast`. */
+const stacjeBloku = (id, trening, dane) => (trening[id] ? dane.bloki[id].stacje : [])
+  .map((s) => ({ ...s, cwiczenie: trening.zamiast?.[s.cwiczenie] ?? s.cwiczenie }));
+
+export function budujPlan(trening, wariant, dane, poziom = 0) {
   const tempo = trening.tempo[wariant] ?? trening.tempo[0];
   const plan = [];
 
   const stacje = trening.stacje.map((s) => {
     const cwiczenie = dane.cwiczenia[s.cwiczenie];
-    return { cwiczenie, ciezar: dane.sprzet[ciezarStacji(s, cwiczenie)] ?? null };
+    return { cwiczenie, ciezar: dane.sprzet[ciezarStacji(s, cwiczenie, poziom)] ?? null };
   });
 
   const blok = (id) =>
-    (trening[id] ? dane.bloki[id].stacje : []).map((s) => ({
+    stacjeBloku(id, trening, dane).map((s) => ({
       faza: id, czas: s.czas, cwiczenie: dane.cwiczenia[s.cwiczenie], ciezar: null,
     }));
 
@@ -65,16 +80,16 @@ export const czasPlanu = (plan) => plan.reduce((s, o) => s + o.czas, 0);
 export const czyRuch = (o) => ['praca', 'rozgrzewka', 'rozciaganie'].includes(o.faza);
 
 /** Sprzęt potrzebny na sam trening, w kolejności użycia. */
-export function sprzetTreningu(trening, dane) {
+export function sprzetTreningu(trening, dane, poziom = 0) {
   const ids = new Set();
   const dodaj = (s, zCiezarem) => {
     const c = dane.cwiczenia[s.cwiczenie];
-    if (zCiezarem) { const k = ciezarStacji(s, c); if (k) ids.add(k); }
+    if (zCiezarem) { const k = ciezarStacji(s, c, poziom); if (k) ids.add(k); }
     c.sprzet.forEach((x) => ids.add(x));
   };
   trening.stacje.forEach((s) => dodaj(s, true));
   for (const b of ['rozgrzewka', 'rozciaganie']) {
-    if (trening[b]) dane.bloki[b].stacje.forEach((s) => dodaj(s, false));
+    stacjeBloku(b, trening, dane).forEach((s) => dodaj(s, false));
   }
   return [...ids].map((id) => dane.sprzet[id]).filter(Boolean);
 }

@@ -21,6 +21,7 @@ Timer treningowy w stylu ekranu F45 do ćwiczeń w domu. Uruchamianie, format da
 - Nowy plik aplikacji dopisz do listy `PLIKI` w `sw.js`, inaczej nie zadziała offline.
 - Ćwiczenia pokazuje gładka postać 3D; Kamil dwa razy prosił o mniej szczegółów na ciele, a dynamiczne ruchy mają być wolne (`wolniej` w `js/3d/ruchy.js`). Sylwetka 2D z `js/figura.js` zostaje na czas wczytywania i gdy 3D nie działa.
 - Nowy ruch dodaj w dwóch miejscach pod tą samą nazwą: `RUCHY` w `js/3d/ruchy.js` (format opisany na górze pliku) i `ANIMACJE` w `js/figura.js`; łokcie i kolana liczy IK. Test sprawdza, czy stopy i dłonie trafiają w cel. Pole `guma` mówi, którędy biegnie guma.
+- Ridge (`gran`) przygotowuje pod długi górski trail. Kamil miał ostatnio kłopoty z łydkami i Achillesami: trzymaj w nim ciężkie, wolne wspięcia i nie dodawaj skoków (także w rozgrzewce, pole `zamiast`). Stan progresu to `poziom` w `bt.wybor`.
 - Kamerę ruchu (`kam`) ustaw tak, żeby było widać główny mięsień. Ćwiczenie z `animacja: null` pokazuje mapę mięśni.
 - Kettle 12 kg jest jeden, hantle są 2 × 5 kg. Ćwiczenia z kettlem planuj na jedną sztukę. Gumy oporowe są, ale Kamil nie zna jeszcze ich oporu, więc `guma` nie ma `kg`; to długie gumy, planuj ćwiczenia bez mocowania do drzwi. Jest roller, piłka do rolowania i jeden klocek do jogi. Skakanki nie ma: ćwiczenie o id `skakanka` to dziś „Skoki w miejscu” (id zostało, bo mogą go używać zapisane zmiany).
 

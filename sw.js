@@ -1,5 +1,5 @@
 // Najpierw sieć, kopia dopiero bez niej: po zmianie plików od razu widać nową wersję, a na siłowni bez zasięgu dalej działa.
-const KOPIA = 'trening-3';
+const KOPIA = 'trening-4';
 const PLIKI = ['./', 'css/style.css', 'manifest.webmanifest', 'ikony/192.png',
   ...['app', 'dane', 'dzwiek', 'ekran', 'figura', 'figura3d', 'historia', 'miesnie', 'okno', 'plan', 'sprzet', 'ustawienia'].map((x) => `js/${x}.js`),
   ...['postac', 'rekwizyty', 'ruchy', 'scena', 'szkielet', 'three.core.min', 'three.module.min'].map((x) => `js/3d/${x}.js`), 'js/3d/cialo.bin',

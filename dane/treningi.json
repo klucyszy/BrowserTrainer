@@ -94,6 +94,29 @@
       ]
     },
     {
+      "id": "gran",
+      "nazwa": "Ridge",
+      "rodzaj": "pod górski trail",
+      "uklad": "serie",
+      "ile": 3,
+      "tempo": [
+        { "praca": 60, "przerwa": 30 }
+      ],
+      "miedzy": 60,
+      "rozgrzewka": true,
+      "rozciaganie": true,
+      "zamiast": { "pajacyki": "b-1373", "bieg-bokserski": "wykroki" },
+      "stacje": [
+        { "cwiczenie": "wejscia-ciezar", "progres": ["hantle-5", "kettle-12", "kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wspiecia-jednonoz", "progres": [null, "kettle-12", "kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "b-0410", "progres": [null, "hantle-5", "kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "wspiecia-ugiete", "progres": ["kettle-12", "kettle-12", "kettle-20", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "b-1757", "progres": ["hantle-5", "hantle-5", "kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "b-0628" },
+        { "cwiczenie": "plank-bokiem" }
+      ]
+    },
+    {
       "id": "proca",
       "nazwa": "Tension",
       "rodzaj": "siła z gumą, całe ciało",

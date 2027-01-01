@@ -40,7 +40,7 @@ export function zrobScene(cialo) {
       k('Head', 0.1, 0.09); k('Spine2', 0.16); k('Hips', 0.16);
       for (const S of ['Left', 'Right']) { k(S + 'Arm', 0.08); k(S + 'ForeArm', 0.06); k(S + 'Hand', ru.chwytany && ru.typ ? 0.14 : 0.07, 0.12); k(S + 'Leg', 0.07); k(S + 'Foot', 0.07); k(S + 'ToeBase', 0.07); }
     }
-    if (ru.krzeslo) for (const x of [-0.22, 0.22]) { dodaj(x, 0, 0.74, 0.02); dodaj(x, 0.9, 0.74, 0.02); }
+    if (ru.krzeslo) for (const x of [-0.22, 0.22]) for (const z of { tyl: [-0.74], oparcie: [0.42, 0.84] }[ru.krzeslo] ?? [0.74]) { dodaj(x, 0, z, 0.02); dodaj(x, 0.9, z, 0.02); }
     let cx = 0, cy = 0, D = 6;
     for (let n = 0; n < 12; n++) { // wspólny środek i odległość, z perspektywą
       const gr = (j, c) => { let a = 1e9, b = -1e9; for (const p of pkt) { const s = D / (D - p[2]); a = Math.min(a, (p[j] - p[3] - c) * s); b = Math.max(b, (p[j] + p[3] - c) * s); } return [a, b]; };

@@ -76,7 +76,7 @@ export function przywrocWszystko() {
 /** Nazwy ćwiczeń, w których sprzęt jest używany: jako ciężar domyślny, ciężar stacji albo przybór. */
 export function cwiczeniaZeSprzetem(id) {
   const ids = new Set(Object.values(dane.cwiczenia).filter((c) => c.ciezar === id || c.sprzet.includes(id)).map((c) => c.id));
-  for (const t of Object.values(dane.treningi)) for (const s of t.stacje) if (s.ciezar === id) ids.add(s.cwiczenie);
+  for (const t of Object.values(dane.treningi)) for (const s of t.stacje) if (s.ciezar === id || s.progres?.includes(id)) ids.add(s.cwiczenie);
   return [...ids].map((x) => dane.cwiczenia[x].nazwa);
 }
 /** Usuwa sprzęt, a ćwiczeniom i stacjom z tym ciężarem daje zamiennik (id albo null). Zwraca { zapisane, cofnij }. */
@@ -86,8 +86,12 @@ export function usunSprzet(id, zamiennik = null) {
     if (c.ciezar === id) zmiany.cwiczenia[c.id] = { ...zmiany.cwiczenia[c.id], ciezar: zamiennik };
   }
   for (const t of Object.values(dane.treningi)) {
-    if (!t.stacje.some((s) => s.ciezar === id)) continue;
-    zmiany.treningi[t.id] = { ...zmiany.treningi[t.id], stacje: structuredClone(t.stacje).map((s) => (s.ciezar === id ? { ...s, ciezar: zamiennik } : s)) };
+    if (!t.stacje.some((s) => s.ciezar === id || s.progres?.includes(id))) continue;
+    zmiany.treningi[t.id] = { ...zmiany.treningi[t.id], stacje: structuredClone(t.stacje).map((s) => ({
+      ...s,
+      ...(s.ciezar === id && { ciezar: zamiennik }),
+      ...(s.progres && { progres: s.progres.map((x) => (x === id ? zamiennik : x)) }),
+    })) };
   }
   if (wlasny('sprzet', id)) delete zmiany.sprzet[id]; else zmiany.sprzet[id] = null;
   zloz();

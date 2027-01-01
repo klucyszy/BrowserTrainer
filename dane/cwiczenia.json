@@ -1046,5 +1046,97 @@
       "Opuść głowę na matę; jeśli nie sięga, podłóż coś miękkiego.",
       "Wyciągnij ręce za głowę i oddychaj w klatkę."
     ]
+  },
+  {
+    "id": "wejscia-ciezar",
+    "nazwa": "Wejścia z ciężarem",
+    "animacja": "wejscie",
+    "wskazowka": "Schodź powoli, licz do trzech",
+    "ciezar": "kettle-12",
+    "sprzet": [ "krzeslo" ],
+    "jednostronne": false,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Ustaw krzesło na równej podłodze, oparciem przy ścianie.",
+      "Trzymaj ciężar w opuszczonych rękach.",
+      "Postaw całą stopę na siedzisku i wejdź, naciskając tylko tą nogą.",
+      "Schodź powoli przez trzy sekundy, nie opadaj na podłogę.",
+      "Zmieniaj nogę co powtórzenie."
+    ],
+    "zrodlo": "0431"
+  },
+  {
+    "id": "wspiecia-jednonoz",
+    "nazwa": "Wspięcia jednonóż",
+    "animacja": "wspiecia-jednonoz",
+    "wskazowka": "Kolano proste, trzy sekundy w górę i trzy w dół",
+    "ciezar": null,
+    "sprzet": [ "krzeslo" ],
+    "jednostronne": true,
+    "miesnie": [ "Calves" ],
+    "pomocnicze": [],
+    "kroki": [
+      "Stań na jednej nodze za krzesłem i oprzyj dłoń na oparciu.",
+      "Ciężar trzymaj po stronie nogi, na której stoisz.",
+      "Wespnij się na palce przez trzy sekundy, kolano proste.",
+      "Zatrzymaj na chwilę, potem opuszczaj piętę przez trzy sekundy.",
+      "Na sygnał zmień nogę i rękę z ciężarem."
+    ]
+  },
+  {
+    "id": "wspiecia-ugiete",
+    "nazwa": "Wspięcia na ugiętych nogach",
+    "animacja": "wspiecia-ugiete",
+    "wskazowka": "Kolana cały czas ugięte, ruch powolny",
+    "ciezar": "kettle-12",
+    "sprzet": [],
+    "jednostronne": false,
+    "miesnie": [ "Calves" ],
+    "pomocnicze": [ "Quads" ],
+    "kroki": [
+      "Stań na szerokość bioder, ciężar trzymaj przy klatce.",
+      "Ugnij lekko kolana i zostań w tej pozycji.",
+      "Wespnij się na palce przez trzy sekundy, nie prostując kolan.",
+      "Zatrzymaj na chwilę, potem opuszczaj pięty przez trzy sekundy."
+    ]
+  },
+  {
+    "id": "b-0410",
+    "nazwa": "Przysiad bułgarski",
+    "ciezar": "hantle-5",
+    "animacja": "bulgarski",
+    "jednostronne": true,
+    "miesnie": [ "Quads" ],
+    "pomocnicze": [ "Glutes", "Hamstrings", "Calves" ],
+    "kroki": [
+      "Ustaw krzesło za sobą, oparciem przy ścianie.",
+      "Oprzyj grzbiet tylnej stopy na siedzisku.",
+      "Uginaj przednie kolano przez trzy sekundy, aż tylne będzie tuż nad podłogą.",
+      "Naciskaj przednią stopą i wróć w górę.",
+      "Na sygnał zmień nogę."
+    ],
+    "zrodlo": "0410",
+    "wskazowka": "Opuszczaj się powoli, licz do trzech",
+    "sprzet": [ "krzeslo" ]
+  },
+  {
+    "id": "b-1757",
+    "nazwa": "Martwy ciąg jednonóż",
+    "ciezar": "hantle-5",
+    "animacja": "martwy-jednonoz",
+    "jednostronne": true,
+    "miesnie": [ "Glutes" ],
+    "pomocnicze": [ "Hamstrings", "Lower Back" ],
+    "kroki": [
+      "Stań na jednej nodze, ciężar trzymaj przed udami.",
+      "Pochyl się w biodrach i pozwól drugiej nodze unieść się za tobą, plecy proste.",
+      "Zatrzymaj się, gdy tułów i noga będą prawie równolegle do podłogi.",
+      "Wypchnij biodra do przodu i wyprostuj się.",
+      "Na sygnał zmień nogę."
+    ],
+    "zrodlo": "1757",
+    "wskazowka": "Plecy proste, biodra równo",
+    "sprzet": []
   }
 ]

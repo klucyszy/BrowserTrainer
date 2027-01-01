@@ -1,5 +1,5 @@
 import { dane } from './dane.js';
-import { budujPlan, czasPlanu, czyRuch, coPrzygotowac } from './plan.js';
+import { budujPlan, czasPlanu, czyRuch, coPrzygotowac, ilePoziomow } from './plan.js';
 import { pierwszaStrona } from './figura.js';
 import { ozyw } from './figura3d.js';
 import { poPolsku } from './miesnie.js';
@@ -51,8 +51,8 @@ function zegar(fn) {
   }
 }
 
-export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
-  const plan = budujPlan(trening, wariant, dane);
+export function uruchomTrening(kontener, trening, wariant, poziom, poZakonczeniu) {
+  const plan = budujPlan(trening, wariant, dane, poziom);
   const planowany = czasPlanu(plan);
   const poczatek = new Date();
 
@@ -260,6 +260,7 @@ export function uruchomTrening(kontener, trening, wariant, poZakonczeniu) {
       wpis: {
         id: String(poczatek.getTime()), data: poczatek.toISOString(), trening: trening.id, nazwa: trening.nazwa, rodzaj: trening.rodzaj,
         tempo: `${tempo.praca}/${tempo.przerwa}`, sekundy, ukonczony: doKonca,
+        ...(ilePoziomow(trening) && { poziom: poziom + 1 }),
       },
     });
   }

@@ -31,6 +31,15 @@ test('ciężar ustawiony na stacji też dostaje zamiennik', async () => {
   assert.ok(D.dane.sprzet['kettle-20']);
 });
 
+test('usunięty ciężar znika też z poziomów progresu', () => {
+  assert.ok(D.cwiczeniaZeSprzetem('kettle-20').includes('Wejścia z ciężarem'));
+  const { cofnij } = D.usunSprzet('kettle-20', 'kettle-12');
+  assert.ok(!JSON.stringify(D.dane.treningi.gran).includes('kettle-20'));
+  assert.equal(D.dane.treningi.gran.stacje[0].progres[4], 'kettle-12');
+  cofnij();
+  assert.equal(D.dane.treningi.gran.stacje[0].progres[4], 'kettle-20');
+});
+
 test('guma: opór jest opcjonalny, a zmiana w sprzęcie trafia do ćwiczeń i treningu', async () => {
   const { budujPlan, czyCiezar, opisSprzetu } = await import('../js/plan.js');
   assert.ok(czyCiezar(D.dane.sprzet.guma));

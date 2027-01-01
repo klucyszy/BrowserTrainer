@@ -125,6 +125,18 @@ export const ANIMACJE = {
   'wspiecia': { klatki: [
     [1, { ...stanie, r: oba(P(4, 58)) }], [0.15, null],
     [0.7, { ...stanie, b: [183, 104], r: oba(P(4, 58)), n: [[185, 15, -48], [177, 15, -48]] }], [0.4, null]] },
+  'wspiecia-jednonoz': { krzeslo: 'oparcie', chwyt: 'bliska', klatki: [
+    [1.6, { ...stanie, r: [P(2, 58), [206, 92]], n: [[184, 6, 0], [164, 20, -35]] }], [0.2, null],
+    [1.6, { ...stanie, b: [183, 104], r: [P(2, 58), [206, 92]], n: [[185, 15, -48], [166, 29, -35]] }], [0.5, null]] },
+  'wspiecia-ugiete': { chwyt: 'oburacz', klatki: [
+    [1.6, { ...stanie, b: [170, 82], t: 8, n: STOI }], [0.2, null],
+    [1.6, { ...stanie, b: [174, 91], t: 8, n: [[185, 15, -48], [177, 15, -48]] }], [0.5, null]] },
+  'bulgarski': { krzeslo: 'tyl', chwyt: 'oburacz', klatki: [
+    [1, { ...stanie, b: [184, 90], t: 6, n: [[206, 6, 0], [134, 52, 200]] }], [0.25, null],
+    [2.6, { ...stanie, b: [172, 55], t: 14, g: -8, n: [[206, 6, 0], [134, 52, 200]] }], [0.2, null]] },
+  'martwy-jednonoz': { chwyt: 'oburacz', klatki: [
+    [1.3, { b: [180, 95], t: 1, r: oba(P(10, 58.8)), n: [[184, 6, 0], [172, 9, -25]] }], [0.3, null],
+    [2, { b: [170, 92], t: 74, g: -12, r: oba(P(-2, 58.8)), n: [[184, 6, 0], [84, 88, -95]] }], [0.3, null]] },
   'wioslo-oburacz': { chwyt: 'obie', klatki: [
     [1, { b: [150, 76], t: 62, g: -10, r: oba(P(2, 58)), n: STOI }], [0.15, null],
     [0.8, { b: [150, 76], t: 60, g: -10, r: oba(P(-52, 32)), n: STOI }], [0.3, null]] },
@@ -406,7 +418,8 @@ function rysujPrzod(anim, p, typ, pl) {
   else if (typ) strony.forEach((q) => ciezar(q.r[1]));
 }
 
-const KRZESLO = '<path class="krzeslo" d="M202 201h50M207 201v39M247 240v-84"/>';
+// krzeslo: true = przed postacią, 'tyl' = za nią, 'oparcie' = przed nią, oparciem do niej
+const krzeslo = (gdzie) => `<path class="krzeslo"${gdzie === true ? '' : ` transform="matrix(-1 0 0 1 ${gdzie === 'tyl' ? 360 : 454} 0)"`} d="M202 201h50M207 201v39M247 240v-84"/>`;
 
 export function rysuj(nazwa, t, { typ = null, lustro = false, skokowo = false, glowne = [], pomocnicze = [] } = {}) {
   const anim = ANIMACJE[nazwa];
@@ -414,7 +427,7 @@ export function rysuj(nazwa, t, { typ = null, lustro = false, skokowo = false, g
   const pl = plotno(anim, { typ: ciezar, glowne, pomocnicze });
   (anim.widok === 'przod' ? rysujPrzod : rysujBok)(anim, pozaW(anim, t, skokowo), ciezar, pl);
   const przesuw = anim.sunie ? ` stroke-dasharray="44 18" stroke-dashoffset="${f(t * anim.sunie)}"` : '';
-  return `<g${lustro ? ' transform="matrix(-1 0 0 1 360 0)"' : ''}><path class="podloga" d="M-80 242.5H440"${przesuw}/>${anim.krzeslo ? KRZESLO : ''}${pl.svg()}</g>`;
+  return `<g${lustro ? ' transform="matrix(-1 0 0 1 360 0)"' : ''}><path class="podloga" d="M-80 242.5H440"${przesuw}/>${anim.krzeslo ? krzeslo(anim.krzeslo) : ''}${pl.svg()}</g>`;
 }
 
 /** Kadr dopasowany do ruchu: leżące ćwiczenia nie giną w pustym polu. Symetryczny, bo postać bywa odbita. */

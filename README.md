@@ -24,7 +24,7 @@ Skróty: `spacja` pauza, `→` pomiń, `Esc` pauza (na pełnym ekranie pierwszy 
 | `dane/sprzet.json` | Kettle, hantle, guma, krzesło, mata, roller, piłka, klocek |
 | `dane/cwiczenia.json` | Nazwa, wymowa dla lektora, wskazówka, domyślny ciężar, sylwetka, zmiana strony |
 | `dane/treningi.json` | Treningi, rozgrzewka, rozciąganie, czasy przejść |
-| `dane/biblioteka.json` | 322 dodatkowe ćwiczenia do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
+| `dane/biblioteka.json` | 320 dodatkowych ćwiczeń do wyboru w ustawieniach; same z siebie nie są w żadnym treningu |
 
 W `treningi.json`:
 
@@ -32,6 +32,8 @@ W `treningi.json`:
 - `tempo` – lista par praca/przerwa. Więcej niż jedna para daje wybór obok przycisku Start.
 - `miedzy` – sekundy między stacjami (serie) lub obwodami.
 - Stacja może nadpisać ciężar: `{ "cwiczenie": "wykroki", "ciezar": "kettle-12" }`.
+- `progres` w stacji – lista ciężarów dla kolejnych poziomów (`null` = masa ciała), np. `{ "cwiczenie": "b-0410", "progres": [null, "hantle-5", "kettle-12"] }`. Poziom wybiera się nad przyciskiem Start; po 3 ukończonych treningach rośnie sam, a na ekranie końca można zostać na obecnym. `ciezar` wyłącza progres w tej stacji.
+- `zamiast` – podmiana ćwiczeń z rozgrzewki lub rozciągania tylko w tym treningu.
 
 Guma (`"typ": "guma"`) jest obciążeniem jak kettle i hantle, ale `kg` (opór) może nie mieć.
 

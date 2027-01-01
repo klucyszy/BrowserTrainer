@@ -83,6 +83,7 @@ const kolo = (kat) => { // krążenie ramion: przód prosto, tyłem szerzej, bo 
 // chwyt: 'oburacz' (jeden kettle, dwa hantle), 'prawa' (tylko prawa dłoń), 'jeden' (jeden hantel w obu dłoniach); bez pola ćwiczenie nie ma ciężaru
 // kettle: jak ustawiony jest kettle trzymany oburącz - 'tulow' przy klatce, 'ramie' wzdłuż rąk, bez pola zwisa
 // guma: którędy biegnie - 'plecy', 'biodra', 'kolana', 'dlonie' (między dłońmi), 'kark' (za głową), 'zaplecy'; bez pola od stóp do dłoni
+// krzeslo: true = przed postacią, 'tyl' = za nią, 'oparcie' = przed nią, oparciem do niej
 // wolniej: ile razy wydłużyć wszystkie czasy; ruchy dynamiczne mają być spokojne i czytelne (prośba Kamila)
 // kam: [kąt od przodu w stronę lewego boku postaci, wysokość], strona: tylko te mięśnie pracują
 export const RUCHY = {
@@ -204,6 +205,22 @@ export const RUCHY = {
     [1.5, { r: { ...r, pol: [11, 72, 0.5], gr: [1, 0, 0] } }], [0.2], [1, { r: { ...r, pol: [86, 78, 0.5], gr: [0, 1, 0], bk: [5, 0] } }], [0.3]]; } },
   'wspiecia': { kam: [122, 6], klatki: () => [
     [1.1, { r: NA_BIODRACH, n: { ...palce(0.1, 0.102, 0), ro: 4 } }], [0.2], [0.8, { b: [0, 0.984, 0.045], r: NA_BIODRACH, n: { ...palce(0.1, 0.102, 44), ro: 4 } }], [0.5]] },
+  // Kettle po stronie nogi, która pracuje; druga dłoń na oparciu krzesła.
+  'wspiecia-jednonoz': { kam: [-128, 7], chwyt: 'prawa', strona: 'P', krzeslo: 'oparcie', klatki: (typ) => { const p = (y, z, kat) => ({ b: [-0.055, y, z], br: [2, 0, 0],
+    nP: { ...palce(-0.08, 0.102, kat), ro: 3, k: [-0.1, 0, 1] }, nL: { s: [0.1, y - 0.72, -0.2 + z], k: [0.1, -0.1, 1], st: 30, ro: 2 },
+    rP: { w: 'bark', c: [-0.075, -0.505, 0.02], p: [0, -1, 0], gr: [-1, 0, 0], l: [-0.2, 0, -1], z: typ ? 0.95 : 0.25 },
+    rL: { w: 'swiat', c: [0.17, 0.965, 0.37], p: [-0.1, -0.35, 1], gr: [0, 1, 0.3], l: [0.8, -0.3, -0.5], z: 0.5 } });
+    return [[1.6, p(0.925, 0, 0)], [0.2], [1.6, p(0.986, 0.045, 44)], [0.5]]; } },
+  'wspiecia-ugiete': { kam: [112, 6], chwyt: 'oburacz', kettle: 'tulow', klatki: (typ) => { const p = (y, z, kat) => ({ b: [0, y, z], br: [8, 0, 0], g: [-6, 0, 0], r: przyKlatce(typ), n: { ...palce(0.11, 0.102, kat), ro: 5, k: [0.14, 0, 1] } });
+    return [[1.6, p(0.845, -0.03, 0)], [0.2], [1.6, p(0.905, 0.018, 40)], [0.5]]; } },
+  'bulgarski': { kam: [-58, 7], chwyt: 'oburacz', kettle: 'tulow', strona: 'P', krzeslo: 'tyl', klatki: (typ) => {
+    const r = typ === 'hantle' ? { c: [0.11, -0.49, 0.02], p: [0, -1, 0], gr: [1, 0, 0], l: [0.2, 0, -1], z: 0.95 } : przyKlatce(typ);
+    const p = (y, z, br) => ({ b: [-0.02, y, z], br: [br, 0, 0], g: [-br / 2, 0, 0], r, nP: { s: [-0.1, KOSTKA, 0.3], k: [-0.13, 0, 1], ro: 4 }, nL: { s: [0.09, 0.53, -0.47], k: [0.05, -1, 0.3], st: 165, ro: 0, sw: 1 } });
+    return [[1, p(0.865, 0.03, 8)], [0.25], [2.6, p(0.53, -0.06, 16)], [0.2]]; } },
+  'martwy-jednonoz': { kam: [-112, 10], chwyt: 'oburacz', strona: 'P', klatki: (typ) => {
+    const x = typ === 'kettle' ? 0.045 : 0.13, r = { w: 'swiat', ch: 1, p: [0, -1, 0.05], gr: [0.3, 0, 1], l: [1, 0, -0.5], z: typ ? 0.95 : 0.3 }, nP = { s: [-0.08, KOSTKA, 0.01], k: [-0.1, 0, 1], ro: 4 };
+    return [[1.3, { b: [-0.05, 0.92, 0], nP, nL: { ...palce(0.09, -0.06, 30), ro: 4 }, r: { ...r, c: [x, 0.79, 0.14] } }], [0.3],
+      [2, { b: [-0.06, 0.87, -0.09], br: [74, 0, 0], g: [-22, 0, 0], nP, nL: { s: [0.09, 0.84, -0.93], k: [0, -1, 0.1], st: 80, ro: 0, sw: 1 }, r: { ...r, c: [x, 0.43, 0.3], bk: [0, 6] } }], [0.3]]; } },
   'wioslo-oburacz': { chwyt: 'oburacz', kam: [118, 24], klatki: () => { const r = { ch: 1, gr: [1, 0, 0], p: [0, -1, 0.1], z: 0.95 }; return [
     [1.3, { ...ZAWIAS, r: { ...r, c: [0.02, -0.6, 0.03], l: [0.3, 0, -1], bk: [0, 12] } }], [0.2],
     [0.85, { ...ZAWIAS, br: [58, 0, 0], r: { ...r, c: [0.1, -0.3, -0.2], l: [0.3, 0.8, -0.6], bk: [0, -14] } }], [0.35]]; } },

@@ -18,6 +18,7 @@ const opcjeSelect = (lista, wybrane) => lista.map(([v, n]) => `<option value="${
 const poNazwie = (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl');
 const liczba = (pole, etykieta, v, min, max, krok = 1) => `<label class="pole">${etykieta}<input type="number" inputmode="decimal" data-pole="${pole}" value="${v}" min="${min}" max="${max}" step="${krok}" required></label>`;
 const ciezary = () => [['', 'Bez ciężaru'], ...Object.values(D.dane.sprzet).filter(czyCiezar).map((s) => [s.id, opisSprzetu(s)])];
+const WG_POZIOMU = '?'; // stacja z progresem: ciężar zależy od poziomu
 const rodzajDla = (zakladka, id) => (zakladka === 'treningi' && id in D.dane.bloki ? 'bloki' : zakladka);
 const lacze = (z, id) => `#ustawienia/${z}${id ? `/${encodeURIComponent(id)}` : ''}`;
 const WSTECZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -59,7 +60,7 @@ function edycjaTreningu(r, x) {
     const c = D.dane.cwiczenia[s.cwiczenie];
     const drugi = blok
       ? `<label class="sekundy"><input type="number" inputmode="numeric" data-pole="stacje.${i}.czas" value="${s.czas}" min="5" max="600" required aria-label="Czas w sekundach">s</label>`
-      : `<select data-pole="stacje.${i}.ciezar" aria-label="Ciężar">${opcjeSelect(ciezary(), ciezarStacji(s, c) ?? '')}</select>`;
+      : `<select data-pole="stacje.${i}.ciezar" aria-label="Ciężar">${opcjeSelect([...(s.progres ? [[WG_POZIOMU, 'Według poziomu']] : []), ...ciezary()], s.progres && s.ciezar === undefined ? WG_POZIOMU : ciezarStacji(s, c) ?? '')}</select>`;
     return `<li><button class="wymien" data-akcja="wymien" data-i="${i}" aria-label="Zmień ćwiczenie: ${esc(c.nazwa)}">${esc(c.nazwa)}</button>${drugi}
       <span class="ikony">${ikona('gora', i, 'W górę', i === 0)}${ikona('dol', i, 'W dół', i === x.stacje.length - 1)}${ikona('usun', i, 'Usuń', x.stacje.length === 1)}</span></li>`;
   }).join('');
@@ -130,7 +131,7 @@ export function ustawienia(kontener, [zakladka = 'treningi', id]) {
     const v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value.trim();
     if (ostatni === 'ciezar') {
       const domyslny = r === 'treningi' ? D.dane.cwiczenia[cel.cwiczenie].ciezar : undefined;
-      if ((v || null) === domyslny) delete cel.ciezar; else cel.ciezar = v || null;
+      if (v === WG_POZIOMU || (!cel.progres && (v || null) === domyslny)) delete cel.ciezar; else cel.ciezar = v || null;
     } else if (ostatni === 'animacja') cel.animacja = v || null;
     else cel[ostatni] = v;
     zapisz(r, x);
@@ -159,6 +160,7 @@ export function ustawienia(kontener, [zakladka = 'treningi', id]) {
       return wybierz((nowe) => {
         const x = biezacy();
         x.stacje[i].cwiczenie = nowe;
+        delete x.stacje[i].progres;
         delete x.stacje[i].ciezar; // nowe ćwiczenie wnosi własny ciężar
         zapisz(r, x);
         rysuj();
