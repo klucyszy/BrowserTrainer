@@ -119,19 +119,18 @@ h1 { font-size: 2.45rem; text-wrap: balance; overflow-wrap: break-word; }
 .ekran .kolumna { container-type: size; width: min(100%, max(430px, 50dvh)); height: 100%; margin: 0 auto; }
 .uklad { --u: min(100cqw / 390, 100cqh / 800); height: 100%; display: grid; grid-template: 'pasek' auto 'naglowek' auto 'scena' minmax(0, 1fr) 'opis' auto 'cyfry' auto 'przyciski' auto / minmax(0, 1fr); padding: calc(24 * var(--u)) var(--brzeg); }
 .odpoczynek .uklad { grid-template: 'pasek' auto 'naglowek' auto 'cyfry' minmax(0, 1fr) 'scena' calc(180 * var(--u)) 'opis' auto 'przyciski' auto / minmax(0, 1fr); }
-.serie, .postep { grid-area: pasek; align-self: center; display: flex; align-items: center; }
-.serie { gap: 6px; }
-.serie i, .postep i { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; }
-.serie i { height: 10px; border-radius: 5px; background: #E3E7EB; }
-.serie i::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: var(--atrament); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.postep { grid-area: pasek; align-self: center; display: flex; align-items: center; }
+.postep i { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; }
 /* cały trening: kreska = praca, kropla = dłuższa przerwa, blok = rozgrzewka / rozciąganie */
-.postep { --pusty: #77AED3; gap: 3px; height: 14px; }
-.postep i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--atrament) calc(100% * var(--p, 0)), var(--pusty)); }
+.postep { --pusty: #D5DBE1; gap: 3px; height: 14px; }
+.na-niebieskim .postep { --pusty: #77AED3; }
+.postep i { height: 6px; border-radius: 3px; background: var(--pusty); }
+.postep i::after { content: ''; position: absolute; inset: 0; border-radius: 3px; background: var(--atrament); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.postep .kropla::after { content: none; }
 .postep .blok { flex-grow: 2; }
 .postep .kropla { flex: 0 0 10px; height: 14px; background: none; }
 .postep .kropla svg { display: block; width: 10px; height: 14px; fill: var(--pusty); }
 .postep .kropla:is(.teraz, .byla) svg { fill: var(--atrament); }
-.ruch .postep, .odpoczynek .serie { display: none; }
 .naglowek { grid-area: naglowek; display: flex; justify-content: space-between; gap: 12px; margin-top: calc(14 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; }
 .odpoczynek .naglowek { justify-content: center; margin-top: calc(28 * var(--u)); font-size: calc(38 * var(--u)); }
 .faza svg { height: .74em; margin-right: .26em; fill: currentColor; }
@@ -159,9 +158,9 @@ h1 { font-size: 2.45rem; text-wrap: balance; overflow-wrap: break-word; }
 .zmiana .zmien { display: grid; }
 .zmiana :is(.scena, .opis) { visibility: hidden; }
 /* ostatnie 3 sekundy przerwy */
-.zaraz :is(.postep, .naglowek, .scena, .partia), .zaraz:not(.pauza) .sterowanie { visibility: hidden; }
-.zaraz .uklad { grid-template: 'cyfry' minmax(0, 1fr) 'opis' auto 'przyciski' auto / minmax(0, 1fr); }
-.zaraz :is(.postep, .naglowek, .scena) { display: none; }
+.zaraz .partia, .zaraz:not(.pauza) .sterowanie { visibility: hidden; }
+.zaraz .uklad { grid-template: 'pasek' auto 'cyfry' minmax(0, 1fr) 'opis' auto 'przyciski' auto / minmax(0, 1fr); }
+.zaraz :is(.naglowek, .scena) { display: none; }
 .zaraz .cyfry { padding-right: 0; font-size: calc(600 * var(--u)); letter-spacing: 0; }
 .zaraz .opis h1 { font-size: calc(34 * var(--u)); font-weight: 650; }
 /* telefon położony poziomo */
@@ -174,8 +173,8 @@ h1 { font-size: 2.45rem; text-wrap: balance; overflow-wrap: break-word; }
   .odpoczynek .opis { margin: calc(8 * var(--u)) 0 0; }
   .opis h1 { margin-top: 4px; font-size: calc(26 * var(--u)); }
   .sterowanie { align-self: end; }
-  .zaraz .uklad { grid-template: 'cyfry' minmax(0, 1fr) 'opis' auto 'przyciski' auto / minmax(0, 1fr); }
-  .zaraz .cyfry { font-size: calc(290 * var(--u)); }
+  .zaraz .uklad { grid-template: 'pasek' auto 'cyfry' minmax(0, 1fr) 'opis' auto 'przyciski' auto / minmax(0, 1fr); }
+  .zaraz .cyfry { font-size: calc(235 * var(--u)); }
   .zaraz:not(.pauza) .sterowanie { display: none; }
 }
 

@@ -8,7 +8,7 @@ Timer treningowy w stylu ekranu F45 do ćwiczeń w domu. Uruchamianie, format da
 - Układ mobilny jest układem głównym, także na komputerze: jedna kolumna, bez osobnej wersji desktopowej.
 - Na ekranie treningu najważniejsze są: czas, numer serii/obwodu, kiedy jest dłuższa przerwa i postęp (kreska = odcinek pracy, kropla = dłuższa przerwa). Lista kolejnych ćwiczeń jest mało ważna; następne widać tylko w przerwie.
 - Wygląd jasny i minimalistyczny: jeden najważniejszy element na etap. Biały ekran = praca, niebieski = przerwa, czerwony na ekranach treningu oznacza wyłącznie pracujący mięsień.
-- W przerwie głównym elementem jest przerwa, a następne ćwiczenie zajmuje ok. 1/3 ekranu na tym samym tle. Postęp całego treningu widać w przerwach, w pracy tylko serie lub stacje.
+- W przerwie głównym elementem jest przerwa, a następne ćwiczenie zajmuje ok. 1/3 ekranu na tym samym tle. Postęp całego treningu (kreski i krople) widać cały czas, zawsze w tym samym miejscu; numer serii lub obwodu jest tekstem.
 - Minimum tekstu na ekranie. Interfejs, głos i komentarze w kodzie po polsku.
 - Bez backendu i bazy: dane w plikach JSON, zmiany użytkownika i historia w localStorage.
 
