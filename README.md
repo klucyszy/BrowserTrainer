@@ -33,6 +33,7 @@ W `treningi.json`:
 - `miedzy` – sekundy między stacjami (serie) lub obwodami.
 - Stacja może nadpisać ciężar: `{ "cwiczenie": "wykroki", "ciezar": "kettle-12" }`.
 - `progres` w stacji – lista ciężarów dla kolejnych poziomów (`null` = masa ciała), np. `{ "cwiczenie": "b-0410", "progres": [null, "hantle-5", "kettle-12"] }`. Poziom wybiera się nad przyciskiem Start; po 3 ukończonych treningach rośnie sam, a na ekranie końca można zostać na obecnym. `ciezar` wyłącza progres w tej stacji.
+- Siedem treningów ma 3 poziomy, Ridge 5. Poziom 1 to domyślne ciężary ćwiczeń. Tension, Axis, Drift i Orbit nie mają poziomów, bo nie używają kettli ani hantli.
 - `zamiast` – podmiana ćwiczeń z rozgrzewki lub rozciągania tylko w tym treningu.
 
 Guma (`"typ": "guma"`) jest obciążeniem jak kettle i hantle, ale `kg` (opór) może nie mieć.

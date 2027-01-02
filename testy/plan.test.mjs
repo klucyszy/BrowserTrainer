@@ -97,7 +97,7 @@ test('odpoczynek zawsze pokazuje to, co jest po nim', () => {
 test('progres: ciężar rośnie z poziomem, a poziom po trzech ukończonych treningach', () => {
   const gran = dane.treningi.gran, kg = (s) => (s?.kg ? s.kg * s.sztuk : 0);
   assert.equal(ilePoziomow(gran), 5);
-  assert.equal(ilePoziomow(dane.treningi.fundament), 0);
+  assert.equal(ilePoziomow(dane.treningi.srodek), 0);
   const suma = [0, 1, 2, 3, 4, 9].map((p) => budujPlan(gran, 0, dane, p).filter((o) => o.faza === 'praca').map((o) => kg(o.ciezar)));
   for (let p = 1; p < 5; p++) {
     assert.ok(suma[p].every((x, i) => x >= suma[p - 1][i]), `poziom ${p + 1} nie jest lżejszy`);
@@ -108,6 +108,23 @@ test('progres: ciężar rośnie z poziomem, a poziom po trzech ukończonych tren
   const droga = Array.from({ length: 16 }, () => (s = poTreningu(s, 5)).nr);
   assert.deepEqual(droga, [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4]);
   assert.ok(czasPlanu(budujPlan(gran, 0, dane)) <= 45 * 60);
+});
+
+test('progres w innych treningach zaczyna się od dotychczasowych ciężarów i każdy poziom jest cięższy', () => {
+  const kg = (id) => (id ? dane.sprzet[id].kg * dane.sprzet[id].sztuk : 0);
+  const zProgresem = t.treningi.filter((x) => ilePoziomow(x) && x.id !== 'gran');
+  assert.deepEqual(zProgresem.map((x) => x.nazwa), ['Arc', 'Root', 'Mass', 'Pulse', 'Prism', 'Vertex', 'Spark']);
+  for (const x of zProgresem) {
+    const st = x.stacje.filter((s) => s.progres);
+    for (const s of st) {
+      assert.equal(s.progres.length, 3, `${x.id}: ${s.cwiczenie}`);
+      assert.equal(s.progres[0], dane.cwiczenia[s.cwiczenie].ciezar, `${x.id}: ${s.cwiczenie}`);
+    }
+    for (const p of [1, 2]) {
+      assert.ok(st.every((s) => kg(s.progres[p]) >= kg(s.progres[p - 1])), x.id);
+      assert.ok(st.some((s) => kg(s.progres[p]) > kg(s.progres[p - 1])), `${x.id} poziom ${p + 1}`);
+    }
+  }
 });
 
 test('rozgrzewka przed trailem nie ma skoków, a w innych treningach się nie zmienia', () => {

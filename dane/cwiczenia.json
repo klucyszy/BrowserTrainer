@@ -57,7 +57,7 @@
   },
   {
     "id": "wyciskanie-hantli",
-    "nazwa": "Wyciskanie hantli",
+    "nazwa": "Wyciskanie nad głowę",
     "animacja": "wyciskanie",
     "wskazowka": "Napnij brzuch, nie wyginaj pleców",
     "ciezar": "hantle-5",
@@ -67,9 +67,9 @@
     "pomocnicze": [ "Triceps", "Mid Back" ],
     "kroki": [
       "Stań ze stopami na szerokość bioder, brzuch i pośladki napięte.",
-      "Trzymaj po hantlu w każdej dłoni przy barkach, dłonie skierowane do przodu.",
+      "Trzymaj hantle przy barkach albo kettle oburącz przy klatce.",
       "Wyciśnij ciężar nad głowę, aż wyprostujesz ręce, nie wyginając pleców.",
-      "Powoli opuść ciężar do barków."
+      "Powoli opuść ciężar."
     ],
     "zrodlo": "0426"
   },
@@ -204,18 +204,18 @@
   },
   {
     "id": "przysiad-wyciskanie",
-    "nazwa": "Przysiad z wyciskaniem hantli",
+    "nazwa": "Przysiad z wyciskaniem",
     "animacja": "thruster",
-    "wskazowka": "Wstań mocno, hantle idą z rozpędu",
+    "wskazowka": "Wstań mocno, ciężar idzie z rozpędu",
     "ciezar": "hantle-5",
     "sprzet": [],
     "jednostronne": false,
     "miesnie": [ "Shoulders" ],
     "pomocnicze": [ "Quads", "Glutes", "Abs" ],
     "kroki": [
-      "Stań ze stopami na szerokość bioder, po hantlu w każdej dłoni przy barkach.",
+      "Stań ze stopami na szerokość bioder, hantle przy barkach albo kettle oburącz przy klatce.",
       "Zejdź do przysiadu, łokcie wysoko.",
-      "Wybij się w górę i jednym ruchem wyciśnij hantle nad głowę.",
+      "Wybij się w górę i jednym ruchem wyciśnij ciężar nad głowę.",
       "Opuść ciężar do barków i przejdź do kolejnego przysiadu."
     ],
     "zrodlo": "0550"

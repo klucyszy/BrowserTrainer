@@ -43,10 +43,10 @@
       "rozgrzewka": true,
       "rozciaganie": true,
       "stacje": [
-        { "cwiczenie": "wioslowanie" },
+        { "cwiczenie": "wioslowanie", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
         { "cwiczenie": "pompki" },
         { "cwiczenie": "b-0383" },
-        { "cwiczenie": "wyciskanie-hantli" },
+        { "cwiczenie": "wyciskanie-hantli", "progres": ["hantle-5", "hantle-5", "kettle-12"] },
         { "cwiczenie": "b-0293" },
         { "cwiczenie": "b-0294" }
       ]
@@ -64,10 +64,10 @@
       "rozgrzewka": true,
       "rozciaganie": true,
       "stacje": [
-        { "cwiczenie": "goblet-squat" },
-        { "cwiczenie": "martwy-ciag" },
-        { "cwiczenie": "wykroki-kettle" },
-        { "cwiczenie": "wejscia" },
+        { "cwiczenie": "goblet-squat", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "martwy-ciag", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wykroki-kettle", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "wejscia", "progres": [null, "hantle-5", "kettle-12"] },
         { "cwiczenie": "most-biodrowy" },
         { "cwiczenie": "b-1373" }
       ]
@@ -85,11 +85,11 @@
       "rozgrzewka": true,
       "rozciaganie": true,
       "stacje": [
-        { "cwiczenie": "goblet-squat" },
-        { "cwiczenie": "wioslowanie" },
-        { "cwiczenie": "martwy-ciag" },
-        { "cwiczenie": "wyciskanie-hantli" },
-        { "cwiczenie": "wykroki" },
+        { "cwiczenie": "goblet-squat", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wioslowanie", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "martwy-ciag", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wyciskanie-hantli", "progres": ["hantle-5", "hantle-5", "kettle-12"] },
+        { "cwiczenie": "wykroki", "progres": [null, "hantle-5", "kettle-12"] },
         { "cwiczenie": "pompki" }
       ]
     },
@@ -153,11 +153,11 @@
       "rozciaganie": true,
       "stacje": [
         { "cwiczenie": "skakanka" },
-        { "cwiczenie": "swing" },
-        { "cwiczenie": "wejscia" },
+        { "cwiczenie": "swing", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "wejscia", "progres": [null, "hantle-5", "hantle-5"] },
         { "cwiczenie": "mountain-climbers" },
         { "cwiczenie": "pajacyki" },
-        { "cwiczenie": "przysiad-wyciskanie" },
+        { "cwiczenie": "przysiad-wyciskanie", "progres": ["hantle-5", "hantle-5", "kettle-12"] },
         { "cwiczenie": "bieg-bokserski" },
         { "cwiczenie": "burpees" }
       ]
@@ -175,13 +175,13 @@
       "rozgrzewka": true,
       "rozciaganie": true,
       "stacje": [
-        { "cwiczenie": "goblet-squat" },
+        { "cwiczenie": "goblet-squat", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
         { "cwiczenie": "pompki" },
-        { "cwiczenie": "swing" },
+        { "cwiczenie": "swing", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
         { "cwiczenie": "dead-bug" },
-        { "cwiczenie": "wejscia" },
-        { "cwiczenie": "wioslowanie" },
-        { "cwiczenie": "wyciskanie-hantli" },
+        { "cwiczenie": "wejscia", "progres": [null, "hantle-5", "kettle-12"] },
+        { "cwiczenie": "wioslowanie", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wyciskanie-hantli", "progres": ["hantle-5", "hantle-5", "kettle-12"] },
         { "cwiczenie": "plank-bokiem" }
       ]
     },
@@ -201,11 +201,11 @@
       "rozciaganie": true,
       "stacje": [
         { "cwiczenie": "bieg-bokserski" },
-        { "cwiczenie": "swing" },
+        { "cwiczenie": "swing", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
         { "cwiczenie": "bieg-bokserski" },
-        { "cwiczenie": "wykroki-kettle" },
+        { "cwiczenie": "wykroki-kettle", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
         { "cwiczenie": "bieg-bokserski" },
-        { "cwiczenie": "spacer-farmera" },
+        { "cwiczenie": "spacer-farmera", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
         { "cwiczenie": "burpees" },
         { "cwiczenie": "thruster-kettle" }
       ]
@@ -223,11 +223,11 @@
       "rozgrzewka": false,
       "rozciaganie": false,
       "stacje": [
-        { "cwiczenie": "goblet-squat" },
+        { "cwiczenie": "goblet-squat", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
         { "cwiczenie": "pompki" },
-        { "cwiczenie": "swing" },
-        { "cwiczenie": "wioslowanie" },
-        { "cwiczenie": "wejscia" },
+        { "cwiczenie": "swing", "progres": ["kettle-12", "kettle-12", "kettle-20"] },
+        { "cwiczenie": "wioslowanie", "progres": ["kettle-12", "kettle-20", "kettle-20"] },
+        { "cwiczenie": "wejscia", "progres": [null, "hantle-5", "kettle-12"] },
         { "cwiczenie": "dead-bug" }
       ]
     },
